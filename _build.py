@@ -239,7 +239,7 @@ index = f'''
         <div class="hero__brand"><img src="images/logo-480.png" width="176" height="176" alt="Logo Stowarzyszenia Aktywni Siechnice: pięć kolorowych postaci w wyskoku pod herbem Siechnic"><p>Stowarzyszenie mieszkańców gminy Siechnice działające od grudnia 2023 r.</p></div>
         <h1 id="hero-title">Poruszamy Siechnice.</h1>
         <p class="lead">Organizujemy zajęcia siatkówki dla dzieci, młodzieży a także dorosłych. Organizujemy gry tenisa stołowego. Działamy w sferze obronności obywatelskiej. Prowadzimy zajęcia dla seniorów. Pracujemy na rzecz osób z niepełnosprawnościami.</p>
-        <p class="intro">Wszystko robimy społecznie, po kosztach, z dofinansowaniem od gminy, powiatu i lokalnych firm. Prowadzimy też szkolenia z bezpieczeństwa, warsztaty dla szkół i zbiórki dla zwierząt.</p>
+        <p class="intro">Wszystko robimy społecznie, po kosztach, z dofinansowaniem od gminy, powiatu i lokalnych firm oraz prywatnych darczyńców. Prowadzimy też szkolenia z bezpieczeństwa, warsztaty dla szkół i zbiórki dla zwierząt.</p>
         <ul class="facts">
           <li><b>3</b>miejscowości z treningami dzieci</li>
           <li><b>21</b>drużyn na turnieju dzieci i młodzieży w listopadzie</li>
@@ -397,7 +397,7 @@ for i, t, c, img, w, h, alt, cap, lead, pts, btn, pos in PROJ:
     li = "".join(f"<li>{p}</li>" for p in pts)
     b = f"<p>{btn}</p>" if btn else ""
     feats.append(f'<section class="feature {c}" id="{i}" aria-labelledby="{i}-t"><figure><div class="frame"><img src="images/{img}" width="{w}" height="{h}" alt="{alt}" loading="lazy"{st}></div><figcaption>{cap}</figcaption></figure><div class="feature__text"><h2 id="{i}-t">{t}</h2><p class="lead">{lead}</p><ul>{li}</ul>{b}</div></section>')
-proj = head("Co robimy", "Co robimy", "Prowadzimy wszystko pro bono, po kosztach, z dofinansowaniem od gminy, powiatu i lokalnych firm.",
+proj = head("Co robimy", "Co robimy", "Prowadzimy wszystko pro bono, po kosztach, z dofinansowaniem od gminy, powiatu i lokalnych firm oraz prywatnych darczyńców.",
             [(p[0], p[1]) for p in PROJ]) + f'''
   <div class="container">{"".join(feats)}</div>
 {CTA}'''
