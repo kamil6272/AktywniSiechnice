@@ -263,7 +263,7 @@ index = f'''
     <div class="container">
       <div class="head opens">
         <h2 id="co-t">Co robimy</h2>
-        <p class="lead">Siedem obszarów, jedna zasada: ma być blisko domu i dla każdego. <a href="projekty.html">Wszystkie projekty</a></p>
+        <p class="lead">Siedem obszarów, jedna zasada: ma być blisko i dla każdego. <a href="projekty.html">Wszystkie projekty</a></p>
       </div>
       <ul class="cards">{cards}</ul>
     </div>
