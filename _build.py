@@ -302,7 +302,7 @@ index = f'''
       {rows(PAST[:2])}
       <ul class="gal gal--4 linkrow">
         {fig("turniej-mlodziezowy.jpg",1200,800,"Kilkadziesiąt dzieci na wspólnym zdjęciu w hali sportowej","<b>Turniej dzieci i młodzieży.</b> 21 drużyn.")}
-        {fig("g-radosc.jpg",1200,800,"Siatkarze przybijają piątki po wygranej akcji","<b>Mikołajkowy Turniej.</b> 10 drużyn.")}
+        {fig("mikolajki-mecz.jpg",1200,800,"Mecz w hali podczas Mikołajkowego Turnieju: zawodniczka w różowej koszulce czeka na zagrywkę, sędzia na podeście przy siatce","<b>Mikołajkowy Turniej.</b> 10 drużyn.")}
         {fig("g-podium.jpg",1200,1200,"Młodzi siatkarze z medalami przed ścianką Młodzieżowej Rady Gminy","<b>Medale dla każdego.</b>")}
         {fig("plaza-2026.jpg",1200,900,"Drużyny turnieju plażowego w słońcu","<b>Plaża, sierpień 2026.</b>")}
       </ul>
