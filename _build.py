@@ -242,7 +242,7 @@ index = f'''
         <p class="intro">Wszystko robimy społecznie, po kosztach, z dofinansowaniem od gminy, powiatu i lokalnych firm. Prowadzimy też szkolenia z bezpieczeństwa, warsztaty dla szkół i zbiórki dla zwierząt.</p>
         <ul class="facts">
           <li><b>3</b>miejscowości z treningami dzieci</li>
-          <li><b>21</b>drużyn na turnieju szkół w listopadzie</li>
+          <li><b>21</b>drużyn na turnieju dzieci i młodzieży w listopadzie</li>
           <li><b>10</b>drużyn grało charytatywnie 22.11</li>
         </ul>
         <div class="hero__actions">
