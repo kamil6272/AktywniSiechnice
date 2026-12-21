@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel redakcji: Aktywni Siechnice</title>
+<meta name="description" content="Dodawanie i edycja wpisów w Aktualnościach."><meta name="robots" content="noindex">
+<link rel="icon" href="images/logo-160.png">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+<header class="nav">
+  <div class="container">
+    <a class="wordmark" href="index.html" aria-label="Aktywni Siechnice, strona główna"><img src="images/logo-160.png" width="52" height="52" alt="">Aktywni Siechnice</a>
+    <nav class="mainnav" aria-label="Główna">
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <ul class="menu" id="menu">
+        <li><a href="index.html">Start</a></li><li class="has-sub"><a href="o-nas.html">O nas</a><button class="sub-btn" type="button" aria-expanded="false" aria-controls="sub-1" aria-label="Pokaż podmenu: O nas"></button><ul class="sub" id="sub-1"><li><a href="o-nas.html#kim-jestesmy">Kim jesteśmy<small>Stowarzyszenie od 2023 r.</small></a></li><li><a href="o-nas.html#cele">Nasze cele<small>Z regulaminu</small></a></li><li><a href="o-nas.html#zarzad">Zarząd<small>Pięć osób, społecznie</small></a></li><li><a href="o-nas.html#dolacz">Jak dołączyć<small>Członkostwo i wolontariat</small></a></li><li><a href="o-nas.html#kontakt">Kontakt i dane<small>E-mail, telefon, adres</small></a></li></ul></li><li class="has-sub"><a href="projekty.html">Co robimy</a><button class="sub-btn" type="button" aria-expanded="false" aria-controls="sub-2" aria-label="Pokaż podmenu: Co robimy"></button><ul class="sub" id="sub-2"><li><a href="projekty.html#siatkowka">Siatkówka<small>Dzieci, młodzież, dorośli</small></a></li><li><a href="projekty.html#tenis">Tenis stołowy i ziemny</a></li><li><a href="projekty.html#seniorzy">Angielski dla seniorów</a></li><li><a href="projekty.html#bezpieczenstwo">Bezpieczeństwo<small>Survival, pierwsza pomoc</small></a></li><li><a href="projekty.html#edukacja">Zdrowie i edukacja</a></li><li><a href="projekty.html#rekreacja">Rower i bieganie</a></li><li><a href="projekty.html#zwierzeta">Pomoc zwierzętom</a></li></ul></li><li class="has-sub"><a href="wydarzenia.html">Wydarzenia</a><button class="sub-btn" type="button" aria-expanded="false" aria-controls="sub-3" aria-label="Pokaż podmenu: Wydarzenia"></button><ul class="sub" id="sub-3"><li><a href="wydarzenia.html#nadchodzace">Nadchodzące<small>Zapisy i terminy</small></a></li><li><a href="wydarzenia.html#minione">Minione<small>Wyniki i relacje</small></a></li><li><a href="wydarzenia.html#plany">Plany na 2027–2028</a></li></ul></li><li><a href="aktualnosci.html">Aktualności</a></li><li class="has-sub"><a href="galeria.html">Galeria</a><button class="sub-btn" type="button" aria-expanded="false" aria-controls="sub-5" aria-label="Pokaż podmenu: Galeria"></button><ul class="sub" id="sub-5"><li><a href="galeria.html#hala">Turnieje w hali</a></li><li><a href="galeria.html#plaza">Siatkówka plażowa</a></li><li><a href="galeria.html#zajecia">Zajęcia i wyjazdy</a></li></ul></li><li class="menu__give"><a class="btn" href="wesprzyj.html">Wesprzyj nas</a></li>
+      </ul>
+      <a class="btn btn--quiet btn--small" href="wesprzyj.html">Wesprzyj</a>
+    </nav>
+  </div>
+  <div class="band" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+</header>
+<main id="main">
+<section class="pagehead" aria-labelledby="ph">
+  <div class="container">
+    <p class="crumbs"><a href="index.html">Start</a> / Panel redakcji</p>
+    <h1 id="ph">Panel redakcji</h1>
+    <p class="lead">Dodawaj i poprawiaj wpisy w Aktualnościach. Panel działa dla właściciela strony i osób z rolą Edytora.</p>
+    
+  </div>
+</section>
+  <section class="section" aria-label="Edycja wpisów">
+    <div class="container">
+      <p id="gate" class="note" role="status">Wczytuję panel…</p>
+      <div id="editor" class="panel" hidden>
+        <form id="post-form" class="panel__form" novalidate>
+          <h2 id="form-title">Nowy wpis</h2>
+          <div class="fld"><label for="f-title">Tytuł</label><input id="f-title" maxlength="200" required autocomplete="off"></div>
+          <div class="fld-row">
+            <div class="fld"><label for="f-kind">Rodzaj</label><select id="f-kind"><option value="aktualnosc">Aktualność</option><option value="zapowiedz">Zapowiedź wydarzenia</option><option value="relacja">Relacja</option><option value="nabor">Zapisy i nabór</option><option value="zbiorka">Zbiórka</option></select></div>
+            <div class="fld"><label for="f-date">Data wpisu</label><input id="f-date" type="date" required></div>
+          </div>
+          <fieldset id="event-fields" class="fld-row" hidden>
+            <legend>Wydarzenie</legend>
+            <div class="fld"><label for="f-event">Termin</label><input id="f-event" type="date"></div>
+            <div class="fld"><label for="f-time">Godzina</label><input id="f-time" maxlength="20" placeholder="np. 10:00–14:00"></div>
+            <div class="fld fld--wide"><label for="f-place">Miejsce</label><input id="f-place" maxlength="200" placeholder="np. hala SP Siechnice"></div>
+          </fieldset>
+          <div class="fld"><label for="f-body">Treść</label><textarea id="f-body" rows="10" maxlength="20000" aria-describedby="f-body-h"></textarea><small id="f-body-h">Akapity oddziel pustą linią. Linki zaczynające się od https:// będą klikalne.</small></div>
+          <div class="fld">
+            <span class="fld__label">Zdjęcia <small id="f-photocount"></small></span>
+            <ul id="f-photos" class="ph-list"></ul>
+            <label class="btn btn--quiet btn--small ph-add"><input id="f-file" type="file" accept="image/*" multiple>Dodaj zdjęcia</label>
+            <small id="f-upmsg" role="status"></small>
+            <small>Pierwsze zdjęcie jest okładką. Zdjęcia zmniejszamy do 1600 px i usuwamy z nich dane o miejscu wykonania.</small>
+          </div>
+          <div class="fld-row">
+            <div class="fld fld--wide"><label for="f-link">Link (opcjonalnie)</label><input id="f-link" type="url" maxlength="500" placeholder="https://"></div>
+            <div class="fld"><label for="f-linklabel">Napis na przycisku</label><input id="f-linklabel" maxlength="60" placeholder="np. Zapisz się"></div>
+          </div>
+          <label class="chk"><input id="f-pub" type="checkbox" checked> Opublikuj od razu (odznacz, żeby zapisać szkic)</label>
+          <div class="panel__acts"><button id="f-save" class="btn" type="submit">Zapisz wpis</button><button id="f-cancel" class="btn btn--quiet" type="button" hidden>Anuluj edycję</button></div>
+          <p id="f-msg" class="panel__msg" role="status" aria-live="polite"></p>
+        </form>
+        <div class="panel__list">
+          <h2>Wpisy</h2>
+          <p id="entries-msg" role="status"></p>
+          <ul id="entries" class="entries"></ul>
+          <p><a href="aktualnosci.html">Zobacz Aktualności na stronie</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="container">
+    <p class="footer__mast"><img src="images/logo-160.png" width="132" height="132" alt="">Aktywni Siechnice</p>
+    <div class="footer__cols">
+      <div><p>O nas</p><ul><li><a href="o-nas.html#kim-jestesmy">Kim jesteśmy</a></li><li><a href="o-nas.html#zarzad">Zarząd</a></li><li><a href="o-nas.html#dolacz">Jak dołączyć</a></li><li><a href="o-nas.html#kontakt">Kontakt</a></li></ul></div>
+      <div><p>Co robimy</p><ul><li><a href="projekty.html#siatkowka">Siatkówka</a></li><li><a href="projekty.html#tenis">Tenis</a></li><li><a href="projekty.html#seniorzy">Seniorzy</a></li><li><a href="projekty.html#bezpieczenstwo">Bezpieczeństwo</a></li><li><a href="projekty.html#zwierzeta">Zwierzęta</a></li></ul></div>
+      <div><p>Wydarzenia</p><ul><li><a href="wydarzenia.html#nadchodzace">Nadchodzące</a></li><li><a href="wydarzenia.html#minione">Minione</a></li><li><a href="aktualnosci.html">Aktualności</a></li><li><a href="galeria.html">Galeria</a></li><li><a href="panel.html">Panel redakcji</a></li></ul></div>
+      <div><p>Kontakt</p><ul><li>aktywnisiechnice@gmail.com</li><li>661 455 403</li><li><a href="https://www.facebook.com/profile.php?id=61552461014780" rel="noopener">Facebook</a></li><li><a href="wesprzyj.html">Wesprzyj nas</a></li></ul></div>
+    </div>
+    <small>Stowarzyszenie Aktywni Siechnice, stowarzyszenie zwykłe wpisane 13 grudnia 2023 r. pod poz. 100 do ewidencji Starosty Powiatu Wrocławskiego, NIP 896-163-32-13. ul. Sportowa 2A/4, 55-011 Siechnice.</small>
+    <small class="partners">Współpracujemy z Gminą Siechnice, Powiatem Wrocławskim, Radą Mieszkańców Siechnic, Młodzieżową Radą Gminy Siechnice, Radą Seniorów Gminy Siechnice, CUS Siechnice, OSP Siechnice i Szkołą Tenisa Avo Tenis. Wspierają nas Klimat OK, Mokry Nos Studio i PS Nieruchomości.</small>
+    <small data-credits>Zdjęcia: archiwum stowarzyszenia, fot. m.in. Wojciech (Vojtek) Kaczkowski i Iga Sandomierska.</small>
+  </div>
+</footer>
+<script>
+{
+  const header = document.querySelector('.nav');
+  const menuBtn = header.querySelector('.menu-btn');
+  const subs = [...header.querySelectorAll('.has-sub')];
+  const closeAll = (except) => subs.forEach((li) => { if (li !== except) { li.classList.remove('open'); li.querySelector('.sub-btn').setAttribute('aria-expanded', 'false'); } });
+  subs.forEach((li) => {
+    const b = li.querySelector('.sub-btn');
+    b.addEventListener('click', (e) => { e.stopPropagation(); const on = !li.classList.contains('open'); closeAll(li); li.classList.toggle('open', on); b.setAttribute('aria-expanded', String(on)); });
+  });
+  menuBtn.addEventListener('click', () => { const on = !header.classList.contains('is-open'); header.classList.toggle('is-open', on); menuBtn.setAttribute('aria-expanded', String(on)); menuBtn.textContent = on ? 'Zamknij' : 'Menu'; });
+  document.addEventListener('click', (e) => { if (!header.contains(e.target)) closeAll(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { const open = subs.find((li) => li.classList.contains('open')); closeAll(); if (open) open.querySelector('.sub-btn').focus(); } });
+  header.querySelectorAll('.menu a').forEach((a) => a.addEventListener('click', () => { header.classList.remove('is-open'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.textContent = 'Menu'; closeAll(); }));
+}
+</script>
+<script src="panel.js"></script>
+</body>
+</html>

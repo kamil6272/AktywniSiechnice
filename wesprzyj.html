@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wesprzyj: Aktywni Siechnice</title>
+<meta name="description" content="Darowizna na Stowarzyszenie Aktywni Siechnice: numer konta, tytuł przelewu i inne formy pomocy.">
+<link rel="icon" href="images/logo-160.png">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+<header class="nav">
+  <div class="container">
+    <a class="wordmark" href="index.html" aria-label="Aktywni Siechnice, strona główna"><img src="images/logo-160.png" width="52" height="52" alt="">Aktywni Siechnice</a>
+    <nav class="mainnav" aria-label="Główna">
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <ul class="menu" id="menu">
+        <li><a href="index.html">Start</a></li><li class="has-sub"><a href="o-nas.html">O nas</a><button class="sub-btn" type="button" aria-expanded="false" aria-controls="sub-1" aria-label="Pokaż podmenu: O nas"></button><ul class="sub" id="sub-1"><li><a href="o-nas.html#kim-jestesmy">Kim jesteśmy<small>Stowarzyszenie od 2023 r.</small></a></li><li><a href="o-nas.html#cele">Nasze cele<small>Z regulaminu</small></a></li><li><a href="o-nas.html#zarzad">Zarząd<small>Pięć osób, społecznie</small></a></li><li><a href="o-nas.html#dolacz">Jak dołączyć<small>Członkostwo i wolontariat</small></a></li><li><a href="o-nas.html#kontakt">Kontakt i dane<small>E-mail, telefon, adres</small></a></li></ul></li><li class="has-sub"><a href="projekty.html">Co robimy</a><button class="sub-btn" type="button" aria-expanded="false" aria-controls="sub-2" aria-label="Pokaż podmenu: Co robimy"></button><ul class="sub" id="sub-2"><li><a href="projekty.html#siatkowka">Siatkówka<small>Dzieci, młodzież, dorośli</small></a></li><li><a href="projekty.html#tenis">Tenis stołowy i ziemny</a></li><li><a href="projekty.html#seniorzy">Angielski dla seniorów</a></li><li><a href="projekty.html#bezpieczenstwo">Bezpieczeństwo<small>Survival, pierwsza pomoc</small></a></li><li><a href="projekty.html#edukacja">Zdrowie i edukacja</a></li><li><a href="projekty.html#rekreacja">Rower i bieganie</a></li><li><a href="projekty.html#zwierzeta">Pomoc zwierzętom</a></li></ul></li><li class="has-sub"><a href="wydarzenia.html">Wydarzenia</a><button class="sub-btn" type="button" aria-expanded="false" aria-controls="sub-3" aria-label="Pokaż podmenu: Wydarzenia"></button><ul class="sub" id="sub-3"><li><a href="wydarzenia.html#nadchodzace">Nadchodzące<small>Zapisy i terminy</small></a></li><li><a href="wydarzenia.html#minione">Minione<small>Wyniki i relacje</small></a></li><li><a href="wydarzenia.html#plany">Plany na 2027–2028</a></li></ul></li><li><a href="aktualnosci.html">Aktualności</a></li><li class="has-sub"><a href="galeria.html">Galeria</a><button class="sub-btn" type="button" aria-expanded="false" aria-controls="sub-5" aria-label="Pokaż podmenu: Galeria"></button><ul class="sub" id="sub-5"><li><a href="galeria.html#hala">Turnieje w hali</a></li><li><a href="galeria.html#plaza">Siatkówka plażowa</a></li><li><a href="galeria.html#zajecia">Zajęcia i wyjazdy</a></li></ul></li><li class="menu__give"><a class="btn" href="wesprzyj.html">Wesprzyj nas</a></li>
+      </ul>
+      <a class="btn btn--quiet btn--small" href="wesprzyj.html" aria-current="page">Wesprzyj</a>
+    </nav>
+  </div>
+  <div class="band" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+</header>
+<main id="main">
+<section class="pagehead" aria-labelledby="ph">
+  <div class="container">
+    <p class="crumbs"><a href="index.html">Start</a> / Wesprzyj</p>
+    <h1 id="ph">Wesprzyj nas</h1>
+    <p class="lead">Wybierz projekt, a przygotujemy tytuł przelewu.</p>
+    
+  </div>
+</section>
+  <section class="give" id="wesprzyj" aria-labelledby="wesprzyj-title">
+    <div class="container give__grid">
+      <div class="give__intro">
+        <h2 id="wesprzyj-title">Darowizna na konto</h2>
+        <p class="lead">Darowizny idą na sprzęt, nagrody, wynajem hal i materiały do zajęć. Zarząd i wolontariusze działają społecznie.</p>
+      </div>
+      <div>
+        <fieldset>
+          <legend>Na co przekazujesz darowiznę</legend>
+          <div class="pick">
+            <input type="radio" name="cel" id="cel-0" value="" checked><label for="cel-0">Tam, gdzie najbardziej trzeba</label>
+            <input type="radio" name="cel" id="cel-1" value="sport"><label for="cel-1">Sport</label>
+            <input type="radio" name="cel" id="cel-2" value="angielski dla seniorów"><label for="cel-2">Angielski dla seniorów</label>
+            <input type="radio" name="cel" id="cel-3" value="osoby z niepełnosprawnością"><label for="cel-3">Osoby z niepełnosprawnością</label>
+            <input type="radio" name="cel" id="cel-4" value="bezpieczeństwo"><label for="cel-4">Bezpieczeństwo</label>
+            <input type="radio" name="cel" id="cel-5" value="zbiórki dla zwierząt"><label for="cel-5">Zwierzęta</label>
+          </div>
+        </fieldset>
+        <table class="spec">
+          <tbody>
+            <tr><th scope="row">Odbiorca</th><td>Stowarzyszenie Aktywni Siechnice, ul. Sportowa 2A/4, 55-011 Siechnice</td></tr>
+            <tr><th scope="row">Numer konta</th><td>66 2530 0008 2041 1080 1492 0001</td></tr>
+            <tr><th scope="row">Tytuł przelewu</th><td>
+              <div class="spec__row">
+                <output class="title-out" id="tytul" for="cel-0 cel-1 cel-2 cel-3 cel-4 cel-5">Darowizna na cele statutowe</output>
+                <button class="btn btn--quiet btn--small" type="button" id="kopiuj">Kopiuj tytuł</button>
+              </div>
+              <p class="copy-status" id="kopiuj-status" aria-live="polite"></p>
+            </td></tr>
+          </tbody>
+        </table>
+        <p class="give__note">Darowiznę na cele pożytku publicznego możesz odliczyć od dochodu w PIT, do 6% dochodu. Zachowaj potwierdzenie przelewu.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section--l" aria-labelledby="inne-t">
+    <div class="container">
+      <div class="head opens"><h2 id="inne-t">Inne formy pomocy</h2><p class="lead">Nie tylko pieniądze.</p></div>
+      <ul class="other-help">
+        <li><h3>Wolontariat</h3><p>Pomóż przy turnieju, rajdzie albo zbiórce. Wystarczy telefon: 661 455 403.</p></li>
+        <li><h3>Członkostwo wspierające</h3><p>Regularne wsparcie finansowe lub rzeczowe. <a href="o-nas.html#dolacz">Jak dołączyć</a></p></li>
+        <li><h3>Firmy</h3><p>Sponsoring nagród, koszulek i turniejów. Napisz: aktywnisiechnice@gmail.com.</p></li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="container">
+    <p class="footer__mast"><img src="images/logo-160.png" width="132" height="132" alt="">Aktywni Siechnice</p>
+    <div class="footer__cols">
+      <div><p>O nas</p><ul><li><a href="o-nas.html#kim-jestesmy">Kim jesteśmy</a></li><li><a href="o-nas.html#zarzad">Zarząd</a></li><li><a href="o-nas.html#dolacz">Jak dołączyć</a></li><li><a href="o-nas.html#kontakt">Kontakt</a></li></ul></div>
+      <div><p>Co robimy</p><ul><li><a href="projekty.html#siatkowka">Siatkówka</a></li><li><a href="projekty.html#tenis">Tenis</a></li><li><a href="projekty.html#seniorzy">Seniorzy</a></li><li><a href="projekty.html#bezpieczenstwo">Bezpieczeństwo</a></li><li><a href="projekty.html#zwierzeta">Zwierzęta</a></li></ul></div>
+      <div><p>Wydarzenia</p><ul><li><a href="wydarzenia.html#nadchodzace">Nadchodzące</a></li><li><a href="wydarzenia.html#minione">Minione</a></li><li><a href="aktualnosci.html">Aktualności</a></li><li><a href="galeria.html">Galeria</a></li><li><a href="panel.html">Panel redakcji</a></li></ul></div>
+      <div><p>Kontakt</p><ul><li>aktywnisiechnice@gmail.com</li><li>661 455 403</li><li><a href="https://www.facebook.com/profile.php?id=61552461014780" rel="noopener">Facebook</a></li><li><a href="wesprzyj.html">Wesprzyj nas</a></li></ul></div>
+    </div>
+    <small>Stowarzyszenie Aktywni Siechnice, stowarzyszenie zwykłe wpisane 13 grudnia 2023 r. pod poz. 100 do ewidencji Starosty Powiatu Wrocławskiego, NIP 896-163-32-13. ul. Sportowa 2A/4, 55-011 Siechnice.</small>
+    <small class="partners">Współpracujemy z Gminą Siechnice, Powiatem Wrocławskim, Radą Mieszkańców Siechnic, Młodzieżową Radą Gminy Siechnice, Radą Seniorów Gminy Siechnice, CUS Siechnice, OSP Siechnice i Szkołą Tenisa Avo Tenis. Wspierają nas Klimat OK, Mokry Nos Studio i PS Nieruchomości.</small>
+    <small data-credits>Zdjęcia: archiwum stowarzyszenia, fot. m.in. Wojciech (Vojtek) Kaczkowski i Iga Sandomierska.</small>
+  </div>
+</footer>
+<script>
+{
+  const header = document.querySelector('.nav');
+  const menuBtn = header.querySelector('.menu-btn');
+  const subs = [...header.querySelectorAll('.has-sub')];
+  const closeAll = (except) => subs.forEach((li) => { if (li !== except) { li.classList.remove('open'); li.querySelector('.sub-btn').setAttribute('aria-expanded', 'false'); } });
+  subs.forEach((li) => {
+    const b = li.querySelector('.sub-btn');
+    b.addEventListener('click', (e) => { e.stopPropagation(); const on = !li.classList.contains('open'); closeAll(li); li.classList.toggle('open', on); b.setAttribute('aria-expanded', String(on)); });
+  });
+  menuBtn.addEventListener('click', () => { const on = !header.classList.contains('is-open'); header.classList.toggle('is-open', on); menuBtn.setAttribute('aria-expanded', String(on)); menuBtn.textContent = on ? 'Zamknij' : 'Menu'; });
+  document.addEventListener('click', (e) => { if (!header.contains(e.target)) closeAll(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { const open = subs.find((li) => li.classList.contains('open')); closeAll(); if (open) open.querySelector('.sub-btn').focus(); } });
+  header.querySelectorAll('.menu a').forEach((a) => a.addEventListener('click', () => { header.classList.remove('is-open'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.textContent = 'Menu'; closeAll(); }));
+}
+</script>
+<script>
+{
+  const out = document.getElementById('tytul');
+  document.querySelectorAll('input[name="cel"]').forEach((r) => r.addEventListener('change', () => {
+    out.textContent = r.value ? 'Darowizna na cele statutowe: ' + r.value : 'Darowizna na cele statutowe';
+  }));
+  const status = document.getElementById('kopiuj-status');
+  document.getElementById('kopiuj').addEventListener('click', () => {
+    if (!navigator.clipboard) { status.textContent = 'Nie udało się skopiować. Zaznacz tytuł i skopiuj go ręcznie.'; return; }
+    navigator.clipboard.writeText(out.textContent).then(
+      () => { status.textContent = 'Skopiowano: ' + out.textContent; },
+      () => { status.textContent = 'Nie udało się skopiować. Zaznacz tytuł i skopiuj go ręcznie.'; }
+    );
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+// Aktualności: wyświetla wpisy z bazy artefaktu (kolekcja "posts") na stronach publicznych.
+// Kontenery: #news-latest (strona główna), #news-all (aktualnosci.html), #news-upcoming (wydarzenia.html).
+{
+  const KINDS = { aktualnosc: 'Aktualność', zapowiedz: 'Zapowiedź wydarzenia', relacja: 'Relacja', nabor: 'Zapisy i nabór', zbiorka: 'Zbiórka' };
+  const FB = 'https://www.facebook.com/profile.php?id=61552461014780';
+  const box = { latest: document.getElementById('news-latest'), all: document.getElementById('news-all'), upcoming: document.getElementById('news-upcoming') };
+  const status = document.querySelectorAll('[data-news-status]');
+
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const pad = (n) => String(n).padStart(2, '0');
+  const today = () => { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+  const isDate = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s);
+  const fmt = (s) => { if (!isDate(s)) return ''; const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' }); };
+  const str = (v, max) => (typeof v === 'string' ? v : '').slice(0, max);
+  const safeId = (id) => (typeof id === 'string' && /^[A-Za-z0-9_\-.~:@+]+$/.test(id) ? id : '');
+  const photoUrl = (p) => { const id = safeId(p && typeof p === 'object' ? p.id : p); return id ? '/_blob/' + id : ''; };
+
+  const setStatus = (text) => status.forEach((s) => { s.textContent = text; s.hidden = !text; });
+
+  // Treść: akapity oddzielone pustą linią, linki https:// klikalne, reszta jako zwykły tekst.
+  function richText(parent, text) {
+    str(text, 20000).split(/\n\s*\n/).forEach((par) => {
+      if (!par.trim()) return;
+      const p = el('p');
+      par.split(/(https:\/\/[^\s<>"']+)/g).forEach((part, i) => {
+        if (i % 2) { const a = el('a', null, part); a.href = part; a.rel = 'noopener'; p.append(a); return; }
+        part.split('\n').forEach((line, j) => { if (j) p.append(el('br')); p.append(document.createTextNode(line)); });
+      });
+      parent.append(p);
+    });
+  }
+  function meta(d) {
+    const m = el('p', 'news-meta');
+    m.append(el('span', 'news-kind', KINDS[d.kind] || KINDS.aktualnosc), document.createTextNode(' · ' + fmt(d.date)));
+    return m;
+  }
+  function eventLine(d) {
+    if (!isDate(d.eventDate) && !str(d.place, 200)) return null;
+    const parts = [];
+    if (isDate(d.eventDate)) parts.push('Termin: ' + fmt(d.eventDate) + (str(d.eventTime, 20) ? ', ' + str(d.eventTime, 20) : ''));
+    if (str(d.place, 200)) parts.push('Miejsce: ' + str(d.place, 200));
+    return el('p', 'news-when', parts.join(' · '));
+  }
+
+  function card(id, d) {
+    const li = el('li', 'card news-card');
+    const a = el('a'); a.href = 'aktualnosci.html#w-' + id;
+    const photos = Array.isArray(d.photos) ? d.photos : [];
+    const frame = el('div', 'frame');
+    if (photos[0] && photoUrl(photos[0])) { const im = el('img'); im.src = photoUrl(photos[0]); im.alt = ''; im.loading = 'lazy'; frame.append(im); }
+    else { frame.classList.add('frame--logo'); const im = el('img'); im.src = 'images/logo-160.png'; im.alt = ''; frame.append(im); }
+    const body = str(d.body, 400).replace(/\s+/g, ' ').trim();
+    a.append(frame, meta(d), el('h3', null, str(d.title, 200)), el('p', 'news-excerpt', body.length > 170 ? body.slice(0, 170).replace(/\s\S*$/, '') + '…' : body), el('span', 'more', 'Czytaj dalej'));
+    li.append(a);
+    return li;
+  }
+
+  function article(id, d) {
+    const art = el('article', 'news-article'); art.id = 'w-' + id;
+    const photos = (Array.isArray(d.photos) ? d.photos : []).map(photoUrl).filter(Boolean).slice(0, 12);
+    const text = el('div', 'news-article__text');
+    text.append(meta(d), el('h2', null, str(d.title, 200)));
+    const ev = eventLine(d); if (ev) text.append(ev);
+    richText(text, d.body);
+    const link = str(d.link, 500);
+    if (link.startsWith('https://')) { const p = el('p'); const a = el('a', 'btn btn--quiet', str(d.linkLabel, 60) || 'Więcej informacji'); a.href = link; a.rel = 'noopener'; p.append(a); text.append(p); }
+    art.append(text);
+    if (photos.length) {
+      const g = el('ul', 'news-photos' + (photos.length === 1 ? ' news-photos--one' : ''));
+      photos.forEach((u, i) => { const li = el('li'); const f = el('div', 'frame'); const im = el('img'); im.src = u; im.alt = (str(d.title, 120) + ', zdjęcie ' + (i + 1)); im.loading = 'lazy'; f.append(im); li.append(f); g.append(li); });
+      art.append(g);
+    }
+    return art;
+  }
+
+  function upcomingRow(id, d) {
+    const li = el('li', 'news-upcoming');
+    const when = el('span', 'when', isDate(d.eventDate) ? fmt(d.eventDate).replace(/ \d{4}$/, '') : 'Wkrótce');
+    if (isDate(d.eventDate)) when.append(el('small', null, d.eventDate.slice(0, 4)));
+    const h = el('h3'); const a = el('a', null, str(d.title, 200)); a.href = 'aktualnosci.html#w-' + id; h.append(a);
+    const p = el('p', null, [str(d.place, 200), str(d.eventTime, 20)].filter(Boolean).join(' · ') || str(d.body, 160));
+    li.append(when, h, p);
+    return li;
+  }
+
+  let firstRender = true, filter = 'all';
+  let all = [];
+  function render() {
+    if (box.latest) {
+      const list = all.slice(0, 3);
+      box.latest.replaceChildren(...list.map(([id, d]) => card(id, d)));
+      box.latest.closest('[data-news-section]')?.toggleAttribute('hidden', !list.length);
+    }
+    if (box.all) {
+      const list = all.filter(([, d]) => filter === 'all' || d.kind === filter);
+      box.all.replaceChildren(...list.map(([id, d]) => article(id, d)));
+      if (!list.length) box.all.append(el('p', 'news-empty', all.length ? 'Brak wpisów tego rodzaju.' : 'Nie ma jeszcze wpisów. Bieżące informacje znajdziesz na Facebooku.'));
+    }
+    if (box.upcoming) {
+      const t = today();
+      const list = all.filter(([, d]) => d.kind === 'zapowiedz' && (!isDate(d.eventDate) || d.eventDate >= t)).sort((a, b) => (a[1].eventDate || '9').localeCompare(b[1].eventDate || '9'));
+      box.upcoming.replaceChildren(...list.map(([id, d]) => upcomingRow(id, d)));
+      box.upcoming.hidden = !list.length;
+    }
+    if (firstRender && location.hash.startsWith('#w-')) {
+      const t = document.getElementById(location.hash.slice(1));
+      if (t) { firstRender = false; requestAnimationFrame(() => t.scrollIntoView({ block: 'start' })); }
+    }
+  }
+
+  document.querySelectorAll('[data-news-filter]').forEach((b) => b.addEventListener('click', () => {
+    filter = b.dataset.newsFilter;
+    document.querySelectorAll('[data-news-filter]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    render();
+  }));
+
+  // Wpisy zapisane na stałe w posts.json: widzi je każdy, także bez logowania do claude.ai.
+  function useDocs(list) {
+    all = list.filter(([id, d]) => safeId(id) && d && d.published === true && str(d.title, 200))
+      .sort((a, b) => str(b[1].date, 10).localeCompare(str(a[1].date, 10)) || (Number(b[1].createdAt) || 0) - (Number(a[1].createdAt) || 0));
+    render();
+  }
+  async function loadStatic() {
+    try { const r = await fetch('posts.json', { cache: 'no-cache' }); if (!r.ok) return false; const j = await r.json();
+      if (!Array.isArray(j.posts)) return false; useDocs(j.posts.map((d) => [d && d.id, d])); return true; } catch { return false; }
+  }
+  // Pasek redakcji: widoczny tylko dla właściciela i Edytorów, prowadzi do panelu.
+  async function editorBar() {
+    try {
+      const user = await window.claude?.use?.('user');
+      if (!(await user?.canEdit?.())) return;
+      const bar = el('div', 'editbar'); const c = el('div', 'container');
+      const a = el('a', 'btn btn--small', 'Dodaj wpis'); a.href = 'panel.html';
+      c.append(el('span', null, 'Redakcja: dodawaj i poprawiaj aktualności w panelu.'), a); bar.append(c);
+      document.getElementById('main')?.prepend(bar);
+    } catch {}
+  }
+  editorBar();
+  async function start() {
+    setStatus('Wczytuję aktualności…');
+    const hasStatic = await loadStatic();
+    if (hasStatic) setStatus('');
+    if (!window.claude?.use) { if (!hasStatic) setStatus('Bieżące informacje znajdziesz na Facebooku.'); return; }
+    let timer = hasStatic ? 0 : setTimeout(() => setStatus('Nie udało się jeszcze wczytać aktualności. Bieżące informacje są też na Facebooku.'), 10000);
+    const db = await claude.use('db');
+    if (!db) { clearTimeout(timer); setStatus(hasStatic ? '' : 'Bieżące informacje znajdziesz na Facebooku.'); return; }
+    db.collection('posts').onSnapshot((snap) => {
+      if (snap.metadata.fromCache && !snap.docs.length && hasStatic) return;
+      if (!snap.metadata.fromCache) { clearTimeout(timer); timer = 0; setStatus(''); }
+      useDocs(snap.docs.filter((s) => s.exists).map((s) => [s.id, s.data()]));
+    }, () => { clearTimeout(timer); setStatus(hasStatic ? '' : 'Aktualności są chwilowo niedostępne. Bieżące informacje są na Facebooku.'); });
+  }
+  if (box.latest || box.all || box.upcoming) {
+    start();
+  }
+}
