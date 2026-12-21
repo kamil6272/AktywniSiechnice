@@ -303,7 +303,7 @@ index = f'''
       <ul class="gal gal--4 linkrow">
         {fig("turniej-mlodziezowy.jpg",1200,800,"Kilkadziesiąt dzieci na wspólnym zdjęciu w hali sportowej","<b>Turniej dzieci i młodzieży.</b> 21 drużyn.")}
         {fig("mikolajki-mecz.jpg",1200,800,"Mecz w hali podczas Mikołajkowego Turnieju: zawodniczka w różowej koszulce czeka na zagrywkę, sędzia na podeście przy siatce","<b>Mikołajkowy Turniej.</b> 10 drużyn.")}
-        {fig("g-podium.jpg",1200,1200,"Młodzi siatkarze z medalami przed ścianką Młodzieżowej Rady Gminy","<b>Medale dla każdego.</b>")}
+        {fig("g-podium.jpg",1200,1200,"Młodzi siatkarze z medalami przed ścianką Młodzieżowej Rady Gminy","<b>Medale dla każdego.</b>","","50% 0%")}
         {fig("plaza-2026.jpg",1200,900,"Drużyny turnieju plażowego w słońcu","<b>Plaża, sierpień 2026.</b>")}
       </ul>
       <p class="linkrow"><a class="btn btn--quiet" href="galeria.html">Zobacz galerię</a></p>
@@ -439,9 +439,12 @@ gal = head("Galeria", "Galeria", f'Wybrane kadry z hali, plaży i zajęć. Pełn
         {fig("g-zawodnik.jpg",800,1200,"Chłopiec z numerem 47 na koszulce stowarzyszenia","<b>Numer 47.</b>","tall","50% 25%")}
         {fig("g-przyjecie.jpg",800,1200,"Dziewczynka w gotowości do przyjęcia piłki","<b>W gotowości.</b>","tall","50% 30%")}
         {fig("mlodziez.jpg",800,1200,"Chłopiec wyskakuje do piłki przy siatce","<b>Atak.</b>","tall","50% 30%")}
-        {fig("g-podium.jpg",1200,1200,"Młodzi zawodnicy z medalami","<b>Medale.</b>")}
+        {fig("g-podium.jpg",1200,1200,"Młodzi zawodnicy z medalami","<b>Medale.</b>","","50% 0%")}
         {fig("g-dyplomy.jpg",1200,800,"Organizatorzy wręczają dyplomy dzieciom","<b>Dyplomy dla drużyn.</b>")}
         {fig("g-radosc.jpg",1200,800,"Siatkarze przybijają piątki","<b>Mikołajkowy Turniej, 22.11.</b>")}
+        {fig("mikolajki-fairplay.jpg",1200,800,"Zawodnicy w czarnych koszulkach podają ręce rywalom po meczu","<b>Podziękowania po meczu.</b>")}
+        {fig("mikolajki-sedzia.jpg",800,1200,"Uśmiechnięty sędzia na podeście przy siatce, w tle siatka z napisem Gmina Siechnice","<b>Sędzia turnieju.</b>","","50% 55%")}
+        {fig("mikolajki-piatki.jpg",1200,800,"Drużyna w niebiesko-białych koszulkach przybija piątki","<b>Piątka dla drużyny.</b>")}
       </ul>
     </div>
   </section>
