@@ -217,7 +217,7 @@ PROJ = [
       "Wycieczka do zajezdni MPK Wrocław i przejazd zabytkowym tramwajem z historykiem.",
       "„Ciekawa lekcja historii”: spotkanie z numizmatykiem o historii pieniądza.",
       "„Dzika łąka”: warsztaty plastyczne z odciskami roślin w gipsie i betonie."], "", ""),
-    ("rekreacja", "Rower i bieganie", "c1", "rajd.jpg", 1200, 900, "Start rajdu rowerowego przy szkole, obok wóz strażacki", "Start rajdu przy SP2 w Siechnicach.",
+    ("rekreacja", "Rower i bieganie", "c1", "rajd-postoj.jpg", 1200, 900, "Uczestnicy rajdu rowerowego, dzieci i dorośli w kaskach, na postoju na łące nad stawem", "Postój na rajdzie rowerowym.",
      "Ruch dla całych rodzin, bez wyników i klasyfikacji.",
      ["I Rowerowy Grądy Odrzańskie Tour: około 13 km z SP2 do Błękitnej Laguny, ognisko na mecie.",
       "Zajęcia o ekologii z organizacją Rodzice dla Klimatu i pokaz strażaków.",
