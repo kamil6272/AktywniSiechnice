@@ -160,7 +160,7 @@ UPCOMING = [
 ]
 PAST = [
     ("22 listopada", "2026", "II Mikołajkowy Turniej Piłki Siatkowej", ["Turniej OPEN w Siechnicach, 10 drużyn. Całe wpisowe poszło na cele charytatywne: leczenie i rehabilitację jednego z naszych kolegów, pomoc dzieciom z gminy i wsparcie seniorów."], ["Thunders", "Będzie Bolało", "Technicy", "MKS"]),
-    ("21 listopada", "2026", "II Turniej Siatkówki dla szkół", ["Z Młodzieżową Radą Gminy Siechnice w hali SP2: 21 drużyn, ponad 60 młodych zawodników w 4 kategoriach wiekowych i chwilami ponad 100 osób na hali."], None),
+    ("21 listopada", "2026", "II Turniej Siatkówki dla dzieci i młodzieży", ["Z Młodzieżową Radą Gminy Siechnice w hali SP2: 21 drużyn, ponad 60 młodych zawodników w 4 kategoriach wiekowych i chwilami ponad 100 osób na hali."], None),
     ("Piknik RMS", "2026", "Targi organizacji pozarządowych", ["Pokazaliśmy nasze działania na pikniku Rady Mieszkańców Siechnic, razem ze Szkołą Tenisa Avo Tenis."], None),
     ("15 sierpnia", "2026", "Turniej siatkówki plażowej dwójek", ["Mecze do dwóch wygranych setów. Każdy uczestnik dostał pamiątkowy medal, wodę i grill."], None),
     ("18 lipca", "2026", "Pokaz technik survivalowych i szkolenie bushcraftowe", ["Sześć godzin w lasach wokół Siechnic dla dzieci i dorosłych: schronienia, biwakowanie, pozyskiwanie wody, rozpalanie ognia."], None),
@@ -190,7 +190,7 @@ PROJ = [
      "Nasz największy projekt: treningi dla dzieci i młodzieży, granie dla dorosłych i turnieje przez cały rok.",
      ["Treningi dla klas 1–4 i 5–8 w Siechnicach, Kotowicach i Świętej Katarzynie. Pierwszy tydzień za darmo.",
       "Amatorskie granie dla dorosłych w Siechnicach, Radwanicach, Świętej Katarzynie i Żernikach Wrocławskich.",
-      "Turnieje halowe i plażowe, w tym charytatywny Mikołajkowy Turniej i turnieje szkół z Młodzieżową Radą Gminy.",
+      "Turnieje halowe i plażowe, w tym charytatywny Mikołajkowy Turniej i turnieje dzieci i młodzieży z Młodzieżową Radą Gminy.",
       "Wyjazdy, np. Twardogóra Volley Camp w marcu 2027."],
      f'<a class="btn" href="{FORM}" rel="noopener">Zapisz dziecko</a>', "30% 30%"),
     ("tenis", "Tenis stołowy i ziemny", "c2", "tenis-stolowy.jpg", 1200, 800, "Trenerka pokazuje chłopcu chwyt rakietki", "Kurs tenisa stołowego z trenerem.",
@@ -254,7 +254,7 @@ index = f'''
         <div data-slot="hero" data-alt="Dwoje dzieci w koszulkach Aktywnych Siechnic ściska się na hali">
           <img src="images/hero.jpg" sizes="(min-width: 60rem) 55vw, 100vw" width="1066" height="1600" alt="Dziewczynka i chłopiec w kolorowych koszulkach Aktywnych Siechnic ściskają się po meczu na hali" style="object-position: 50% 30%" fetchpriority="high">
         </div>
-        <figcaption>Turniej szkół z Młodzieżową Radą Gminy Siechnice, 21 listopada 2026.</figcaption>
+        <figcaption>Turniej dzieci i młodzieży z Młodzieżową Radą Gminy Siechnice, 21 listopada 2026.</figcaption>
       </figure>
     </div>
   </section>
@@ -288,7 +288,7 @@ index = f'''
       </div>
       <div class="split2">
         {rows(UPCOMING)}
-        <figure class="photo"><div class="frame"><img src="images/mlodziez.jpg" width="800" height="1200" alt="Chłopiec wyskakuje wysoko do piłki przy siatce w hali" loading="lazy" style="object-position: 50% 30%"></div><figcaption>Turniej szkół, 21 listopada 2026.</figcaption></figure>
+        <figure class="photo"><div class="frame"><img src="images/mlodziez.jpg" width="800" height="1200" alt="Chłopiec wyskakuje wysoko do piłki przy siatce w hali" loading="lazy" style="object-position: 50% 30%"></div><figcaption>Turniej dzieci i młodzieży, 21 listopada 2026.</figcaption></figure>
       </div>
     </div>
   </section>
@@ -301,7 +301,7 @@ index = f'''
       </div>
       {rows(PAST[:2])}
       <ul class="gal gal--4 linkrow">
-        {fig("turniej-mlodziezowy.jpg",1200,800,"Kilkadziesiąt dzieci na wspólnym zdjęciu w hali sportowej","<b>Turniej szkół.</b> 21 drużyn.")}
+        {fig("turniej-mlodziezowy.jpg",1200,800,"Kilkadziesiąt dzieci na wspólnym zdjęciu w hali sportowej","<b>Turniej dzieci i młodzieży.</b> 21 drużyn.")}
         {fig("g-radosc.jpg",1200,800,"Siatkarze przybijają piątki po wygranej akcji","<b>Mikołajkowy Turniej.</b> 10 drużyn.")}
         {fig("g-podium.jpg",1200,1200,"Młodzi siatkarze z medalami przed ścianką Młodzieżowej Rady Gminy","<b>Medale dla każdego.</b>")}
         {fig("plaza-2026.jpg",1200,900,"Drużyny turnieju plażowego w słońcu","<b>Plaża, sierpień 2026.</b>")}
@@ -336,7 +336,7 @@ onas = head("O nas", "O nas", "Sąsiedzi z gminy Siechnice, którzy po pracy org
         <p class="note" style="color: var(--color-ink-2)">Działamy na podstawie regulaminu stowarzyszenia zwykłego z 9 grudnia 2023 r. i ustawy Prawo o stowarzyszeniach. Pracujemy społecznie, korzystamy z pomocy wolontariuszy i nie prowadzimy działalności gospodarczej. Utrzymujemy się ze składek członkowskich, darowizn i dotacji, a cały majątek służy wyłącznie celom stowarzyszenia.</p>
         <p class="note" style="color: var(--color-ink-2)">Działamy na terenie całej Polski, ale przede wszystkim w mieście i gminie Siechnice: w Siechnicach, Radwanicach, Kotowicach, Świętej Katarzynie i Żernikach Wrocławskich.</p>
       </div>
-      <figure class="photo"><div class="frame"><img src="images/turniej-mlodziezowy.jpg" width="1200" height="800" alt="Uczestnicy turnieju szkół na wspólnym zdjęciu w hali w Siechnicach" loading="lazy"></div><figcaption>Turniej szkół, listopad 2026.</figcaption></figure>
+      <figure class="photo"><div class="frame"><img src="images/turniej-mlodziezowy.jpg" width="1200" height="800" alt="Uczestnicy turnieju dzieci i młodzieży na wspólnym zdjęciu w hali w Siechnicach" loading="lazy"></div><figcaption>Turniej dzieci i młodzieży, listopad 2026.</figcaption></figure>
     </div>
   </section>
 
@@ -432,9 +432,9 @@ gal = head("Galeria", "Galeria", f'Wybrane kadry z hali, plaży i zajęć. Pełn
            [("hala", "Turnieje w hali"), ("plaza", "Siatkówka plażowa"), ("zajecia", "Zajęcia i wyjazdy")]) + f'''
   <section class="section" id="hala" aria-labelledby="h-t">
     <div class="container">
-      <div class="head opens"><h2 id="h-t">Turnieje w hali</h2><p class="lead">Turniej szkół i II Mikołajkowy Turniej, listopad 2026.</p></div>
+      <div class="head opens"><h2 id="h-t">Turnieje w hali</h2><p class="lead">Turniej dzieci i młodzieży i II Mikołajkowy Turniej, listopad 2026.</p></div>
       <ul class="gal">
-        {fig("turniej-mlodziezowy.jpg",1200,800,"Uczestnicy turnieju szkół na wspólnym zdjęciu w hali","<b>Turniej szkół.</b> 21 drużyn i ich kibice.","is-wide")}
+        {fig("turniej-mlodziezowy.jpg",1200,800,"Uczestnicy turnieju dzieci i młodzieży na wspólnym zdjęciu w hali","<b>Turniej dzieci i młodzieży.</b> 21 drużyn i ich kibice.","is-wide")}
         {fig("hero.jpg",1066,1600,"Dzieci w koszulkach stowarzyszenia ściskają się po meczu","<b>Po meczu.</b>","tall","50% 30%")}
         {fig("g-zawodnik.jpg",800,1200,"Chłopiec z numerem 47 na koszulce stowarzyszenia","<b>Numer 47.</b>","tall","50% 25%")}
         {fig("g-przyjecie.jpg",800,1200,"Dziewczynka w gotowości do przyjęcia piłki","<b>W gotowości.</b>","tall","50% 30%")}
