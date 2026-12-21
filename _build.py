@@ -243,7 +243,7 @@ index = f'''
         <ul class="facts">
           <li><b>3</b>miejscowości z treningami dzieci</li>
           <li><b>21</b>drużyn na turnieju dzieci i młodzieży w listopadzie</li>
-          <li><b>10</b>drużyn grało charytatywnie 22.11</li>
+          <li><b>10</b>drużyn grało charytatywnie 22.11.2026 w II Turnieju Mikołajkowym</li>
         </ul>
         <div class="hero__actions">
           <a class="btn" href="{FORM}" rel="noopener">Zapisz dziecko na siatkówkę</a>
