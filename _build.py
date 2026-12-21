@@ -159,7 +159,7 @@ UPCOMING = [
       "Zapisy trwały do 18 grudnia 2026. O wolne miejsca pytaj: Kamil Piwowarski, 661 455 403."], None),
 ]
 PAST = [
-    ("22 listopada", "2026", "II Mikołajkowy Turniej Piłki Siatkowej", ["Turniej OPEN w Siechnicach, 10 drużyn. Całe wpisowe poszło na cele charytatywne: leczenie i rehabilitację jednego z naszych kolegów, pomoc dzieciom z gminy i wsparcie seniorów."], ["Thunders", "Będzie Bolało", "Technicy", "MKS"]),
+    ("22 listopada", "2026", "II Mikołajkowy Turniej Piłki Siatkowej", ["Turniej OPEN w Siechnicach, 10 drużyn. Całe wpisowe zostało przeznaczone na cele charytatywne: leczenie i rehabilitację jednego z naszych kolegów, pomoc dzieciom z gminy i wsparcie seniorów."], ["Thunders", "Będzie Bolało", "Technicy", "MKS"]),
     ("21 listopada", "2026", "II Turniej Siatkówki dla dzieci i młodzieży", ["Z Młodzieżową Radą Gminy Siechnice w hali SP2: 21 drużyn, ponad 60 młodych zawodników w 4 kategoriach wiekowych i chwilami ponad 100 osób na hali."], None),
     ("Piknik RMS", "2026", "Targi organizacji pozarządowych", ["Pokazaliśmy nasze działania na pikniku Rady Mieszkańców Siechnic, razem ze Szkołą Tenisa Avo Tenis."], None),
     ("15 sierpnia", "2026", "Turniej siatkówki plażowej dwójek", ["Mecze do dwóch wygranych setów. Każdy uczestnik dostał pamiątkowy medal, wodę i grill."], None),
