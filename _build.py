@@ -192,7 +192,7 @@ PROJ = [
       "Amatorskie granie dla dorosłych w Siechnicach, Radwanicach, Świętej Katarzynie i Żernikach Wrocławskich.",
       "Turnieje halowe i plażowe, w tym charytatywny Mikołajkowy Turniej i turnieje dzieci i młodzieży z Młodzieżową Radą Gminy.",
       "Wyjazdy, np. Twardogóra Volley Camp w marcu 2027."],
-     f'<a class="btn" href="{FORM}" rel="noopener">Zapisz dziecko</a>', "30% 30%"),
+     f'<a class="btn" href="{FORM}" rel="noopener">Zapisz dziecko</a>', "50% 8%"),
     ("tenis", "Tenis stołowy i ziemny", "c2", "tenis-stolowy.jpg", 1200, 800, "Trenerka pokazuje chłopcu chwyt rakietki", "Kurs tenisa stołowego z trenerem.",
      "Wykorzystujemy stoły i sale, które już są w szkołach, i walczymy o lepsze korty w gminie.",
      ["Kurs z trenerem z podstaw tenisa stołowego dla dzieci i młodzieży w szkołach podstawowych w Siechnicach.",
