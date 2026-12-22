@@ -29,9 +29,8 @@
     'avo-tenis': ['Szkoła Tenisa Avo Tenis', ''],
     'pomagamy': ['PomagaMY', ''],
   };
-  function sponsorStrip(d) {
-    const ids = (Array.isArray(d.sponsors) ? d.sponsors : []).filter((k) => typeof k === 'string' && Object.hasOwn(SPONSORS, k));
-    if (!ids.length) return null;
+  function sponsorStrip() {
+    const ids = Object.keys(SPONSORS); // zawsze pełny skład, jak na stronie głównej
     const box = el('div', 'news-sponsors');
     box.append(el('span', 'news-sponsors__t', 'Wspierają:'));
     const ul = el('ul');
@@ -98,13 +97,13 @@
     richText(text, d.body);
     const link = str(d.link, 500);
     if (link.startsWith('https://')) { const p = el('p'); const a = el('a', 'btn btn--quiet', str(d.linkLabel, 60) || 'Więcej informacji'); a.href = link; a.rel = 'noopener'; p.append(a); text.append(p); }
-    const sp = sponsorStrip(d); if (sp) text.append(sp);
     art.append(text);
     if (photos.length) {
       const g = el('ul', 'news-photos' + (photos.length === 1 ? ' news-photos--one' : '') + (photos.length % 2 === 0 ? ' news-photos--even' : ''));
       photos.forEach(([u, alt, pos], i) => { const li = el('li'); const f = el('div', 'frame'); const im = el('img'); im.src = u; if (pos) im.style.objectPosition = pos; im.alt = alt || (str(d.title, 120) + ', zdjęcie ' + (i + 1)); im.loading = i ? 'lazy' : 'eager'; f.append(im); li.append(f); g.append(li); });
       art.append(g);
     }
+    art.append(sponsorStrip());
     return art;
   }
 
