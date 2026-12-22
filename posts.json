@@ -313,23 +313,42 @@
    "published": true,
    "createdAt": 0,
    "title": "Dwa nasze projekty w budżecie obywatelskim Siechnic",
-   "lead": "Zgłosiliśmy dwa projekty do budżetu obywatelskiego Siechnic: nr 5 i nr 20. Głosowanie już się zakończyło, a projekt nr 5 wygrał.",
-   "body": "Aktualizacja: głosowanie się zakończyło, a nasz projekt nr 5 wygrał! Więcej we wpisie „Nasz projekt wygrał w budżecie obywatelskim Siechnic”.\n\nNasze stowarzyszenie zgłosiło dwa projekty do budżetu obywatelskiego Siechnic. Kończy się głosowanie, a wciąż brakuje głosów, aby nasze inicjatywy zostały zrealizowane.\n\nBardzo prosimy o poświęcenie 5 minut i zagłosowanie na projekt nr 5 lub nr 20.\n\nGłosować mogą także niepełnoletni powyżej 13. roku życia. Potrzebne jest zdjęcie zgody opiekuna. Formularz zgody jest do pobrania na stronie budżetu obywatelskiego.\n\nJeśli ktoś potrzebuje wydruku zgody albo pomocy przy samym głosowaniu, chętnie pomożemy. Napisz do Kamila Piwowarskiego na Facebooku albo zadzwoń: 661 455 403.\n\nGłosujemy tutaj: https://gminasiechnice.konsultacjejst.pl/budzet-obywatelski\n\nKażdy głos ma bardzo duże znaczenie, bo do tej pory zagłosowało niewiele osób.",
-   "photos": [],
+   "lead": "Zgłosiliśmy do budżetu obywatelskiego Siechnic strefę street workout (projekt nr 5) i rozwój infrastruktury tenisowej (projekt nr 20). Głosowanie trwało od 5 do 18 września 2026 r., a projekt nr 5 wygrał.",
+   "body": "Aktualizacja: głosowanie się zakończyło, a nasz projekt nr 5 wygrał! Więcej we wpisie „Strefa street workout w Siechnicach wygrała w budżecie obywatelskim”.\n\nNasze stowarzyszenie zgłosiło dwa projekty do budżetu obywatelskiego Siechnic. Kończy się głosowanie, a wciąż brakuje głosów, aby nasze inicjatywy zostały zrealizowane.\n\nNasze projekty:\n- nr 5: Budowa strefy street workout (kalistenika) w Siechnicach,\n- nr 20: Aktywne Siechnice – rozwój infrastruktury tenisowej.\n\nGłosowanie trwało od 5 do 18 września 2026 r. w okręgu 1. Bardzo prosimy o poświęcenie 5 minut i zagłosowanie na projekt nr 5 lub nr 20.\n\nGłosować mogą także niepełnoletni powyżej 13. roku życia. Potrzebne jest zdjęcie zgody opiekuna. Formularz zgody jest do pobrania na stronie budżetu obywatelskiego.\n\nJeśli ktoś potrzebuje wydruku zgody albo pomocy przy samym głosowaniu, chętnie pomożemy. Napisz do Kamila Piwowarskiego na Facebooku albo zadzwoń: 661 455 403.\n\nGłosujemy tutaj: https://gminasiechnice.konsultacjejst.pl/budzet-obywatelski\n\nKażdy głos ma bardzo duże znaczenie, bo do tej pory zagłosowało niewiele osób.",
+   "photos": [
+    {
+     "src": "images/budzet-plakat.jpg",
+     "alt": "Plakat Głosujmy razem: budżet obywatelski Gminy Siechnice 5–18.09.2026, projekt nr 5 strefa street workout i projekt nr 20 rozwój infrastruktury tenisowej",
+     "pos": "50% 0%",
+     "fit": "contain"
+    }
+   ],
    "link": "https://gminasiechnice.konsultacjejst.pl/budzet-obywatelski",
    "linkLabel": "Zagłosuj w budżecie obywatelskim"
   },
   {
    "id": "budzet-wygrana-2026",
    "kind": "aktualnosc",
-   "date": "2026-10-01",
+   "date": "2026-09-19",
    "dateLabel": "2026",
    "published": true,
    "createdAt": 0,
-   "title": "Nasz projekt wygrał w budżecie obywatelskim Siechnic",
-   "lead": "Projekt nr 5, zgłoszony przez Stowarzyszenie Aktywni Siechnice, wygrał w głosowaniu budżetu obywatelskiego Siechnic. Dziękujemy wszystkim, którzy oddali na niego głos!",
-   "body": "Mamy to! Projekt nr 5, który zgłosiło nasze stowarzyszenie, wygrał w głosowaniu budżetu obywatelskiego Siechnic.\n\nDziękujemy każdej osobie, która poświęciła kilka minut i zagłosowała, a także rodzicom i opiekunom, którzy pomogli zagłosować młodzieży powyżej 13. roku życia. Każdy głos miał znaczenie.\n\nO realizacji projektu będziemy informować na bieżąco w Aktualnościach i na Facebooku.",
-   "photos": [],
+   "title": "Strefa street workout w Siechnicach wygrała w budżecie obywatelskim",
+   "lead": "Projekt nr 5, Budowa strefy street workout (kalistenika) w Siechnicach, zgłoszony przez nasze stowarzyszenie, wygrał w głosowaniu budżetu obywatelskiego. Dziękujemy wszystkim, którzy oddali na niego głos!",
+   "body": "Mamy to! Projekt nr 5, Budowa strefy street workout (kalistenika) w Siechnicach, który zgłosiło nasze stowarzyszenie, wygrał w głosowaniu budżetu obywatelskiego Gminy Siechnice. Głosowanie trwało od 5 do 18 września 2026 r.\n\nW Siechnicach powstanie miejsce do ćwiczeń na świeżym powietrzu: drążki, poręcze, drabinki i kółka do ćwiczeń z ciężarem własnego ciała. To aktywność fizyczna, zdrowy styl życia i nowe miejsce spotkań dla każdego mieszkańca.\n\nDziękujemy każdej osobie, która poświęciła kilka minut i zagłosowała, a także rodzicom i opiekunom, którzy pomogli zagłosować młodzieży powyżej 13. roku życia. Każdy głos miał znaczenie.\n\nO realizacji projektu będziemy informować na bieżąco w Aktualnościach i na Facebooku.",
+   "photos": [
+    {
+     "src": "images/budzet-workout.jpg",
+     "alt": "Wizualizacja strefy street workout: zielone drążki, poręcze, drabinka i kółka gimnastyczne",
+     "fit": "contain"
+    },
+    {
+     "src": "images/budzet-projekt5.jpg",
+     "alt": "Karta projektu nr 5: Budowa strefy street workout (kalistenika) w Siechnicach",
+     "pos": "50% 0%",
+     "fit": "contain"
+    }
+   ],
    "link": "https://gminasiechnice.konsultacjejst.pl/budzet-obywatelski",
    "linkLabel": "Budżet obywatelski Siechnic"
   }

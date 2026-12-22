@@ -103,7 +103,7 @@
   // Pełna relacja: tytuł, zajawka, opis, link i zdjęcia (pierwsze duże, kolejne po dwa w rzędzie).
   function article(id, d) {
     const art = el('article', 'news-article'); art.id = 'w-' + id;
-    const photos = (Array.isArray(d.photos) ? d.photos : []).map((p) => [photoUrl(p), photoAlt(p), photoPos(p)]).filter(([u]) => u).slice(0, 12);
+    const photos = (Array.isArray(d.photos) ? d.photos : []).map((p) => [photoUrl(p), photoAlt(p), photoPos(p), !!(p && p.fit === 'contain')]).filter(([u]) => u).slice(0, 12);
     const back = el('a', 'news-back', '← Wszystkie aktualności'); back.href = 'aktualnosci.html';
     const text = el('div', 'news-article__text');
     text.append(back, meta(d), el('h2', null, str(d.title, 200)));
@@ -115,7 +115,7 @@
     art.append(text);
     if (photos.length) {
       const g = el('ul', 'news-photos' + (photos.length === 1 ? ' news-photos--one' : '') + (photos.length % 2 === 0 ? ' news-photos--even' : ''));
-      photos.forEach(([u, alt, pos], i) => { const li = el('li'); const f = el('div', 'frame'); const im = el('img'); im.src = u; if (pos) im.style.objectPosition = pos; im.alt = alt || (str(d.title, 120) + ', zdjęcie ' + (i + 1)); im.loading = i ? 'lazy' : 'eager'; f.append(im); li.append(f); g.append(li); });
+      photos.forEach(([u, alt, pos, whole], i) => { const li = el('li'); const f = el('div', whole ? 'frame frame--whole' : 'frame'); const im = el('img'); im.src = u; if (pos) im.style.objectPosition = pos; im.alt = alt || (str(d.title, 120) + ', zdjęcie ' + (i + 1)); im.loading = i ? 'lazy' : 'eager'; f.append(im); li.append(f); g.append(li); });
       art.append(g);
     }
     art.append(sponsorStrip());
