@@ -183,6 +183,10 @@
      "alt": "Uczestnicy turnieju plażowego w Zębicach na wspólnym zdjęciu przy siatce"
     },
     {
+     "src": "images/zebice-boisko.jpg",
+     "alt": "Mecz na boisku plażowym w Zębicach, zawodnicy w koszulkach Aktywni Siechnice, piłka nad siatką"
+    },
+    {
      "src": "images/zebice-mecz.jpg",
      "alt": "Mecz trójek na boisku plażowym w Zębicach"
     },
@@ -206,6 +210,16 @@
     {
      "src": "images/zebice-zwyciezca.jpg",
      "alt": "Zawodnik z pucharem na boisku plażowym",
+     "pos": "50% 25%"
+    },
+    {
+     "src": "images/zebice-organizatorzy.jpg",
+     "alt": "Dwaj organizatorzy turnieju na tle drzew, jeden w koszulce Aktywni Siechnice z numerem 21",
+     "pos": "50% 20%"
+    },
+    {
+     "src": "images/zebice-kreatywni.jpg",
+     "alt": "Dzieci w pomarańczowych koszulkach Destination Imagination Polska z opiekunem na festynie",
      "pos": "50% 25%"
     }
    ],
