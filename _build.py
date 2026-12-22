@@ -159,16 +159,16 @@ UPCOMING = [
       "Zapisy trwały do 18 grudnia 2026. O wolne miejsca pytaj: Kamil Piwowarski, 661 455 403."], None),
 ]
 PAST = [
-    ("22 listopada", "2026", "II Mikołajkowy Turniej Piłki Siatkowej", ["Turniej OPEN w Siechnicach, 10 drużyn. Całe wpisowe zostało przeznaczone na cele charytatywne: leczenie i rehabilitację jednego z naszych kolegów, pomoc dzieciom z gminy i wsparcie seniorów.", '<a href="aktualnosci.html#w-mikolajki-2026">Relacja i zdjęcia z turnieju</a>' ], ["Thunders", "Będzie Bolało", "Technicy", "MKS"]),
-    ("21 listopada", "2026", "II Turniej Siatkówki dla dzieci i młodzieży", ["Z Młodzieżową Radą Gminy Siechnice w hali SP2: 21 drużyn, ponad 60 młodych zawodników w 4 kategoriach wiekowych i chwilami ponad 100 osób na hali."], None),
-    ("Piknik RMS", "2026", "Targi organizacji pozarządowych", ["Pokazaliśmy nasze działania na pikniku Rady Mieszkańców Siechnic, razem ze Szkołą Tenisa Avo Tenis."], None),
-    ("15 sierpnia", "2026", "Turniej siatkówki plażowej dwójek", ["Mecze do dwóch wygranych setów. Każdy uczestnik dostał pamiątkowy medal, wodę i grill."], None),
-    ("18 lipca", "2026", "Pokaz technik survivalowych i szkolenie bushcraftowe", ["Sześć godzin w lasach wokół Siechnic dla dzieci i dorosłych: schronienia, biwakowanie, pozyskiwanie wody, rozpalanie ognia."], None),
-    ("20 czerwca", "2026", "I Rowerowy Grądy Odrzańskie Tour", ["Rodzinny rajd z SP2 do Błękitnej Laguny, zajęcia o ekologii, pokaz pierwszej pomocy strażaków z OSP Siechnice i ognisko na mecie."], None),
-    ("7 czerwca", "2026", "Turniej plażowy na Dzień Dziecka", ["Turniej drużyn trzyosobowych z LKS Szaluna Zębice w Zębicach."], None),
-    ("26 kwietnia", "2026", "Integracyjny Turniej Piłki Siatkowej Powiatu Wrocławskiego", ["Grupy damskie i mieszane w hali SP2 w Siechnicach, mecz pokazowy juniorów i kurs samoobrony dla kobiet. Projekt współfinansowany przez Powiat Wrocławski."], None),
-    ("6 września", "2025", "III Turniej Siatkówki Plażowej", ["Rekordowe 9 drużyn na pikniku Rady Mieszkańców Siechnic, mimo deszczu na starcie."], ["Kraken", "Nietoperze", "Piaskowe Tygrysy"]),
-    ("2024", "", "Pierwsze projekty z gminą", ["Kurs tenisa stołowego z trenerem, tenis ziemny na hali, zajęcia z dietetykiem, wycieczka zabytkowym tramwajem i zbiórka dla Oławskiego Przytuliska dla Zwierząt."], None),
+    ("22 listopada", "2026", "II Mikołajkowy Turniej Piłki Siatkowej", ["Turniej OPEN w Siechnicach, 10 drużyn. Całe wpisowe zostało przeznaczone na cele charytatywne: leczenie i rehabilitację jednego z naszych kolegów, pomoc dzieciom z gminy i wsparcie seniorów.", '<a class="more" href="aktualnosci.html#w-mikolajki-2026">Relacja i zdjęcia</a>'], ["Thunders", "Będzie Bolało", "Technicy", "MKS"]),
+    ("21 listopada", "2026", "II Turniej Siatkówki dla dzieci i młodzieży", ["Z Młodzieżową Radą Gminy Siechnice w hali SP2: 21 drużyn, ponad 60 młodych zawodników w 4 kategoriach wiekowych i chwilami ponad 100 osób na hali.", '<a class="more" href="aktualnosci.html#w-turniej-mlodziez-2026">Relacja i zdjęcia</a>'], None),
+    ("Piknik RMS", "2026", "Targi organizacji pozarządowych", ["Pokazaliśmy nasze działania na pikniku Rady Mieszkańców Siechnic, razem ze Szkołą Tenisa Avo Tenis.", '<a class="more" href="aktualnosci.html#w-piknik-rms-2026">Relacja i zdjęcia</a>'], None),
+    ("15 sierpnia", "2026", "Turniej siatkówki plażowej dwójek", ["Mecze do dwóch wygranych setów. Każdy uczestnik dostał pamiątkowy medal, wodę i grill.", '<a class="more" href="aktualnosci.html#w-plaza-2026-08">Relacja i zdjęcia</a>'], None),
+    ("18 lipca", "2026", "Pokaz technik survivalowych i szkolenie bushcraftowe", ["Sześć godzin w lasach wokół Siechnic dla dzieci i dorosłych: schronienia, biwakowanie, pozyskiwanie wody, rozpalanie ognia.", '<a class="more" href="aktualnosci.html#w-survival-2026">Relacja i zdjęcia</a>'], None),
+    ("20 czerwca", "2026", "I Rowerowy Grądy Odrzańskie Tour", ["Rodzinny rajd z SP2 do Błękitnej Laguny, zajęcia o ekologii, pokaz pierwszej pomocy strażaków z OSP Siechnice i ognisko na mecie.", '<a class="more" href="aktualnosci.html#w-rajd-2026">Relacja i zdjęcia</a>'], None),
+    ("7 czerwca", "2026", "Turniej plażowy na Dzień Dziecka", ["Turniej drużyn trzyosobowych z LKS Szaluna Zębice w Zębicach.", '<a class="more" href="aktualnosci.html#w-plaza-dzien-dziecka-2026">Relacja i zdjęcia</a>'], None),
+    ("26 kwietnia", "2026", "Integracyjny Turniej Piłki Siatkowej Powiatu Wrocławskiego", ["Grupy damskie i mieszane w hali SP2 w Siechnicach, mecz pokazowy juniorów i kurs samoobrony dla kobiet. Projekt współfinansowany przez Powiat Wrocławski.", '<a class="more" href="aktualnosci.html#w-powiat-2026">Relacja i zdjęcia</a>'], None),
+    ("6 września", "2025", "III Turniej Siatkówki Plażowej", ["Rekordowe 9 drużyn na pikniku Rady Mieszkańców Siechnic, mimo deszczu na starcie.", '<a class="more" href="aktualnosci.html#w-plaza-2025">Relacja i zdjęcia</a>'], ["Kraken", "Nietoperze", "Piaskowe Tygrysy"]),
+    ("2024", "", "Pierwsze projekty z gminą", ["Kurs tenisa stołowego z trenerem, tenis ziemny na hali, zajęcia z dietetykiem, wycieczka zabytkowym tramwajem i zbiórka dla Oławskiego Przytuliska dla Zwierząt.", '<a class="more" href="aktualnosci.html#w-projekty-2024">Relacja i zdjęcia</a>'], None),
 ]
 PLANS = [
     ("2027–2028", "", "Rozwój siatkówki w gminie Siechnice", ["Więcej grup treningowych i turniejów w Siechnicach, Radwanicach, Świętej Katarzynie i Żernikach Wrocławskich. Zgłoszony pomysł grantowy, 50 000 zł."], None),
@@ -180,9 +180,11 @@ def rows(data):
     out = []
     for when, yr, h, ps, pod in data:
         y = f"<small>{yr}</small>" if yr else ""
-        p = "".join(f"<p>{x}</p>" for x in ps)
+        more = [x for x in ps if 'class="more"' in x]
+        p = "".join(f"<p>{x}</p>" for x in ps if x not in more)
         po = ('<ol class="podium">' + "".join(f"<li><b>{i+1}.</b>{n}</li>" for i, n in enumerate(pod)) + "</ol>") if pod else ""
-        out.append(f'<li><span class="when">{when}{y}</span><h3>{h}</h3>{p}{po}</li>')
+        mo = "".join(f'<p class="rows-more">{x}</p>' for x in more)
+        out.append(f'<li><span class="when">{when}{y}</span><h3>{h}</h3>{p}{po}{mo}</li>')
     return '<ul class="rows">' + "".join(out) + "</ul>"
 
 PROJ = [
