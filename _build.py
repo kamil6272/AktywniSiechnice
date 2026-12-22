@@ -72,7 +72,7 @@ FOOT = f'''<footer class="footer">
       <div><p>Kontakt</p><ul><li>aktywnisiechnice@gmail.com</li><li>661 455 403</li><li><a href="{FB}" rel="noopener">Facebook</a></li><li><a href="wesprzyj.html">Wesprzyj nas</a></li></ul></div>
     </div>
     <small>Stowarzyszenie Aktywni Siechnice, stowarzyszenie zwykłe wpisane 13 grudnia 2023 r. pod poz. 100 do ewidencji Starosty Powiatu Wrocławskiego, NIP 896-163-32-13. ul. Sportowa 2A/4, 55-011 Siechnice.</small>
-    <small class="partners">Współpracujemy z Gminą Siechnice, Powiatem Wrocławskim, Radą Mieszkańców Siechnic, Młodzieżową Radą Gminy Siechnice, Radą Seniorów Gminy Siechnice, CUS Siechnice, OSP Siechnice i Szkołą Tenisa Avo Tenis. Wspierają nas Klimat OK, Mokry Nos Studio i PS Nieruchomości.</small>
+    <small class="partners">Współpracujemy z Gminą Siechnice, Powiatem Wrocławskim, Radą Mieszkańców Siechnic, Młodzieżową Radą Gminy Siechnice, Radą Seniorów Gminy Siechnice, Radą Sportu Gminy Siechnice, Radą ds. Osób z Niepełnosprawnościami, CUS Siechnice, OSP Siechnice i Szkołą Tenisa Avo Tenis. Wspierają nas Klimat OK, Mokry Nos Studio i PS Nieruchomości.</small>
     <small data-credits>Zdjęcia: archiwum stowarzyszenia, fot. m.in. Wojciech (Vojtek) Kaczkowski i Iga Sandomierska.</small>
   </div>
 </footer>'''
@@ -155,7 +155,7 @@ SPONSORS = [
     ("Szkoła Tenisa Avo Tenis", "avo-tenis", ""),
     ("PomagaMY", "pomagamy", ""),
 ]
-PARTNERS = ["Rada Mieszkańców Siechnic", "Młodzieżowa Rada Gminy Siechnice", "Rada Seniorów Gminy Siechnice", "CUS Siechnice", "OSP Siechnice"]
+PARTNERS = ["Rada Mieszkańców Siechnic", "Młodzieżowa Rada Gminy Siechnice", "Rada Seniorów Gminy Siechnice", "Rada Sportu Gminy Siechnice", "Rada ds. Osób z Niepełnosprawnościami", "CUS Siechnice", "OSP Siechnice"]
 def sponsors_bar():
     items = []
     for name, slug, url, *cap in SPONSORS:
