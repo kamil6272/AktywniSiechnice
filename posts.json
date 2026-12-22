@@ -197,6 +197,16 @@
     {
      "src": "images/zebice-gra.jpg",
      "alt": "Zawodnicy w trakcie meczu na piasku"
+    },
+    {
+     "src": "images/zebice-puchar.jpg",
+     "alt": "Trzech zawodników w białych koszulkach z pucharem na piasku",
+     "pos": "50% 25%"
+    },
+    {
+     "src": "images/zebice-zwyciezca.jpg",
+     "alt": "Zawodnik z pucharem na boisku plażowym",
+     "pos": "50% 25%"
     }
    ],
    "link": "https://www.facebook.com/profile.php?id=61552461014780",
