@@ -147,6 +147,7 @@ CTA = '''<section class="cta" aria-labelledby="cta-t">
 # Gdy pliku nie ma, w kafelku jest nazwa.
 import os as _os
 SPONSORS = [
+    ("Gmina Siechnice", "gmina-siechnice", "https://www.siechnice.gmina.pl/", True),
     ("Powiat Wrocławski", "powiat-wroclawski", "https://www.powiatwroclawski.pl/"),
     ("Klimat OK", "klimat-ok", ""),
     ("Mokry Nos Studio", "mokry-nos-studio", ""),
@@ -154,12 +155,13 @@ SPONSORS = [
     ("Szkoła Tenisa Avo Tenis", "avo-tenis", ""),
     ("PomagaMY", "pomagamy", ""),
 ]
-PARTNERS = ["Gmina Siechnice", "Rada Mieszkańców Siechnic", "Młodzieżowa Rada Gminy Siechnice", "Rada Seniorów Gminy Siechnice", "CUS Siechnice", "OSP Siechnice"]
+PARTNERS = ["Rada Mieszkańców Siechnic", "Młodzieżowa Rada Gminy Siechnice", "Rada Seniorów Gminy Siechnice", "CUS Siechnice", "OSP Siechnice"]
 def sponsors_bar():
     items = []
-    for name, slug, url in SPONSORS:
+    for name, slug, url, *cap in SPONSORS:
         logo = next((f"images/sponsorzy/{slug}.{e}" for e in ("svg", "png", "webp", "jpg") if _os.path.exists(f"images/sponsorzy/{slug}.{e}")), "")
-        inner = f'<img src="{logo}" alt="{name}" loading="lazy">' if logo else f'<span class="sponsor__name">{name}</span>'
+        # cap=True: herb bez napisu, więc pod logo dodajemy nazwę
+        inner = (f'<img src="{logo}" alt="{"" if cap else name}" loading="lazy">' + (f'<span class="sponsor__cap">{name}</span>' if cap else "")) if logo else f'<span class="sponsor__name">{name}</span>'
         tag = f'<a class="sponsor" href="{url}" rel="noopener">{inner}</a>' if url else f'<span class="sponsor">{inner}</span>'
         items.append(f"<li>{tag}</li>")
     return f'''<section class="sponsors" aria-labelledby="sp-t">
