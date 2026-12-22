@@ -273,3 +273,14 @@ fieldset.fld-row { border-left: 4px solid var(--as-orange); padding-left: var(--
 .filters[hidden] { display: none; }
 .rows-more { margin-top: var(--space-sm); }
 .rows-more a { font-family: var(--font-display); font-weight: 600; font-size: var(--text-sm); color: var(--color-ink); }
+
+/* Pasek sponsorów na stronie głównej */
+.sponsors { padding: var(--space-2xl) 0 var(--space-xl); border-top: 1px solid color-mix(in oklab, var(--color-ink) 14%, transparent); }
+.sponsors__title { font-size: clamp(1.6rem, 1.5vw + 1rem, 2.2rem); line-height: 1; margin: 0 0 var(--space-lg); color: var(--color-ink); }
+.sponsors__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-md); }
+.sponsor { display: flex; align-items: center; justify-content: center; height: 96px; padding: var(--space-sm) var(--space-md); background: #fff; border: 1px solid color-mix(in oklab, var(--color-ink) 12%, transparent); color: var(--color-ink); text-decoration: none; text-align: center; }
+a.sponsor:hover { border-color: var(--color-ink); }
+.sponsor img { max-width: 100%; max-height: 64px; object-fit: contain; filter: grayscale(1); opacity: .85; transition: filter .2s, opacity .2s; }
+.sponsor:hover img { filter: none; opacity: 1; }
+.sponsor__name { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; line-height: 1.15; }
+@media (max-width: 40rem) { .sponsors__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sponsor { height: 80px; } }

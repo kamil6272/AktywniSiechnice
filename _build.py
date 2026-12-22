@@ -143,6 +143,31 @@ CTA = '''<section class="cta" aria-labelledby="cta-t">
   </div>
 </section>'''
 
+# Pasek "Wspierają nas" na stronie głównej. Logo: plik w images/sponsorzy/ (np. klimat-ok.png).
+# Gdy pliku nie ma, w kafelku jest nazwa.
+import os as _os
+SPONSORS = [
+    ("Gmina Siechnice", "gmina-siechnice", "https://www.siechnice.gmina.pl/"),
+    ("Powiat Wrocławski", "powiat-wroclawski", "https://www.powiatwroclawski.pl/"),
+    ("Klimat OK", "klimat-ok", ""),
+    ("Mokry Nos Studio", "mokry-nos-studio", ""),
+    ("PS Nieruchomości", "ps-nieruchomosci", ""),
+    ("Szkoła Tenisa Avo Tenis", "avo-tenis", ""),
+]
+def sponsors_bar():
+    items = []
+    for name, slug, url in SPONSORS:
+        logo = next((f"images/sponsorzy/{slug}.{e}" for e in ("svg", "png", "webp", "jpg") if _os.path.exists(f"images/sponsorzy/{slug}.{e}")), "")
+        inner = f'<img src="{logo}" alt="{name}" loading="lazy">' if logo else f'<span class="sponsor__name">{name}</span>'
+        tag = f'<a class="sponsor" href="{url}" rel="noopener">{inner}</a>' if url else f'<span class="sponsor">{inner}</span>'
+        items.append(f"<li>{tag}</li>")
+    return f'''<section class="sponsors" aria-labelledby="sp-t">
+  <div class="container">
+    <h2 id="sp-t" class="sponsors__title">Wspierają nas</h2>
+    <ul class="sponsors__list">{"".join(items)}</ul>
+  </div>
+</section>'''
+
 def fig(src, w, h, alt, cap="", cls="", pos=""):
     st = f' style="object-position: {pos}"' if pos else ''
     c = f'<figcaption>{cap}</figcaption>' if cap else ''
@@ -311,6 +336,7 @@ index = f'''
       <p class="linkrow"><a class="btn btn--quiet" href="galeria.html">Zobacz galerię</a></p>
     </div>
   </section>
+{sponsors_bar()}
 {CTA}'''
 page("index.html", "Aktywni Siechnice, stowarzyszenie: projekty, wydarzenia, darowizny",
      "Stowarzyszenie Aktywni Siechnice: siatkówka dla dzieci i dorosłych, turnieje, tenis, angielski dla seniorów, bezpieczeństwo, edukacja i zbiórki dla zwierząt.",
