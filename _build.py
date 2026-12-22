@@ -147,7 +147,6 @@ CTA = '''<section class="cta" aria-labelledby="cta-t">
 # Gdy pliku nie ma, w kafelku jest nazwa.
 import os as _os
 SPONSORS = [
-    ("Gmina Siechnice", "gmina-siechnice", "https://www.siechnice.gmina.pl/"),
     ("Powiat Wrocławski", "powiat-wroclawski", "https://www.powiatwroclawski.pl/"),
     ("Klimat OK", "klimat-ok", ""),
     ("Mokry Nos Studio", "mokry-nos-studio", ""),
@@ -155,6 +154,7 @@ SPONSORS = [
     ("Szkoła Tenisa Avo Tenis", "avo-tenis", ""),
     ("PomagaMY", "pomagamy", ""),
 ]
+PARTNERS = ["Gmina Siechnice", "Rada Mieszkańców Siechnic", "Młodzieżowa Rada Gminy Siechnice", "Rada Seniorów Gminy Siechnice", "CUS Siechnice", "OSP Siechnice"]
 def sponsors_bar():
     items = []
     for name, slug, url in SPONSORS:
@@ -166,6 +166,7 @@ def sponsors_bar():
   <div class="container">
     <h2 id="sp-t" class="sponsors__title">Wspierają nas</h2>
     <ul class="sponsors__list">{"".join(items)}</ul>
+    <p class="sponsors__partners"><b>Współpracujemy z:</b> {", ".join(PARTNERS)}.</p>
   </div>
 </section>'''
 
