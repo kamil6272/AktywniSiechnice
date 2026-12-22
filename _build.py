@@ -153,6 +153,7 @@ SPONSORS = [
     ("Mokry Nos Studio", "mokry-nos-studio", ""),
     ("PS Nieruchomości", "ps-nieruchomosci", ""),
     ("Szkoła Tenisa Avo Tenis", "avo-tenis", ""),
+    ("PomagaMY", "pomagamy", ""),
 ]
 def sponsors_bar():
     items = []
