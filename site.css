@@ -192,8 +192,7 @@ html { scroll-padding-top: 96px; }
 .card .frame--logo img, .frame--logo img { width: 38%; height: auto; object-fit: contain; }
 .news-when { font-family: var(--font-display); font-weight: 600; border-left: 4px solid var(--as-orange); padding-left: var(--space-sm); }
 .news-list { display: grid; gap: 0; }
-.news-article { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--space-xl) var(--gap-columns); padding: var(--space-2xl) 0; border-top: var(--rule-heavy, 2px) solid var(--color-ink); scroll-margin-top: 7rem; }
-.news-article:only-child, .news-article:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
+.news-article { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); padding: 0 0 var(--space-2xl); scroll-margin-top: 7rem; }
 .news-article__text { max-width: 68ch; }
 .news-article h2 { font-size: clamp(1.8rem, 2vw + 1rem, 2.8rem); line-height: 1; margin: var(--space-xs) 0 var(--space-md); }
 .news-article__text p { margin: 0 0 var(--space-sm); }
@@ -261,3 +260,14 @@ fieldset.fld-row { border-left: 4px solid var(--as-orange); padding-left: var(--
 .wordmark .wordmark__text { width: auto; height: 46px; }
 .footer__mast .footer__word { width: min(100%, 480px); height: auto; flex: 0 1 auto; min-width: 0; }
 @media (max-width: 30rem) { .wordmark .wordmark__text { height: 32px; } .wordmark > img:first-child { width: 44px; height: 44px; } }
+
+/* Karty i pełna relacja w Aktualnościach */
+#news-all { scroll-margin-top: 7rem; }
+.news-back { display: inline-block; margin-bottom: var(--space-lg); font-family: var(--font-display); font-weight: 600; font-size: var(--text-sm); color: var(--color-ink); }
+.news-lead { font-size: var(--text-lead); line-height: 1.45; color: var(--color-ink); margin: 0 0 var(--space-md); }
+.news-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
+.news-photos--even li:first-child { grid-column: auto; }
+.news-photos li:first-child .frame { aspect-ratio: 16 / 9; }
+.news-photos--even li:first-child .frame { aspect-ratio: 4 / 3; }
+@media (max-width: 40rem) { .news-photos { grid-template-columns: minmax(0, 1fr); } .news-photos li:first-child .frame { aspect-ratio: 4 / 3; } }
+.filters[hidden] { display: none; }

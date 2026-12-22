@@ -11,7 +11,7 @@
   const str = (v, max) => (typeof v === 'string' ? v : '').slice(0, max);
   const safeId = (id) => (typeof id === 'string' && /^[A-Za-z0-9_\-.~:@+]+$/.test(id) ? id : '');
 
-  const F = { title: $('f-title'), kind: $('f-kind'), date: $('f-date'), eventDate: $('f-event'), eventTime: $('f-time'), place: $('f-place'), body: $('f-body'), link: $('f-link'), linkLabel: $('f-linklabel'), published: $('f-pub') };
+  const F = { title: $('f-title'), lead: $('f-lead'), kind: $('f-kind'), date: $('f-date'), eventDate: $('f-event'), eventTime: $('f-time'), place: $('f-place'), body: $('f-body'), link: $('f-link'), linkLabel: $('f-linklabel'), published: $('f-pub') };
   const gate = $('gate'), editor = $('editor'), msg = $('f-msg'), list = $('entries'), listMsg = $('entries-msg');
   const form = $('post-form'), saveBtn = $('f-save'), photosBox = $('f-photos'), fileIn = $('f-file'), upMsg = $('f-upmsg'), formTitle = $('form-title');
 
@@ -22,10 +22,10 @@
   const toggleEvent = () => { $('event-fields').hidden = F.kind.value !== 'zapowiedz'; };
 
   function readForm() {
-    return { title: F.title.value, kind: F.kind.value, date: F.date.value, eventDate: F.eventDate.value, eventTime: F.eventTime.value, place: F.place.value, body: F.body.value, link: F.link.value, linkLabel: F.linkLabel.value, published: F.published.checked };
+    return { title: F.title.value, lead: F.lead.value, kind: F.kind.value, date: F.date.value, eventDate: F.eventDate.value, eventTime: F.eventTime.value, place: F.place.value, body: F.body.value, link: F.link.value, linkLabel: F.linkLabel.value, published: F.published.checked };
   }
   function fillForm(d) {
-    F.title.value = str(d.title, 200); F.kind.value = KINDS[d.kind] ? d.kind : 'aktualnosc'; F.date.value = isDate(d.date) ? d.date : today();
+    F.title.value = str(d.title, 200); F.lead.value = str(d.lead, 300); F.kind.value = KINDS[d.kind] ? d.kind : 'aktualnosc'; F.date.value = isDate(d.date) ? d.date : today();
     F.eventDate.value = isDate(d.eventDate) ? d.eventDate : ''; F.eventTime.value = str(d.eventTime, 20); F.place.value = str(d.place, 200);
     F.body.value = str(d.body, 20000); F.link.value = str(d.link, 500); F.linkLabel.value = str(d.linkLabel, 60); F.published.checked = d.published !== false;
     toggleEvent();
@@ -78,7 +78,7 @@
     e.preventDefault();
     if (saving || uploading || !posts) return;
     const v = readForm();
-    v.title = v.title.trim(); v.link = v.link.trim();
+    v.title = v.title.trim(); v.lead = v.lead.trim(); v.link = v.link.trim();
     if (!v.title) { say('Wpisz tytuł.', 'err'); F.title.focus(); return; }
     if (!isDate(v.date)) { say('Podaj datę wpisu.', 'err'); F.date.focus(); return; }
     if (v.link && !v.link.startsWith('https://')) { say('Link musi zaczynać się od https://', 'err'); F.link.focus(); return; }

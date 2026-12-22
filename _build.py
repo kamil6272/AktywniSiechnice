@@ -159,7 +159,7 @@ UPCOMING = [
       "Zapisy trwały do 18 grudnia 2026. O wolne miejsca pytaj: Kamil Piwowarski, 661 455 403."], None),
 ]
 PAST = [
-    ("22 listopada", "2026", "II Mikołajkowy Turniej Piłki Siatkowej", ["Turniej OPEN w Siechnicach, 10 drużyn. Całe wpisowe zostało przeznaczone na cele charytatywne: leczenie i rehabilitację jednego z naszych kolegów, pomoc dzieciom z gminy i wsparcie seniorów."], ["Thunders", "Będzie Bolało", "Technicy", "MKS"]),
+    ("22 listopada", "2026", "II Mikołajkowy Turniej Piłki Siatkowej", ["Turniej OPEN w Siechnicach, 10 drużyn. Całe wpisowe zostało przeznaczone na cele charytatywne: leczenie i rehabilitację jednego z naszych kolegów, pomoc dzieciom z gminy i wsparcie seniorów.", '<a href="aktualnosci.html#w-mikolajki-2026">Relacja i zdjęcia z turnieju</a>' ], ["Thunders", "Będzie Bolało", "Technicy", "MKS"]),
     ("21 listopada", "2026", "II Turniej Siatkówki dla dzieci i młodzieży", ["Z Młodzieżową Radą Gminy Siechnice w hali SP2: 21 drużyn, ponad 60 młodych zawodników w 4 kategoriach wiekowych i chwilami ponad 100 osób na hali."], None),
     ("Piknik RMS", "2026", "Targi organizacji pozarządowych", ["Pokazaliśmy nasze działania na pikniku Rady Mieszkańców Siechnic, razem ze Szkołą Tenisa Avo Tenis."], None),
     ("15 sierpnia", "2026", "Turniej siatkówki plażowej dwójek", ["Mecze do dwóch wygranych setów. Każdy uczestnik dostał pamiątkowy medal, wodę i grill."], None),
@@ -565,6 +565,7 @@ panel = head("Panel redakcji", "Panel redakcji", "Dodawaj i poprawiaj wpisy w Ak
         <form id="post-form" class="panel__form" novalidate>
           <h2 id="form-title">Nowy wpis</h2>
           <div class="fld"><label for="f-title">Tytuł</label><input id="f-title" maxlength="200" required autocomplete="off"></div>
+          <div class="fld"><label for="f-lead">Zajawka</label><textarea id="f-lead" rows="2" maxlength="300" aria-describedby="f-lead-h"></textarea><small id="f-lead-h">Jedno lub dwa zdania. Widać je na karcie wpisu, pod zdjęciem, i na początku relacji.</small></div>
           <div class="fld-row">
             <div class="fld"><label for="f-kind">Rodzaj</label><select id="f-kind">{kopt}</select></div>
             <div class="fld"><label for="f-date">Data wpisu</label><input id="f-date" type="date" required></div>

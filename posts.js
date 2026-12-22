@@ -13,7 +13,13 @@
   const fmt = (s) => { if (!isDate(s)) return ''; const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' }); };
   const str = (v, max) => (typeof v === 'string' ? v : '').slice(0, max);
   const safeId = (id) => (typeof id === 'string' && /^[A-Za-z0-9_\-.~:@+]+$/.test(id) ? id : '');
-  const photoUrl = (p) => { const id = safeId(p && typeof p === 'object' ? p.id : p); return id ? '/_blob/' + id : ''; };
+  // Zdjęcie: plik strony (src: "images/...") albo zdjęcie dodane w panelu (id → /_blob/id).
+  const photoUrl = (p) => {
+    const src = p && typeof p === 'object' && typeof p.src === 'string' ? p.src : '';
+    if (/^images\/[A-Za-z0-9_\-]+\.(jpe?g|png|webp)$/.test(src)) return src;
+    const id = safeId(p && typeof p === 'object' ? p.id : p); return id ? '/_blob/' + id : '';
+  };
+  const photoAlt = (p) => (p && typeof p === 'object' ? str(p.alt, 200) : '');
 
   const setStatus = (text) => status.forEach((s) => { s.textContent = text; s.hidden = !text; });
 
@@ -49,29 +55,33 @@
     const frame = el('div', 'frame');
     if (photos[0] && photoUrl(photos[0])) { const im = el('img'); im.src = photoUrl(photos[0]); im.alt = ''; im.loading = 'lazy'; frame.append(im); }
     else { frame.classList.add('frame--logo'); const im = el('img'); im.src = 'images/logo-160.png'; im.alt = ''; frame.append(im); }
-    const body = str(d.body, 400).replace(/\s+/g, ' ').trim();
-    a.append(frame, meta(d), el('h3', null, str(d.title, 200)), el('p', 'news-excerpt', body.length > 170 ? body.slice(0, 170).replace(/\s\S*$/, '') + '…' : body), el('span', 'more', 'Czytaj dalej'));
+    const body = (str(d.lead, 400) || str(d.body, 400)).replace(/\s+/g, ' ').trim();
+    a.append(frame, meta(d), el('h3', null, str(d.title, 200)), el('p', 'news-excerpt', body.length > 220 ? body.slice(0, 220).replace(/\s\S*$/, '') + '…' : body), el('span', 'more', 'Czytaj dalej'));
     li.append(a);
     return li;
   }
 
+  // Pełna relacja: tytuł, zajawka, opis, link i zdjęcia (pierwsze duże, kolejne po dwa w rzędzie).
   function article(id, d) {
     const art = el('article', 'news-article'); art.id = 'w-' + id;
-    const photos = (Array.isArray(d.photos) ? d.photos : []).map(photoUrl).filter(Boolean).slice(0, 12);
+    const photos = (Array.isArray(d.photos) ? d.photos : []).map((p) => [photoUrl(p), photoAlt(p)]).filter(([u]) => u).slice(0, 12);
+    const back = el('a', 'news-back', '← Wszystkie aktualności'); back.href = 'aktualnosci.html';
     const text = el('div', 'news-article__text');
-    text.append(meta(d), el('h2', null, str(d.title, 200)));
+    text.append(back, meta(d), el('h2', null, str(d.title, 200)));
     const ev = eventLine(d); if (ev) text.append(ev);
+    if (str(d.lead, 400)) text.append(el('p', 'news-lead', str(d.lead, 400)));
     richText(text, d.body);
     const link = str(d.link, 500);
     if (link.startsWith('https://')) { const p = el('p'); const a = el('a', 'btn btn--quiet', str(d.linkLabel, 60) || 'Więcej informacji'); a.href = link; a.rel = 'noopener'; p.append(a); text.append(p); }
     art.append(text);
     if (photos.length) {
-      const g = el('ul', 'news-photos' + (photos.length === 1 ? ' news-photos--one' : ''));
-      photos.forEach((u, i) => { const li = el('li'); const f = el('div', 'frame'); const im = el('img'); im.src = u; im.alt = (str(d.title, 120) + ', zdjęcie ' + (i + 1)); im.loading = 'lazy'; f.append(im); li.append(f); g.append(li); });
+      const g = el('ul', 'news-photos' + (photos.length === 1 ? ' news-photos--one' : '') + (photos.length % 2 === 0 ? ' news-photos--even' : ''));
+      photos.forEach(([u, alt], i) => { const li = el('li'); const f = el('div', 'frame'); const im = el('img'); im.src = u; im.alt = alt || (str(d.title, 120) + ', zdjęcie ' + (i + 1)); im.loading = i ? 'lazy' : 'eager'; f.append(im); li.append(f); g.append(li); });
       art.append(g);
     }
     return art;
   }
+
 
   function upcomingRow(id, d) {
     const li = el('li', 'news-upcoming');
@@ -92,9 +102,16 @@
       box.latest.closest('[data-news-section]')?.toggleAttribute('hidden', !list.length);
     }
     if (box.all) {
-      const list = all.filter(([, d]) => filter === 'all' || d.kind === filter);
-      box.all.replaceChildren(...list.map(([id, d]) => article(id, d)));
-      if (!list.length) box.all.append(el('p', 'news-empty', all.length ? 'Brak wpisów tego rodzaju.' : 'Nie ma jeszcze wpisów. Bieżące informacje znajdziesz na Facebooku.'));
+      // #w-<id> w adresie: jedna pełna relacja; bez niego: karty ze zdjęciem i zajawką.
+      const open = location.hash.startsWith('#w-') ? all.find(([id]) => 'w-' + id === location.hash.slice(1)) : null;
+      document.querySelectorAll('.filters').forEach((f) => { f.hidden = !!open; });
+      if (open) box.all.replaceChildren(article(open[0], open[1]));
+      else {
+        const list = all.filter(([, d]) => filter === 'all' || d.kind === filter);
+        const ul = el('ul', 'cards news-cards'); ul.append(...list.map(([id, d]) => card(id, d)));
+        box.all.replaceChildren(ul);
+        if (!list.length) box.all.append(el('p', 'news-empty', all.length ? 'Brak wpisów tego rodzaju.' : 'Nie ma jeszcze wpisów. Bieżące informacje znajdziesz na Facebooku.'));
+      }
     }
     if (box.upcoming) {
       const t = today();
@@ -102,12 +119,12 @@
       box.upcoming.replaceChildren(...list.map(([id, d]) => upcomingRow(id, d)));
       box.upcoming.hidden = !list.length;
     }
-    if (firstRender && location.hash.startsWith('#w-')) {
-      const t = document.getElementById(location.hash.slice(1));
-      if (t) { firstRender = false; requestAnimationFrame(() => t.scrollIntoView({ block: 'start' })); }
+    if (firstRender && box.all && location.hash.startsWith('#w-') && document.getElementById(location.hash.slice(1))) {
+      firstRender = false; requestAnimationFrame(() => box.all.scrollIntoView({ block: 'start' }));
     }
   }
 
+  addEventListener('hashchange', () => { if (!box.all) return; render(); box.all.scrollIntoView({ block: 'start' }); });
   document.querySelectorAll('[data-news-filter]').forEach((b) => b.addEventListener('click', () => {
     filter = b.dataset.newsFilter;
     document.querySelectorAll('[data-news-filter]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
@@ -115,7 +132,11 @@
   }));
 
   // Wpisy zapisane na stałe w posts.json: widzi je każdy, także bez logowania do claude.ai.
-  function useDocs(list) {
+  let staticDocs = [], dbDocs = [];
+  function useDocs(list, fromDb) {
+    if (fromDb) dbDocs = list; else staticDocs = list;
+    const ids = new Set(dbDocs.map(([id]) => id));
+    list = [...staticDocs.filter(([id]) => !ids.has(id)), ...dbDocs];
     all = list.filter(([id, d]) => safeId(id) && d && d.published === true && str(d.title, 200))
       .sort((a, b) => str(b[1].date, 10).localeCompare(str(a[1].date, 10)) || (Number(b[1].createdAt) || 0) - (Number(a[1].createdAt) || 0));
     render();
@@ -147,7 +168,7 @@
     db.collection('posts').onSnapshot((snap) => {
       if (snap.metadata.fromCache && !snap.docs.length && hasStatic) return;
       if (!snap.metadata.fromCache) { clearTimeout(timer); timer = 0; setStatus(''); }
-      useDocs(snap.docs.filter((s) => s.exists).map((s) => [s.id, s.data()]));
+      useDocs(snap.docs.filter((s) => s.exists).map((s) => [s.id, s.data()]), true);
     }, () => { clearTimeout(timer); setStatus(hasStatic ? '' : 'Aktualności są chwilowo niedostępne. Bieżące informacje są na Facebooku.'); });
   }
   if (box.latest || box.all || box.upcoming) {

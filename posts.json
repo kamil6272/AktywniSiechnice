@@ -1,1 +1,36 @@
-{"posts":[]}
+{
+ "posts": [
+  {
+   "id": "mikolajki-2026",
+   "kind": "relacja",
+   "date": "2026-11-22",
+   "published": true,
+   "createdAt": 1795900000000,
+   "title": "II Mikołajkowy Turniej Piłki Siatkowej",
+   "lead": "10 drużyn zagrało 22 listopada w II Mikołajkowym Turnieju Piłki Siatkowej w Siechnicach. Całe wpisowe przeznaczyliśmy na cele charytatywne.",
+   "body": "Turniej był otwarty dla wszystkich chętnych drużyn (formuła OPEN).\n\nCałe wpisowe zostało przeznaczone na cele charytatywne: leczenie i rehabilitację jednego z naszych kolegów, pomoc dzieciom z gminy i wsparcie seniorów.\n\nWyniki:\n1. Thunders\n2. Będzie Bolało\n3. Technicy\n4. MKS\n\nDziękujemy wszystkim drużynom i kibicom za wspólne granie i pomoc.",
+   "photos": [
+    {
+     "src": "images/mikolajki-mecz.jpg",
+     "alt": "Mecz w hali: zawodniczka w różowej koszulce czeka na zagrywkę, sędzia na podeście przy siatce"
+    },
+    {
+     "src": "images/g-radosc.jpg",
+     "alt": "Siatkarze w niebieskich koszulkach przybijają piątki po wygranej akcji"
+    },
+    {
+     "src": "images/mikolajki-piatki.jpg",
+     "alt": "Drużyna w niebiesko-białych koszulkach przybija piątki"
+    },
+    {
+     "src": "images/mikolajki-fairplay.jpg",
+     "alt": "Zawodnicy w czarnych koszulkach podają ręce rywalom po meczu"
+    },
+    {
+     "src": "images/mikolajki-sedzia.jpg",
+     "alt": "Uśmiechnięty sędzia na podeście przy siatce, w tle napis Gmina Siechnice"
+    }
+   ]
+  }
+ ]
+}
