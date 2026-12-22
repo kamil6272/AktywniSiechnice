@@ -288,3 +288,10 @@ a.sponsor:hover { border-color: var(--color-ink); }
 .sponsor:has(.sponsor__cap) { flex-direction: column; gap: 4px; }
 .sponsor:has(.sponsor__cap) img { max-height: 76px; }
 .sponsor__cap { font-family: var(--font-display); font-weight: 700; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; line-height: 1.1; }
+
+/* Mikro-pasek sponsorów w relacji */
+.news-sponsors { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-md); margin: var(--space-lg) 0 0; padding-top: var(--space-md); border-top: 1px solid color-mix(in oklab, var(--color-ink) 14%, transparent); }
+.news-sponsors__t { font-family: var(--font-display); font-weight: 700; font-size: var(--text-sm); }
+.news-sponsors ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.news-sponsors a, .news-sponsors span:not(.news-sponsors__t) { display: flex; align-items: center; justify-content: center; width: 120px; height: 64px; padding: 6px 8px; box-sizing: border-box; background: #fff; border: 1px solid color-mix(in oklab, var(--color-ink) 12%, transparent); }
+.news-sponsors img { max-height: 50px; max-width: 100%; object-fit: contain; display: block; }

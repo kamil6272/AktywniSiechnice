@@ -32,7 +32,13 @@
     }
    ],
    "link": "https://www.facebook.com/profile.php?id=61552461014780",
-   "linkLabel": "Więcej na naszym Facebooku"
+   "linkLabel": "Więcej na naszym Facebooku",
+   "sponsors": [
+    "klimat-ok",
+    "mokry-nos-studio",
+    "avo-tenis",
+    "ps-nieruchomosci"
+   ]
   },
   {
    "id": "turniej-mlodziez-2026",
@@ -224,7 +230,11 @@
     }
    ],
    "link": "https://www.facebook.com/profile.php?id=61552461014780",
-   "linkLabel": "Więcej na naszym Facebooku"
+   "linkLabel": "Więcej na naszym Facebooku",
+   "sponsors": [
+    "gmina-siechnice",
+    "klimat-ok"
+   ]
   },
   {
    "id": "powiat-2026",
@@ -258,7 +268,10 @@
     }
    ],
    "link": "https://www.facebook.com/media/set/?set=a.122281218602082033",
-   "linkLabel": "Album zdjęć na Facebooku"
+   "linkLabel": "Album zdjęć na Facebooku",
+   "sponsors": [
+    "powiat-wroclawski"
+   ]
   },
   {
    "id": "plaza-2025",
@@ -303,7 +316,10 @@
    ],
    "link": "https://www.facebook.com/profile.php?id=61552461014780",
    "linkLabel": "Więcej na naszym Facebooku",
-   "dateLabel": "2024"
+   "dateLabel": "2024",
+   "sponsors": [
+    "gmina-siechnice"
+   ]
   }
  ]
 }

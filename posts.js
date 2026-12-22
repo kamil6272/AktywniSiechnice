@@ -19,6 +19,30 @@
     if (/^images\/[A-Za-z0-9_\-]+\.(jpe?g|png|webp)$/.test(src)) return src;
     const id = safeId(p && typeof p === 'object' ? p.id : p); return id ? '/_blob/' + id : '';
   };
+  // Sponsorzy do mikro-paska w relacji (pole "sponsors": lista identyfikatorów).
+  const SPONSORS = {
+    'gmina-siechnice': ['Gmina Siechnice', 'https://www.siechnice.gmina.pl/'],
+    'powiat-wroclawski': ['Powiat Wrocławski', 'https://www.powiatwroclawski.pl/'],
+    'klimat-ok': ['Klimat OK', ''],
+    'mokry-nos-studio': ['Mokry Nos Studio', ''],
+    'ps-nieruchomosci': ['PS Nieruchomości', ''],
+    'avo-tenis': ['Szkoła Tenisa Avo Tenis', ''],
+    'pomagamy': ['PomagaMY', ''],
+  };
+  function sponsorStrip(d) {
+    const ids = (Array.isArray(d.sponsors) ? d.sponsors : []).filter((k) => typeof k === 'string' && Object.hasOwn(SPONSORS, k));
+    if (!ids.length) return null;
+    const box = el('div', 'news-sponsors');
+    box.append(el('span', 'news-sponsors__t', 'Wspierają:'));
+    const ul = el('ul');
+    ids.forEach((k) => {
+      const [name, url] = SPONSORS[k];
+      const im = el('img'); im.src = 'images/sponsorzy/' + k + '.png'; im.alt = name; im.title = name; im.loading = 'lazy';
+      const w = url ? el('a') : el('span'); if (url) { w.href = url; w.rel = 'noopener'; }
+      w.append(im); const li = el('li'); li.append(w); ul.append(li);
+    });
+    box.append(ul); return box;
+  }
   const photoAlt = (p) => (p && typeof p === 'object' ? str(p.alt, 200) : '');
   const photoPos = (p) => { const v = p && typeof p === 'object' ? str(p.pos, 20) : ''; return /^\d{1,3}% \d{1,3}%$/.test(v) ? v : ''; };
 
@@ -74,6 +98,7 @@
     richText(text, d.body);
     const link = str(d.link, 500);
     if (link.startsWith('https://')) { const p = el('p'); const a = el('a', 'btn btn--quiet', str(d.linkLabel, 60) || 'Więcej informacji'); a.href = link; a.rel = 'noopener'; p.append(a); text.append(p); }
+    const sp = sponsorStrip(d); if (sp) text.append(sp);
     art.append(text);
     if (photos.length) {
       const g = el('ul', 'news-photos' + (photos.length === 1 ? ' news-photos--one' : '') + (photos.length % 2 === 0 ? ' news-photos--even' : ''));
