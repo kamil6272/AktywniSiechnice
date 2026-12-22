@@ -252,7 +252,7 @@ index = f'''
       </div>
       <figure class="photo">
         <div data-slot="hero" data-alt="Dwoje dzieci w koszulkach Aktywnych Siechnic ściska się na hali">
-          <img src="images/hero.jpg" sizes="(min-width: 60rem) 55vw, 100vw" width="1066" height="1600" alt="Dziewczynka i chłopiec w kolorowych koszulkach Aktywnych Siechnic ściskają się po meczu na hali" style="object-position: 50% 30%" fetchpriority="high">
+          <img src="images/hero.jpg" sizes="(min-width: 60rem) 55vw, 100vw" width="1066" height="1600" alt="Dziewczynka i chłopiec w kolorowych koszulkach Aktywnych Siechnic ściskają się po meczu na hali" style="object-position: 50% 5%" fetchpriority="high">
         </div>
         <figcaption>Turniej dzieci i młodzieży z Młodzieżową Radą Gminy Siechnice, 21 listopada 2026.</figcaption>
       </figure>
@@ -435,7 +435,7 @@ gal = head("Galeria", "Galeria", f'Wybrane kadry z hali, plaży i zajęć. Pełn
       <div class="head opens"><h2 id="h-t">Turnieje w hali</h2><p class="lead">Turniej dzieci i młodzieży i II Mikołajkowy Turniej, listopad 2026.</p></div>
       <ul class="gal">
         {fig("turniej-mlodziezowy.jpg",1200,800,"Uczestnicy turnieju dzieci i młodzieży na wspólnym zdjęciu w hali","<b>Turniej dzieci i młodzieży.</b> 21 drużyn i ich kibice.","is-wide")}
-        {fig("hero.jpg",1066,1600,"Dzieci w koszulkach stowarzyszenia ściskają się po meczu","<b>Po meczu.</b>","tall","50% 30%")}
+        {fig("hero.jpg",1066,1600,"Dzieci w koszulkach stowarzyszenia ściskają się po meczu","<b>Po meczu.</b>","tall","50% 5%")}
         {fig("g-zawodnik.jpg",800,1200,"Chłopiec z numerem 47 na koszulce stowarzyszenia","<b>Numer 47.</b>","tall","50% 25%")}
         {fig("g-przyjecie.jpg",800,1200,"Dziewczynka w gotowości do przyjęcia piłki","<b>W gotowości.</b>","tall","50% 30%")}
         {fig("mlodziez.jpg",800,1200,"Chłopiec wyskakuje do piłki przy siatce","<b>Atak.</b>","tall","50% 30%")}
