@@ -85,6 +85,21 @@
     return li;
   }
 
+  // Linki do poprzedniego (starszego) i następnego (nowszego) wpisu; lista "all" jest od najnowszych.
+  function pager(id) {
+    const i = all.findIndex(([x]) => x === id);
+    const nav = el('nav', 'news-pager'); nav.setAttribute('aria-label', 'Inne wydarzenia');
+    const link = (entry, cls, label) => {
+      if (!entry) { nav.append(el('span', cls + ' is-empty')); return; }
+      const a = el('a', cls); a.href = 'aktualnosci.html#w-' + entry[0];
+      a.append(el('span', 'news-pager__dir', label), el('span', 'news-pager__title', str(entry[1].title, 200)));
+      nav.append(a);
+    };
+    link(all[i + 1], 'news-pager__prev', '← Poprzednie');
+    link(all[i - 1], 'news-pager__next', 'Następne →');
+    return nav;
+  }
+
   // Pełna relacja: tytuł, zajawka, opis, link i zdjęcia (pierwsze duże, kolejne po dwa w rzędzie).
   function article(id, d) {
     const art = el('article', 'news-article'); art.id = 'w-' + id;
@@ -130,7 +145,7 @@
       // #w-<id> w adresie: jedna pełna relacja; bez niego: karty ze zdjęciem i zajawką.
       const open = location.hash.startsWith('#w-') ? all.find(([id]) => 'w-' + id === location.hash.slice(1)) : null;
       document.querySelectorAll('.filters').forEach((f) => { f.hidden = !!open; });
-      if (open) box.all.replaceChildren(article(open[0], open[1]));
+      if (open) box.all.replaceChildren(article(open[0], open[1]), pager(open[0]));
       else {
         const list = all.filter(([, d]) => filter === 'all' || d.kind === filter);
         const ul = el('ul', 'cards news-cards'); ul.append(...list.map(([id, d]) => card(id, d)));
