@@ -530,31 +530,13 @@ give = head("Wesprzyj", "Wesprzyj nas", "Wybierz projekt, a przygotujemy tytuł 
         </fieldset>
         <table class="spec">
           <tbody>
-            <tr><th scope="row">Odbiorca</th><td>Stowarzyszenie Aktywni Siechnice, ul. Sportowa 2A/4, 55-011 Siechnice</td></tr>
-            <tr><th scope="row">Numer konta</th><td>
-              <div class="spec__row">
-                <span id="konto">66 2530 0008 2041 1080 1492 0001</span>
-                <button class="btn btn--quiet btn--small" type="button" id="kopiuj-konto">Kopiuj numer konta</button>
-              </div>
-              <p class="copy-status" id="konto-status" aria-live="polite"></p>
-            </td></tr>
-            <tr><th scope="row">BLIK na telefon</th><td>
-              <div class="spec__row">
-                <span id="blik">789 847 843</span>
-                <button class="btn btn--quiet btn--small" type="button" id="kopiuj-blik">Kopiuj numer</button>
-              </div>
-              <p class="copy-status" id="blik-status" aria-live="polite"></p>
-            </td></tr>
-            <tr><th scope="row">Tytuł przelewu</th><td>
-              <div class="spec__row">
-                <output class="title-out" id="tytul" for="cel-0 cel-1 cel-2 cel-3 cel-4 cel-5">Darowizna na cele statutowe</output>
-                <button class="btn btn--quiet btn--small" type="button" id="kopiuj">Kopiuj tytuł</button>
-              </div>
-              <p class="copy-status" id="kopiuj-status" aria-live="polite"></p>
-            </td></tr>
+            <tr><th scope="row">Odbiorca</th><td><span class="spec__val">Stowarzyszenie Aktywni Siechnice</span><span class="spec__sub">ul. Sportowa 2A/4, 55-011 Siechnice</span></td></tr>
+            <tr><th scope="row">Numer konta</th><td><div class="spec__row"><span class="spec__val" id="konto">66 2530 0008 2041 1080 1492 0001</span><button class="btn btn--quiet btn--small" type="button" id="kopiuj-konto">Kopiuj numer konta</button></div></td></tr>
+            <tr><th scope="row">BLIK na telefon</th><td><div class="spec__row"><span class="spec__val" id="blik">789 847 843</span><button class="btn btn--quiet btn--small" type="button" id="kopiuj-blik">Kopiuj numer</button></div></td></tr>
+            <tr><th scope="row">Tytuł przelewu</th><td><div class="spec__row"><output class="spec__val" id="tytul" for="cel-0 cel-1 cel-2 cel-3 cel-4 cel-5">Darowizna na cele statutowe</output><button class="btn btn--quiet btn--small" type="button" id="kopiuj">Kopiuj tytuł</button></div></td></tr>
           </tbody>
         </table>
-        <p class="give__note">Darowiznę na cele pożytku publicznego możesz odliczyć od dochodu w PIT, do 6% dochodu. Zachowaj potwierdzenie przelewu.</p>
+        <p class="copy-status visually-hidden" id="kopiuj-status" aria-live="polite"></p>
       </div>
     </div>
   </section>
@@ -574,19 +556,22 @@ GIVEJS = '''<script>
   document.querySelectorAll('input[name="cel"]').forEach((r) => r.addEventListener('change', () => {
     out.textContent = r.value ? 'Darowizna na cele statutowe: ' + r.value : 'Darowizna na cele statutowe';
   }));
-  const copyBtn = (btnId, statusId, source, fail) => {
-    const status = document.getElementById(statusId);
-    document.getElementById(btnId).addEventListener('click', () => {
-      if (!navigator.clipboard) { status.textContent = fail; return; }
-      navigator.clipboard.writeText(source.textContent).then(
-        () => { status.textContent = 'Skopiowano: ' + source.textContent; },
-        () => { status.textContent = fail; }
-      );
+  const status = document.getElementById('kopiuj-status');
+  const copyBtn = (btnId, source) => {
+    const btn = document.getElementById(btnId), label = btn.textContent;
+    let timer;
+    const fail = () => { status.classList.remove('visually-hidden'); status.textContent = 'Nie udało się skopiować. Zaznacz tekst i skopiuj go ręcznie.'; };
+    btn.addEventListener('click', () => {
+      if (!navigator.clipboard) { fail(); return; }
+      navigator.clipboard.writeText(source.textContent).then(() => {
+        status.classList.add('visually-hidden'); status.textContent = 'Skopiowano: ' + source.textContent;
+        btn.textContent = 'Skopiowano'; clearTimeout(timer); timer = setTimeout(() => { btn.textContent = label; }, 2000);
+      }, fail);
     });
   };
-  copyBtn('kopiuj', 'kopiuj-status', out, 'Nie udało się skopiować. Zaznacz tytuł i skopiuj go ręcznie.');
-  copyBtn('kopiuj-konto', 'konto-status', document.getElementById('konto'), 'Nie udało się skopiować. Zaznacz numer i skopiuj go ręcznie.');
-  copyBtn('kopiuj-blik', 'blik-status', document.getElementById('blik'), 'Nie udało się skopiować. Zaznacz numer i skopiuj go ręcznie.');
+  copyBtn('kopiuj-konto', document.getElementById('konto'));
+  copyBtn('kopiuj-blik', document.getElementById('blik'));
+  copyBtn('kopiuj', out);
 }
 </script>'''
 page("wesprzyj.html", "Wesprzyj: Aktywni Siechnice", "Darowizna na Stowarzyszenie Aktywni Siechnice: numer konta, BLIK na telefon, tytuł przelewu i inne formy pomocy.", give, extra_js=GIVEJS)

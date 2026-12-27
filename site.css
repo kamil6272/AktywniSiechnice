@@ -177,6 +177,18 @@ main > section:last-child:not(.cta) { padding-bottom: var(--section-gap); }
 .cta .btn--quiet:hover { background: color-mix(in oklab, var(--color-paper) 12%, transparent); }
 @media (max-width: 60rem) { .cta .container { grid-template-columns: minmax(0, 1fr); } .cta .actions { justify-content: flex-start; } }
 .give { margin-top: 0; }
+/* dane do wpłaty: jedna kolumna wartości, jedna kolumna przycisków tej samej szerokości */
+.spec th { width: 9rem; padding-right: var(--space-md); vertical-align: middle; }
+.spec td { vertical-align: middle; }
+.spec__row { display: grid; grid-template-columns: minmax(0, 1fr) 11rem; gap: var(--space-md); align-items: center; }
+.spec__row .btn { justify-content: center; padding-inline: var(--space-xs); }
+.spec__val { display: block; font-family: var(--font-display); font-weight: 700; font-variation-settings: "wdth" 75, "opsz" 48; font-variant-numeric: lining-nums tabular-nums; font-size: 1.5rem; line-height: 1.2; color: var(--color-ink); overflow-wrap: break-word; }
+.spec__sub { display: block; margin-top: var(--space-2xs); font-size: var(--text-md); color: var(--color-ink-2); }
+@media (max-width: 40rem) {
+  .spec th { width: 100%; padding: var(--space-md) 0 0; }
+  .spec td { padding-block: var(--space-2xs) var(--space-md); }
+  .spec__row { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); }
+}
 .other-help { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); margin: 0; padding: 0; list-style: none; }
 .other-help li { border-top: var(--rule-heavy) solid var(--color-ink); padding-top: var(--space-md); font-size: var(--text-md); }
 .other-help h3 { font-size: var(--text-title); margin-bottom: var(--space-xs); }
