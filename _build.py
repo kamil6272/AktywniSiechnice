@@ -584,8 +584,8 @@ GIVEJS = '''<script>
       );
     });
   };
-  copyBtn('kopiuj-konto', 'konto-status', document.getElementById('konto'), 'Nie udało się skopiować. Zaznacz numer konta i skopiuj go ręcznie.');
   copyBtn('kopiuj', 'kopiuj-status', out, 'Nie udało się skopiować. Zaznacz tytuł i skopiuj go ręcznie.');
+  copyBtn('kopiuj-konto', 'konto-status', document.getElementById('konto'), 'Nie udało się skopiować. Zaznacz numer i skopiuj go ręcznie.');
   copyBtn('kopiuj-blik', 'blik-status', document.getElementById('blik'), 'Nie udało się skopiować. Zaznacz numer i skopiuj go ręcznie.');
 }
 </script>'''
