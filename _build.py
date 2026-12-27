@@ -513,7 +513,7 @@ give = head("Wesprzyj", "Wesprzyj nas", "Wybierz projekt, a przygotujemy tytuł 
   <section class="give" id="wesprzyj" aria-labelledby="wesprzyj-title">
     <div class="container give__grid">
       <div class="give__intro">
-        <h2 id="wesprzyj-title">Darowizna na konto lub BLIK</h2>
+        <h2 id="wesprzyj-title">Darowizna przelewem lub BLIKIEM</h2>
         <p class="lead">Darowizny idą na sprzęt, nagrody, wynajem hal i materiały do zajęć. Zarząd i wolontariusze działają społecznie.</p>
       </div>
       <div>
@@ -532,6 +532,13 @@ give = head("Wesprzyj", "Wesprzyj nas", "Wybierz projekt, a przygotujemy tytuł 
           <tbody>
             <tr><th scope="row">Odbiorca</th><td>Stowarzyszenie Aktywni Siechnice, ul. Sportowa 2A/4, 55-011 Siechnice</td></tr>
             <tr><th scope="row">Numer konta</th><td>66 2530 0008 2041 1080 1492 0001</td></tr>
+            <tr><th scope="row">BLIK na telefon</th><td>
+              <div class="spec__row">
+                <span id="blik">789 847 843</span>
+                <button class="btn btn--quiet btn--small" type="button" id="kopiuj-blik">Kopiuj numer</button>
+              </div>
+              <p class="copy-status" id="blik-status" aria-live="polite"></p>
+            </td></tr>
             <tr><th scope="row">Tytuł przelewu</th><td>
               <div class="spec__row">
                 <output class="title-out" id="tytul" for="cel-0 cel-1 cel-2 cel-3 cel-4 cel-5">Darowizna na cele statutowe</output>
@@ -539,13 +546,6 @@ give = head("Wesprzyj", "Wesprzyj nas", "Wybierz projekt, a przygotujemy tytuł 
               </div>
               <p class="copy-status" id="kopiuj-status" aria-live="polite"></p>
             </td></tr>
-          </tbody>
-        </table>
-        <h3 class="give__alt">Albo przelew na telefon BLIK</h3>
-        <table class="spec">
-          <tbody>
-            <tr><th scope="row">Numer telefonu</th><td>789 847 843</td></tr>
-            <tr><th scope="row">Jak wpłacić</th><td>W aplikacji banku wybierz „Przelew na telefon BLIK”, wpisz ten numer i tytuł podany wyżej.</td></tr>
           </tbody>
         </table>
         <p class="give__note">Darowiznę na cele pożytku publicznego możesz odliczyć od dochodu w PIT, do 6% dochodu. Zachowaj potwierdzenie przelewu.</p>
@@ -568,17 +568,21 @@ GIVEJS = '''<script>
   document.querySelectorAll('input[name="cel"]').forEach((r) => r.addEventListener('change', () => {
     out.textContent = r.value ? 'Darowizna na cele statutowe: ' + r.value : 'Darowizna na cele statutowe';
   }));
-  const status = document.getElementById('kopiuj-status');
-  document.getElementById('kopiuj').addEventListener('click', () => {
-    if (!navigator.clipboard) { status.textContent = 'Nie udało się skopiować. Zaznacz tytuł i skopiuj go ręcznie.'; return; }
-    navigator.clipboard.writeText(out.textContent).then(
-      () => { status.textContent = 'Skopiowano: ' + out.textContent; },
-      () => { status.textContent = 'Nie udało się skopiować. Zaznacz tytuł i skopiuj go ręcznie.'; }
-    );
-  });
+  const copyBtn = (btnId, statusId, source, fail) => {
+    const status = document.getElementById(statusId);
+    document.getElementById(btnId).addEventListener('click', () => {
+      if (!navigator.clipboard) { status.textContent = fail; return; }
+      navigator.clipboard.writeText(source.textContent).then(
+        () => { status.textContent = 'Skopiowano: ' + source.textContent; },
+        () => { status.textContent = fail; }
+      );
+    });
+  };
+  copyBtn('kopiuj', 'kopiuj-status', out, 'Nie udało się skopiować. Zaznacz tytuł i skopiuj go ręcznie.');
+  copyBtn('kopiuj-blik', 'blik-status', document.getElementById('blik'), 'Nie udało się skopiować. Zaznacz numer i skopiuj go ręcznie.');
 }
 </script>'''
-page("wesprzyj.html", "Wesprzyj: Aktywni Siechnice", "Darowizna na Stowarzyszenie Aktywni Siechnice: numer konta, tytuł przelewu i inne formy pomocy.", give, extra_js=GIVEJS)
+page("wesprzyj.html", "Wesprzyj: Aktywni Siechnice", "Darowizna na Stowarzyszenie Aktywni Siechnice: numer konta, BLIK na telefon, tytuł przelewu i inne formy pomocy.", give, extra_js=GIVEJS)
 print("ok")
 
 # ---------- AKTUALNOŚCI ----------
