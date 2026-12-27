@@ -513,7 +513,7 @@ give = head("Wesprzyj", "Wesprzyj nas", "Wybierz projekt, a przygotujemy tytuł 
   <section class="give" id="wesprzyj" aria-labelledby="wesprzyj-title">
     <div class="container give__grid">
       <div class="give__intro">
-        <h2 id="wesprzyj-title">Darowizna na konto</h2>
+        <h2 id="wesprzyj-title">Darowizna na konto lub BLIK</h2>
         <p class="lead">Darowizny idą na sprzęt, nagrody, wynajem hal i materiały do zajęć. Zarząd i wolontariusze działają społecznie.</p>
       </div>
       <div>
@@ -539,6 +539,13 @@ give = head("Wesprzyj", "Wesprzyj nas", "Wybierz projekt, a przygotujemy tytuł 
               </div>
               <p class="copy-status" id="kopiuj-status" aria-live="polite"></p>
             </td></tr>
+          </tbody>
+        </table>
+        <h3 class="give__alt">Albo przelew na telefon BLIK</h3>
+        <table class="spec">
+          <tbody>
+            <tr><th scope="row">Numer telefonu</th><td>789 847 843</td></tr>
+            <tr><th scope="row">Jak wpłacić</th><td>W aplikacji banku wybierz „Przelew na telefon BLIK”, wpisz ten numer i tytuł podany wyżej.</td></tr>
           </tbody>
         </table>
         <p class="give__note">Darowiznę na cele pożytku publicznego możesz odliczyć od dochodu w PIT, do 6% dochodu. Zachowaj potwierdzenie przelewu.</p>
