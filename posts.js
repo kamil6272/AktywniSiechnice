@@ -167,6 +167,25 @@
   }
 
   addEventListener('hashchange', () => { if (!box.all) return; render(); box.all.scrollIntoView({ block: 'start' }); });
+  // Otwarta relacja: strzałki ← → na klawiaturze i przesunięcie palcem działają jak przyciski Poprzednie / Następne.
+  const turn = (dir) => { const a = box.all?.querySelector('a.news-pager__' + dir); if (a) location.hash = a.hash; return !!a; };
+  addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    if (e.defaultPrevented || e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.target.closest?.('input, textarea, select, [contenteditable]')) return;
+    if (turn(e.key === 'ArrowLeft' ? 'prev' : 'next')) e.preventDefault();
+  });
+  let touch = null;
+  box.all?.addEventListener('touchstart', (e) => {
+    const t = e.touches[0], edge = 24; // brzeg ekranu zostaje dla gestu „wstecz” telefonu
+    touch = e.touches.length === 1 && t.clientX > edge && t.clientX < innerWidth - edge && !((window.visualViewport?.scale || 1) > 1.05) ? { x: t.clientX, y: t.clientY, at: e.timeStamp } : null;
+  }, { passive: true });
+  box.all?.addEventListener('touchcancel', () => { touch = null; });
+  box.all?.addEventListener('touchend', (e) => {
+    if (!touch) return;
+    const t = e.changedTouches[0], dx = t.clientX - touch.x, dy = t.clientY - touch.y, quick = e.timeStamp - touch.at < 800;
+    touch = null;
+    if (quick && Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) turn(dx > 0 ? 'prev' : 'next');
+  });
   document.querySelectorAll('[data-news-filter]').forEach((b) => b.addEventListener('click', () => {
     filter = b.dataset.newsFilter;
     document.querySelectorAll('[data-news-filter]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
