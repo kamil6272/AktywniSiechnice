@@ -2,6 +2,8 @@
 // Kontenery: #news-latest (strona główna), #news-all (aktualnosci.html), #news-upcoming (wydarzenia.html).
 {
   const KINDS = { aktualnosc: 'Aktualność', zapowiedz: 'Zapowiedź wydarzenia', relacja: 'Relacja', nabor: 'Zapisy i nabór', zbiorka: 'Zbiórka' };
+  // Obszar wpisu → kolor paska pod zdjęciem, taki sam jak na kartach projektów. Bez obszaru pasek jest czarny.
+  const AREAS = { siatkowka: 'c1', tenis: 'c1', seniorzy: 'c2', rekreacja: 'c3', zwierzeta: 'c3', bezpieczenstwo: 'c4', edukacja: 'c5' };
   const FB = 'https://www.facebook.com/profile.php?id=61552461014780';
   const box = { latest: document.getElementById('news-latest'), all: document.getElementById('news-all'), upcoming: document.getElementById('news-upcoming') };
   const status = document.querySelectorAll('[data-news-status]');
@@ -73,7 +75,7 @@
   }
 
   function card(id, d) {
-    const li = el('li', 'card news-card');
+    const li = el('li', 'card news-card' + (Object.hasOwn(AREAS, d.area) ? ' ' + AREAS[d.area] : ''));
     const a = el('a'); a.href = 'aktualnosci.html#w-' + id;
     const photos = Array.isArray(d.photos) ? d.photos : [];
     const frame = el('div', 'frame');

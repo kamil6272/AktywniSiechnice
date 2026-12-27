@@ -2,6 +2,7 @@
  "posts": [
   {
    "id": "mikolajki-2026",
+   "area": "siatkowka",
    "kind": "relacja",
    "date": "2026-11-22",
    "published": true,
@@ -36,6 +37,7 @@
   },
   {
    "id": "turniej-mlodziez-2026",
+   "area": "siatkowka",
    "kind": "relacja",
    "date": "2026-11-21",
    "published": true,
@@ -108,6 +110,7 @@
   },
   {
    "id": "plaza-2026-08",
+   "area": "siatkowka",
    "kind": "relacja",
    "date": "2026-08-15",
    "published": true,
@@ -130,6 +133,7 @@
   },
   {
    "id": "survival-2026",
+   "area": "bezpieczenstwo",
    "kind": "relacja",
    "date": "2026-07-18",
    "published": true,
@@ -148,6 +152,7 @@
   },
   {
    "id": "rajd-2026",
+   "area": "rekreacja",
    "kind": "relacja",
    "date": "2026-06-20",
    "published": true,
@@ -170,6 +175,7 @@
   },
   {
    "id": "plaza-dzien-dziecka-2026",
+   "area": "siatkowka",
    "kind": "relacja",
    "date": "2026-06-07",
    "published": true,
@@ -228,6 +234,7 @@
   },
   {
    "id": "powiat-2026",
+   "area": "siatkowka",
    "kind": "relacja",
    "date": "2026-04-26",
    "published": true,
@@ -262,6 +269,7 @@
   },
   {
    "id": "plaza-2025",
+   "area": "siatkowka",
    "kind": "relacja",
    "date": "2025-09-06",
    "published": true,
@@ -307,13 +315,14 @@
   },
   {
    "id": "budzet-wygrana-2026",
+   "area": "rekreacja",
    "kind": "aktualnosc",
    "date": "2026-09-19",
    "dateLabel": "2026",
    "published": true,
    "createdAt": 0,
    "title": "Strefa street workout w Siechnicach wygrała w budżecie obywatelskim",
-   "lead": "Projekt nr 5, Budowa strefy street workout (kalistenika) w Siechnicach, zgłoszony przez nasze stowarzyszenie, wygrał w głosowaniu budżetu obywatelskiego. Dziękujemy wszystkim, którzy oddali na niego głos!",
+   "lead": "Projekt nr 5, Budowa strefy street workout (kalistenika) w Siechnicach, zgłoszony przez nasze stowarzyszenie, wygrał w głosowaniu budżetu obywatelskiego. Dziękujemy wszystkim, którzy oddali na niego głos.",
    "body": "Mamy to! Projekt nr 5, Budowa strefy street workout (kalistenika) w Siechnicach, który zgłosiło nasze stowarzyszenie, wygrał w głosowaniu budżetu obywatelskiego Gminy Siechnice. Głosowanie trwało od 5 do 18 września 2026 r.\n\nW Siechnicach powstanie miejsce do ćwiczeń na świeżym powietrzu: drążki, poręcze, drabinki i kółka do ćwiczeń z ciężarem własnego ciała. To aktywność fizyczna, zdrowy styl życia i nowe miejsce spotkań dla każdego mieszkańca.\n\nDziękujemy każdej osobie, która poświęciła kilka minut i zagłosowała, a także rodzicom i opiekunom, którzy pomogli zagłosować młodzieży powyżej 13. roku życia. Każdy głos miał znaczenie.\n\nO realizacji projektu będziemy informować na bieżąco w Aktualnościach i na Facebooku.",
    "photos": [
     {

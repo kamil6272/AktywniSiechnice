@@ -69,7 +69,7 @@ FOOT = f'''<footer class="footer">
       <div><p>O nas</p><ul><li><a href="o-nas.html#kim-jestesmy">Kim jesteśmy</a></li><li><a href="o-nas.html#zarzad">Zarząd</a></li><li><a href="o-nas.html#dolacz">Jak dołączyć</a></li><li><a href="o-nas.html#kontakt">Kontakt</a></li></ul></div>
       <div><p>Co robimy</p><ul><li><a href="projekty.html#siatkowka">Siatkówka</a></li><li><a href="projekty.html#tenis">Tenis</a></li><li><a href="projekty.html#seniorzy">Seniorzy</a></li><li><a href="projekty.html#bezpieczenstwo">Bezpieczeństwo</a></li><li><a href="projekty.html#zwierzeta">Zwierzęta</a></li></ul></div>
       <div><p>Wydarzenia</p><ul><li><a href="wydarzenia.html#nadchodzace">Nadchodzące</a></li><li><a href="wydarzenia.html#minione">Minione</a></li><li><a href="aktualnosci.html">Aktualności</a></li><li><a href="galeria.html">Galeria</a></li><li><a href="panel.html">Panel redakcji</a></li></ul></div>
-      <div><p>Kontakt</p><ul><li>aktywnisiechnice@gmail.com</li><li>661 455 403</li><li><a href="{FB}" rel="noopener">Facebook</a></li><li><a href="wesprzyj.html">Wesprzyj nas</a></li></ul></div>
+      <div><p>Kontakt</p><ul><li><a href="mailto:aktywnisiechnice@gmail.com">aktywnisiechnice@gmail.com</a></li><li><a href="tel:+48661455403">661 455 403</a></li><li><a href="{FB}" rel="noopener">Facebook</a></li><li><a href="wesprzyj.html">Wesprzyj nas</a></li></ul></div>
     </div>
     <small>Stowarzyszenie Aktywni Siechnice, stowarzyszenie zwykłe wpisane 13 grudnia 2023 r. pod poz. 100 do ewidencji Starosty Powiatu Wrocławskiego, NIP 896-163-32-13. ul. Sportowa 2A/4, 55-011 Siechnice.</small>
     <small class="partners">Współpracujemy z Gminą Siechnice, Powiatem Wrocławskim, Radą Mieszkańców Siechnic, Młodzieżową Radą Gminy Siechnice, Radą Seniorów Gminy Siechnice, Radą Sportu Gminy Siechnice, Radą ds. Osób z Niepełnosprawnościami, CUS Siechnice i OSP Siechnice. Wspierają nas Szkoła Tenisa Avo Tenis, Klimat OK, Mokry Nos Studio, PS Nieruchomości i PomagaMY.</small>
@@ -185,7 +185,7 @@ UPCOMING = [
      [f'Po listopadowym turnieju z Młodzieżową Radą Gminy obiecaliśmy następny. Datę ogłosimy na <a href="{FB}" rel="noopener">naszym profilu</a>.'], None),
     ("20–21 marca", "2027", "Twardogóra Volley Camp",
      ["Weekend z siatkówką dla klas 5–8: wyjazd pociągiem z Siechnic w sobotę o 7:49, nocleg, wyżywienie, około 8 godzin treningów z mini turniejem, ubezpieczenie NNW, powrót w niedzielę wieczorem. Koszt 350 zł, zaliczka 150 zł.",
-      "Zapisy trwały do 18 grudnia 2026. O wolne miejsca pytaj: Kamil Piwowarski, 661 455 403."], None),
+      "Zapisy trwały do 18 grudnia 2026. O wolne miejsca pytaj: Kamil Piwowarski, <a href='tel:+48661455403'>661 455 403</a>."], None),
 ]
 PAST = [
     ("22 listopada", "2026", "II Mikołajkowy Turniej Piłki Siatkowej", ["Turniej OPEN w Siechnicach, 10 drużyn. Całe wpisowe zostało przeznaczone na cele charytatywne: leczenie i rehabilitację jednego z naszych kolegów, pomoc dzieciom z gminy i wsparcie seniorów.", '<a class="more" href="aktualnosci.html#w-mikolajki-2026">Relacja i zdjęcia</a>'], ["Thunders", "Będzie Bolało", "Technicy", "MKS"]),
@@ -216,6 +216,8 @@ def rows(data):
         out.append(f'<li><span class="when">{when}{y}</span><h3>{h}</h3>{p}{po}{mo}</li>')
     return '<ul class="rows">' + "".join(out) + "</ul>"
 
+# Kolor obszaru (c1-c5, barwy z logo): c1 sport w hali, c2 seniorzy, c3 na świeżym powietrzu i zwierzęta, c4 bezpieczeństwo, c5 edukacja.
+# Te same kolory mają aktualności: pole "area" w posts.json i mapa AREAS w posts.js.
 PROJ = [
     ("siatkowka", "Siatkówka", "c1", "trening.jpg", 800, 1200, "Dziewczynka z warkoczykami trzyma piłkę na treningu", "Treningi dzieci w koszulkach stowarzyszenia.",
      "Nasz największy projekt: treningi dla dzieci i młodzieży, granie dla dorosłych i turnieje przez cały rok.",
@@ -224,13 +226,13 @@ PROJ = [
       "Turnieje halowe i plażowe, w tym charytatywny Mikołajkowy Turniej i turnieje dzieci i młodzieży z Młodzieżową Radą Gminy.",
       "Wyjazdy, np. Twardogóra Volley Camp w marcu 2027."],
      f'<a class="btn" href="{FORM}" rel="noopener">Zapisz dziecko</a>', "50% 8%"),
-    ("tenis", "Tenis stołowy i ziemny", "c2", "tenis-stolowy.jpg", 1200, 800, "Trenerka pokazuje chłopcu chwyt rakietki", "Kurs tenisa stołowego z trenerem.",
+    ("tenis", "Tenis stołowy i ziemny", "c1", "tenis-stolowy.jpg", 1200, 800, "Trenerka pokazuje chłopcu chwyt rakietki", "Kurs tenisa stołowego z trenerem.",
      "Wykorzystujemy stoły i sale, które już są w szkołach, i walczymy o lepsze korty w gminie.",
      ["Kurs z trenerem z podstaw tenisa stołowego dla dzieci i młodzieży w szkołach podstawowych w Siechnicach.",
       "Regularne gry w tenisa stołowego w Siechnicach.",
       "Tenis ziemny na hali w sezonie jesiennym i odnowione korty z ławkami i taśmami.",
       "Współpraca ze Szkołą Tenisa Avo Tenis."], "", ""),
-    ("seniorzy", "Angielski dla seniorów", "c3", "seniorzy.jpg", 1200, 900, "Seniorzy przy ławkach w sali lekcyjnej", "Zajęcia w szkole w Świętej Katarzynie.",
+    ("seniorzy", "Angielski dla seniorów", "c2", "seniorzy.jpg", 1200, 900, "Seniorzy przy ławkach w sali lekcyjnej", "Zajęcia w szkole w Świętej Katarzynie.",
      "Projekt „Z energią w jesień życia”: angielski i taniec dla seniorów, z Radą Seniorów Gminy Siechnice.",
      ["Dwie grupy we wtorki: zaawansowana o 16:10 i podstawowa o 17:15.",
       "Zajęcia w Publicznej Szkole Podstawowej w Świętej Katarzynie, ul. Główna 94.",
@@ -248,12 +250,12 @@ PROJ = [
       "Wycieczka do zajezdni MPK Wrocław i przejazd zabytkowym tramwajem z historykiem.",
       "„Ciekawa lekcja historii”: spotkanie z numizmatykiem o historii pieniądza.",
       "„Dzika łąka”: warsztaty plastyczne z odciskami roślin w gipsie i betonie."], "", ""),
-    ("rekreacja", "Rower i bieganie", "c1", "rajd-postoj.jpg", 1200, 900, "Uczestnicy rajdu rowerowego, dzieci i dorośli w kaskach, na postoju na łące nad stawem", "Postój na rajdzie rowerowym.",
+    ("rekreacja", "Rower i bieganie", "c3", "rajd-postoj.jpg", 1200, 900, "Uczestnicy rajdu rowerowego, dzieci i dorośli w kaskach, na postoju na łące nad stawem", "Postój na rajdzie rowerowym.",
      "Ruch dla całych rodzin, bez wyników i klasyfikacji.",
      ["I Rowerowy Grądy Odrzańskie Tour: około 13 km z SP2 do Błękitnej Laguny, ognisko na mecie.",
       "Zajęcia o ekologii z organizacją Rodzice dla Klimatu i pokaz strażaków.",
       "Wspólne bieganie na parkrunie."], "", ""),
-    ("zwierzeta", "Pomoc zwierzętom", "c2", "zbiorka.jpg", 1084, 1200, "Wolontariusze i dzieci przy zebranych darach", "Zbiórka dla Oławskiego Przytuliska dla Zwierząt.",
+    ("zwierzeta", "Pomoc zwierzętom", "c3", "zbiorka.jpg", 1084, 1200, "Wolontariusze i dzieci przy zebranych darach", "Zbiórka dla Oławskiego Przytuliska dla Zwierząt.",
      "Z mieszkańcami Siechnic i Radwanic zebraliśmy pełny bus darów dla Oławskiego Przytuliska dla Zwierząt.",
      ["Zbieramy karmę mokrą dla psów i kotów, czyste koce, ręczniki, podkłady higieniczne i żwirek.",
       "Udostępniamy ogłoszenia adopcyjne zaprzyjaźnionych fundacji, na przykład 4 Łapy Wrocławia.",
@@ -262,24 +264,23 @@ PROJ = [
 
 # ---------- START ----------
 cards = "".join(f'<li class="card {c}"><a href="projekty.html#{i}"><div class="frame"><img src="images/{img}" width="{w}" height="{h}" alt="{alt}" loading="lazy"{f" style=\"object-position: {pos}\"" if pos else ""}></div><h3>{t}</h3><p>{lead}</p><span class="more">Więcej o projekcie</span></a></li>'
-                for i, t, c, img, w, h, alt, cap, lead, pts, btn, pos in PROJ[:6])
+                for i, t, c, img, w, h, alt, cap, lead, pts, btn, pos in PROJ)
 index = f'''
   <section class="hero" aria-labelledby="hero-title">
     <div class="container">
       <div class="hero__text">
-        <div class="hero__brand"><img src="images/logo-480.png" width="176" height="176" alt="Logo Stowarzyszenia Aktywni Siechnice: pięć kolorowych postaci w wyskoku pod herbem Siechnic"><p>Stowarzyszenie mieszkańców gminy Siechnice działające od grudnia 2023 r.</p></div>
-        <h1 id="hero-title">Poruszamy Siechnice.</h1>
-        <p class="lead">Organizujemy zajęcia siatkówki dla dzieci, młodzieży a także dorosłych. Organizujemy gry tenisa stołowego. Działamy w sferze obronności obywatelskiej. Prowadzimy zajęcia dla seniorów. Pracujemy na rzecz osób z niepełnosprawnościami.</p>
-        <p class="intro">Wszystko robimy społecznie, po kosztach, z dofinansowaniem od gminy, powiatu, lokalnych firm oraz prywatnych darczyńców. Prowadzimy też szkolenia z bezpieczeństwa, warsztaty dla szkół i zbiórki dla potrzebujących.</p>
-        <ul class="facts">
-          <li><b>3</b>miejscowości z treningami dzieci</li>
-          <li><b>21</b>drużyn na turnieju dzieci i młodzieży w listopadzie</li>
-          <li><b>10</b>drużyn grało charytatywnie 22.11.2026 w II Turnieju Mikołajkowym</li>
-        </ul>
+        <p class="hero__brand">Stowarzyszenie mieszkańców gminy Siechnice, od grudnia 2023 r.</p>
+        <h1 id="hero-title">Poruszamy Siechnice</h1>
+        <p class="lead">Prowadzimy siatkówkę dla dzieci, młodzieży i dorosłych, tenis stołowy, zajęcia dla seniorów i szkolenia z bezpieczeństwa. Pracujemy też na rzecz osób z niepełnosprawnościami. Wszystko społecznie, dzięki gminie, powiatowi, lokalnym firmom i darczyńcom.</p>
         <div class="hero__actions">
           <a class="btn" href="{FORM}" rel="noopener">Zapisz dziecko na siatkówkę</a>
           <a class="btn btn--quiet" href="wesprzyj.html">Przekaż darowiznę</a>
         </div>
+        <ul class="facts">
+          <li><b>3</b>miejscowości z treningami dzieci</li>
+          <li><b>21</b>drużyn na turnieju dzieci i młodzieży w listopadzie</li>
+          <li><b>10</b>drużyn grało charytatywnie w II Turnieju Mikołajkowym</li>
+        </ul>
       </div>
       <figure class="photo">
         <div data-slot="hero" data-alt="Dwoje dzieci w koszulkach Aktywnych Siechnic ściska się na hali">
@@ -296,7 +297,7 @@ index = f'''
         <h2 id="co-t">Co robimy</h2>
         <p class="lead">Siedem obszarów, jedna zasada: ma być blisko i dla każdego. <a href="projekty.html">Wszystkie projekty</a></p>
       </div>
-      <ul class="cards">{cards}</ul>
+      <ul class="cards cards--areas">{cards}</ul>
     </div>
   </section>
 
@@ -402,7 +403,7 @@ onas = head("O nas", "O nas", "Sąsiedzi z gminy Siechnice, którzy po pracy org
         <li><b>Członek wspierający.</b> Osoba, która chce pomagać finansowo lub rzeczowo. Składa pisemną deklarację przystąpienia i płacenia składek.</li>
         <li><b>Wolontariusz.</b> Bez deklaracji: wystarczy napisać lub zadzwonić i przyjść pomóc przy turnieju albo zbiórce.</li>
       </ol>
-      <p class="note">Deklarację członkowską wyślemy mailem. Napisz na aktywnisiechnice@gmail.com.</p>
+      <p class="note">Deklarację członkowską wyślemy mailem. Napisz na <a href="mailto:aktywnisiechnice@gmail.com">aktywnisiechnice@gmail.com</a>.</p>
     </div>
   </section>
 
@@ -410,8 +411,8 @@ onas = head("O nas", "O nas", "Sąsiedzi z gminy Siechnice, którzy po pracy org
     <div class="container">
       <div class="head opens"><h2 id="k-t">Kontakt i dane</h2><p class="lead">Napisz, zadzwoń albo odezwij się na <a href="{FB}" rel="noopener">Facebooku</a>.</p></div>
       <dl class="contact">
-        <div><dt>E-mail</dt><dd>aktywnisiechnice@gmail.com</dd></div>
-        <div><dt>Telefon</dt><dd>661 455 403 (Kamil Piwowarski)</dd></div>
+        <div><dt>E-mail</dt><dd><a href="mailto:aktywnisiechnice@gmail.com">aktywnisiechnice@gmail.com</a></dd></div>
+        <div><dt>Telefon</dt><dd><a href="tel:+48661455403">661 455 403</a> (Kamil Piwowarski)</dd></div>
         <div><dt>Adres</dt><dd>ul. Sportowa 2A/4, 55-011 Siechnice</dd></div>
         <div><dt>Ewidencja</dt><dd>Stowarzyszenie zwykłe, poz. 100 w ewidencji Starosty Powiatu Wrocławskiego, wpis 13.12.2023</dd></div>
         <div><dt>NIP</dt><dd>896-163-32-13</dd></div>
@@ -548,9 +549,9 @@ give = head("Wesprzyj", "Wesprzyj nas", "Wybierz projekt, a przygotujemy tytuł 
     <div class="container">
       <div class="head opens"><h2 id="inne-t">Inne formy pomocy</h2><p class="lead">Nie tylko pieniądze.</p></div>
       <ul class="other-help">
-        <li><h3>Wolontariat</h3><p>Pomóż przy turnieju, rajdzie albo zbiórce. Wystarczy telefon: 661 455 403.</p></li>
+        <li><h3>Wolontariat</h3><p>Pomóż przy turnieju, rajdzie albo zbiórce. Wystarczy telefon: <a href="tel:+48661455403">661 455 403</a>.</p></li>
         <li><h3>Członkostwo wspierające</h3><p>Regularne wsparcie finansowe lub rzeczowe. <a href="o-nas.html#dolacz">Jak dołączyć</a></p></li>
-        <li><h3>Firmy</h3><p>Sponsoring nagród, koszulek i turniejów. Napisz: aktywnisiechnice@gmail.com.</p></li>
+        <li><h3>Firmy</h3><p>Sponsoring nagród, koszulek i turniejów. Napisz: <a href="mailto:aktywnisiechnice@gmail.com">aktywnisiechnice@gmail.com</a>.</p></li>
       </ul>
     </div>
   </section>'''
@@ -600,6 +601,7 @@ panel = head("Panel redakcji", "Panel redakcji", "Dodawaj i poprawiaj wpisy w Ak
           <div class="fld"><label for="f-lead">Zajawka</label><textarea id="f-lead" rows="2" maxlength="300" aria-describedby="f-lead-h"></textarea><small id="f-lead-h">Jedno lub dwa zdania. Widać je na karcie wpisu, pod zdjęciem, i na początku relacji.</small></div>
           <div class="fld-row">
             <div class="fld"><label for="f-kind">Rodzaj</label><select id="f-kind">{kopt}</select></div>
+            <div class="fld"><label for="f-area">Obszar (kolor paska)</label><select id="f-area"><option value="">Ogólne</option>{"".join(f'<option value="{p[0]}">{p[1]}</option>' for p in PROJ)}</select></div>
             <div class="fld"><label for="f-date">Data wpisu</label><input id="f-date" type="date" required></div>
           </div>
           <fieldset id="event-fields" class="fld-row" hidden>
