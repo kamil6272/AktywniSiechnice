@@ -768,6 +768,35 @@
    ],
    "link": "",
    "linkLabel": ""
+  },
+  {
+   "id": "parkrun-mroz-2026",
+   "area": "rekreacja",
+   "tags": [],
+   "kind": "aktualnosc",
+   "date": "2026-01-10",
+   "published": true,
+   "createdAt": 0,
+   "title": "parkrun Wrocław przy −11°C? Jedziemy!",
+   "lead": "Mróz nas nie zatrzymał: sobotnie 5 km na parkrunie we Wrocławiu przy −11°C.",
+   "body": "Mróz nas nie zatrzymał: biegliśmy na sobotnim parkrunie we Wrocławiu przy −11°C. Jedziemy!\n\nparkrun to darmowy, niekomercyjny bieg na 5 km, co sobotę o 9:00:\nhttps://www.parkrun.pl/wroclaw/\n\nA jak tam wasze postanowienia noworoczne?",
+   "photos": [
+    {
+     "src": "images/parkrun-mroz-odra.jpg",
+     "alt": "Zamarznięta Odra we Wrocławiu, zaśnieżony brzeg i zimowe słońce"
+    },
+    {
+     "src": "images/parkrun-mroz-termometr.jpg",
+     "alt": "Wyświetlacz w samochodzie pokazuje temperaturę −11°C"
+    },
+    {
+     "src": "images/parkrun-mroz-trasa.jpg",
+     "alt": "Zapis biegu: Wrocław parkrun 10 stycznia, 5,03 km w 28 minut 34 sekundy, tempo 5:41 na km, trasa wzdłuż Odry przy Biskupinie",
+     "fit": "contain"
+    }
+   ],
+   "link": "",
+   "linkLabel": ""
   }
  ]
 }
