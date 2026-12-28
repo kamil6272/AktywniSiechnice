@@ -498,6 +498,26 @@
    ],
    "link": "",
    "linkLabel": ""
+  },
+  {
+   "id": "plaza-dwojki-2026-09",
+   "area": "siatkowka",
+   "kind": "relacja",
+   "date": "2026-09-05",
+   "published": true,
+   "createdAt": 0,
+   "title": "Turniej siatkówki plażowej dwójek, 5.09.2026",
+   "lead": "Pierwszy dzień 10. Turnieju Siatkówki Stowarzyszenia Aktywni Siechnice: turniej dwójek open przy Błękitnej Lagunie.",
+   "body": "5 września 2026 r. zaczęliśmy dwudniowy, 10. Turniej Siatkówki Stowarzyszenia Aktywni Siechnice o Puchar Rady Mieszkańców Siechnic. Turniej zorganizowaliśmy razem z Radą Mieszkańców Siechnic i Młodzieżową Radą Gminy Siechnice.\n\nW sobotę na boiskach plażowych tuż obok Błękitnej Laguny zagrały dwójki w formule open. Każdy uczestnik dostał wodę, pamiątkowy medal i poczęstunek z grilla po zawodach.\n\nDrugiego dnia, 6 września, zagrały drużyny 3–4-osobowe. Relację i podium znajdziesz w następnym wpisie.",
+   "photos": [
+    {
+     "src": "images/plaza-int-2026-plakat.jpg",
+     "alt": "Plakat turnieju siatkówki plażowej: 5.09 turniej dwójek, 6.09 turniej open drużyn 3–4-osobowych, start o 9:00 na boiskach plażowych przy Lagunie, pamiątkowy medal i grill, wstęp wolny",
+     "fit": "contain"
+    }
+   ],
+   "link": "",
+   "linkLabel": ""
   }
  ]
 }
