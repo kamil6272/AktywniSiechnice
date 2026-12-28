@@ -684,7 +684,9 @@
   {
    "id": "sniezka-2026",
    "area": "rekreacja",
-   "tags": [],
+   "tags": [
+    "inne"
+   ],
    "kind": "aktualnosc",
    "date": "2026-03-22",
    "published": true,
@@ -722,7 +724,9 @@
   {
    "id": "klimat-ok-2026",
    "area": "siatkowka",
-   "tags": [],
+   "tags": [
+    "inne"
+   ],
    "kind": "aktualnosc",
    "date": "2026-03-12",
    "published": true,
