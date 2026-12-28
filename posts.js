@@ -86,7 +86,7 @@
     const a = el('a'); a.href = 'aktualnosci.html#w-' + id;
     const photos = Array.isArray(d.photos) ? d.photos : [];
     const frame = el('div', 'frame');
-    if (photos[0] && photoUrl(photos[0])) { const im = el('img'); im.src = photoUrl(photos[0]); im.alt = ''; if (photoPos(photos[0])) im.style.objectPosition = photoPos(photos[0]); im.loading = 'lazy'; frame.append(im); }
+    if (photos[0] && photoUrl(photos[0])) { const im = el('img'); im.src = photoUrl(photos[0]); im.alt = ''; if (photoPos(photos[0])) im.style.objectPosition = photoPos(photos[0]); if (photos[0].fit === 'contain') frame.classList.add('frame--fit'); im.loading = 'lazy'; frame.append(im); }
     else { frame.classList.add('frame--logo'); const im = el('img'); im.src = 'images/logo-160.png'; im.alt = ''; frame.append(im); }
     const body = (str(d.lead, 400) || str(d.body, 400)).replace(/\s+/g, ' ').trim();
     a.append(frame, meta(d), el('h3', null, str(d.title, 200)), el('p', 'news-excerpt', body.length > 220 ? body.slice(0, 220).replace(/\s\S*$/, '') + '…' : body), el('span', 'more', 'Czytaj dalej'));
