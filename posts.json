@@ -385,6 +385,29 @@
    ],
    "link": "https://gminasiechnice.konsultacjejst.pl/budzet-obywatelski/wyniki",
    "linkLabel": "Wyniki budżetu obywatelskiego"
+  },
+  {
+   "id": "twardogora-2027",
+   "area": "siatkowka",
+   "kind": "nabor",
+   "date": "2026-12-18",
+   "published": true,
+   "createdAt": 0,
+   "title": "Twardogóra Volley Camp: weekend z siatkówką",
+   "lead": "20–21 marca 2027 r. jedziemy z klasami 5–8 na Twardogóra Volley Camp: dwa dni treningów, mini turniej i nocleg. Koszt 350 zł.",
+   "eventDate": "2027-03-20",
+   "eventTime": "",
+   "place": "Twardogóra",
+   "body": "Zapraszamy uczniów klas 5–8 na weekend z siatkówką w Twardogórze, 20–21 marca 2027 r.\n\nWyjeżdżamy pociągiem z Siechnic w sobotę o 7:49, a wracamy w niedzielę wieczorem. Na miejscu czeka nocleg, wyżywienie i około 8 godzin treningów z mini turniejem. Uczestnicy mają ubezpieczenie NNW.\n\nKoszt wyjazdu to 350 zł, zaliczka 150 zł. Zapisy trwały do 18 grudnia 2026 r. O wolne miejsca pytaj: Kamil Piwowarski, tel. 661 455 403.",
+   "photos": [
+    {
+     "src": "images/trening.jpg",
+     "alt": "Dziewczynka z warkoczykami trzyma piłkę na treningu siatkówki",
+     "pos": "50% 8%"
+    }
+   ],
+   "link": "",
+   "linkLabel": ""
   }
  ]
 }

@@ -185,7 +185,7 @@ UPCOMING = [
      [f'Po listopadowym turnieju z Młodzieżową Radą Gminy obiecaliśmy następny. Datę ogłosimy na <a href="{FB}" rel="noopener">naszym profilu</a>.'], None),
     ("20–21 marca", "2027", "Twardogóra Volley Camp",
      ["Weekend z siatkówką dla klas 5–8: wyjazd pociągiem z Siechnic w sobotę o 7:49, nocleg, wyżywienie, około 8 godzin treningów z mini turniejem, ubezpieczenie NNW, powrót w niedzielę wieczorem. Koszt 350 zł, zaliczka 150 zł.",
-      "Zapisy trwały do 18 grudnia 2026. O wolne miejsca pytaj: Kamil Piwowarski, <a href='tel:+48661455403'>661 455 403</a>."], None),
+      "Zapisy trwały do 18 grudnia 2026. O wolne miejsca pytaj: Kamil Piwowarski, <a href='tel:+48661455403'>661 455 403</a>.", '<a class="more" href="aktualnosci.html#w-twardogora-2027">Więcej w Aktualnościach</a>'], None),
 ]
 PAST = [
     ("22 listopada", "2026", "II Mikołajkowy Turniej Piłki Siatkowej", ["Turniej OPEN w Siechnicach, 10 drużyn. Całe wpisowe zostało przeznaczone na cele charytatywne: leczenie i rehabilitację jednego z naszych kolegów, pomoc dzieciom z gminy i wsparcie seniorów.", '<a class="more" href="aktualnosci.html#w-mikolajki-2026">Relacja i zdjęcia</a>'], ["Thunders", "Będzie Bolało", "Technicy", "MKS"]),
