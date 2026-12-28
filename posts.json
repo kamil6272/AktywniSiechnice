@@ -979,6 +979,31 @@
    ],
    "link": "",
    "linkLabel": ""
+  },
+  {
+   "id": "mpk-2024",
+   "area": "edukacja",
+   "tags": [],
+   "kind": "relacja",
+   "date": "2024-10-29",
+   "published": true,
+   "createdAt": 0,
+   "title": "Wycieczka edukacyjna do MPK Wrocław",
+   "lead": "60 uczniów Szkoły Podstawowej nr 2 w Siechnicach poznało od kulis pracę wrocławskiego motorniczego.",
+   "body": "60 uczniów Szkoły Podstawowej nr 2 w Siechnicach wzięło udział w wycieczce do zajezdni MPK Wrocław. Mateusz Niczypor przybliżył wszystkim kulisy pracy wrocławskiego motorniczego.\n\nWydarzenie współfinansowane przez Gminę Siechnice.",
+   "photos": [
+    {
+     "src": "images/tramwaj.jpg",
+     "alt": "Uczniowie przy tramwaju w zajezdni MPK"
+    },
+    {
+     "src": "images/rok-2024-mpk.jpg",
+     "alt": "Wpis z 29 października 2024: uczniowie SP2 w kamizelkach odblaskowych w zajezdni MPK Wrocław i w kabinie tramwaju",
+     "fit": "contain"
+    }
+   ],
+   "link": "",
+   "linkLabel": ""
   }
  ]
 }
