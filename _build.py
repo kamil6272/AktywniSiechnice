@@ -576,7 +576,7 @@ panel = head("Panel redakcji", "Panel redakcji", "Dodawaj i poprawiaj wpisy w Ak
             <div class="fld"><label for="f-area">Obszar</label><select id="f-area">{"".join(f'<option value="{k}">{l}</option>' for k, l in AREA_OPTS)}</select></div>
             <div class="fld"><label for="f-date">Data wpisu</label><input id="f-date" type="date" required></div>
           </div>
-          <fieldset class="fld fld-tags"><legend>Dodatkowe obszary</legend><small>Wpis pokaże się też w tych filtrach. Kolor karty zależy od obszaru głównego.</small><div class="tags-pick">{"".join(f'<label><input type="checkbox" name="f-tag" value="{k}"> {l}</label>' for k, l in AREA_OPTS if k != "inne")}</div></fieldset>
+          <fieldset class="fld fld-tags"><legend>Dodatkowe obszary</legend><small>Wpis pokaże się też w tych filtrach. Kolor karty zależy od obszaru głównego.</small><div class="tags-pick">{"".join(f'<label><input type="checkbox" name="f-tag" value="{k}"> {l}</label>' for k, l in AREA_OPTS)}</div></fieldset>
           <fieldset id="event-fields" class="fld-row" hidden>
             <legend>Wydarzenie</legend>
             <div class="fld"><label for="f-event">Termin</label><input id="f-event" type="date"></div>

@@ -8,8 +8,8 @@
   // Wpis może mieć kilka obszarów: główny "area" (kolor karty) i dodatkowe w "tags".
   const tagsOf = (d) => {
     const out = [areaOf(d)];
-    (Array.isArray(d.tags) ? d.tags : []).forEach((t) => { if (t !== 'inne' && Object.hasOwn(AREAS, t) && !out.includes(t)) out.push(t); });
-    return out.length > 1 ? out.filter((t) => t !== 'inne') : out;
+    (Array.isArray(d.tags) ? d.tags : []).forEach((t) => { if (Object.hasOwn(AREAS, t) && !out.includes(t)) out.push(t); });
+    return out;
   };
   const FB = 'https://www.facebook.com/profile.php?id=61552461014780';
   const box = { latest: document.getElementById('news-latest'), all: document.getElementById('news-all'), upcoming: document.getElementById('news-upcoming') };
