@@ -1154,6 +1154,43 @@
    ],
    "link": "",
    "linkLabel": ""
+  },
+  {
+   "id": "dietetyk-2024",
+   "area": "edukacja",
+   "tags": [],
+   "kind": "relacja",
+   "date": "2024-06-12",
+   "published": true,
+   "createdAt": 0,
+   "title": "Spotkanie z dietetykiem w SP2: „Jedz zdrowo, żyj pełnią życia”",
+   "lead": "Kolejne wydarzenie zorganizowane przez nasze stowarzyszenie: warsztaty o zdrowym odżywianiu dla uczniów Szkoły Podstawowej nr 2 w Siechnicach.",
+   "body": "Trwa kolejne wydarzenie zorganizowane przez nasze stowarzyszenie: spotkanie z dietetykiem w SP2 pod hasłem „Jedz zdrowo, żyj pełnią życia”.\n\nWydarzenie współfinansowane ze środków Gminy Siechnice.",
+   "photos": [
+    {
+     "src": "images/dietetyk-2024-koktajl.jpg",
+     "alt": "Uczniowie przygotowują zielony koktajl w blenderze",
+     "pos": "50% 35%"
+    },
+    {
+     "src": "images/dietetyk-2024-prezentacja.jpg",
+     "alt": "Dietetyczka przy prezentacji „Zdrowe odżywianie”"
+    },
+    {
+     "src": "images/dietetyk-2024-wyklad.jpg",
+     "alt": "Uczniowie słuchają wykładu dietetyczki"
+    },
+    {
+     "src": "images/dietetyk-2024-klasa.jpg",
+     "alt": "Klasa uczniów SP2 podczas spotkania z dietetykiem"
+    },
+    {
+     "src": "images/dietetyk.jpg",
+     "alt": "Uczniowie przygotowują zdrowe przekąski na warsztatach z dietetykiem"
+    }
+   ],
+   "link": "",
+   "linkLabel": ""
   }
  ]
 }
