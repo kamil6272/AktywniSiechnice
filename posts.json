@@ -71,7 +71,7 @@
     {
      "src": "images/g-podium.jpg",
      "alt": "Młodzi siatkarze z medalami przed ścianką Młodzieżowej Rady Gminy",
-     "pos": "50% 0%"
+     "fit": "contain"
     },
     {
      "src": "images/g-dyplomy.jpg",
