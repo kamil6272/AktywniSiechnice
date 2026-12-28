@@ -459,9 +459,9 @@
    "date": "2024-12-31",
    "published": true,
    "createdAt": 0,
-   "title": "Pierwsze projekty z gminą",
-   "lead": "W 2024 r. zrealizowaliśmy pierwsze projekty z Gminą Siechnice. Był kurs tenisa stołowego, tenis ziemny, zajęcia z dietetykiem, wycieczka zabytkowym tramwajem i zbiórka dla zwierząt.",
-   "body": "Pierwszy rok działalności to pierwsze projekty z Gminą Siechnice:\n- kurs tenisa stołowego z trenerem,\n- tenis ziemny na hali,\n- zajęcia z dietetykiem „Jedz zdrowo”,\n- edukacyjna wycieczka zabytkowym tramwajem,\n- zbiórka dla Oławskiego Przytuliska dla Zwierząt.",
+   "title": "To był dobry rok: kawał ciężkiej pracy za nami",
+   "lead": "Podsumowanie pierwszego roku Stowarzyszenia Aktywni Siechnice: projekty współfinansowane przez Gminę Siechnice, cykliczne treningi i zbiórka dla zwierząt.",
+   "body": "Koniec roku to dobry moment na podsumowania. Miło nam się pochwalić, że w pierwszym roku działalności Stowarzyszenia Aktywni Siechnice zrealizowaliśmy kilka projektów współfinansowanych przez Urząd Miejski w Siechnicach, które cieszyły się sporym zainteresowaniem:\n- spotkanie z dietetykiem dla młodzieży,\n- kurs tenisa stołowego dla dzieci,\n- wycieczka do zajezdni MPK,\n- kurs samoobrony dla młodzieży i kobiet,\n- turniej siatkówki plażowej oraz strefa zabaw dla dzieci podczas pikniku Rady Mieszkańców Siechnic.\n\nDodatkowo:\n- organizujemy cykliczne spotkania z tenisa stołowego i siatkówki dla amatorów,\n- razem ze Stowarzyszeniem Dla Wspólnych Radwanic zorganizowaliśmy zbiórkę dla Przytuliska dla zwierząt w Oławie.\n\nW nadchodzącym 2025 roku życzymy Państwu szeroko rozumianej aktywności i zapraszamy do udziału w naszych wydarzeniach.\n\nSzczęśliwego Nowego Roku 2025!\n\nŻyczą członkowie Stowarzyszenia Aktywni Siechnice: Kamil Piwowarski, Agnieszka Km, Vojtek Kaczkowski, Mateusz Niczypor, Iga Próchniak i Paulina Ra.",
    "photos": [
     {
      "src": "images/tramwaj.jpg",
@@ -470,14 +470,23 @@
     {
      "src": "images/zbiorka.jpg",
      "alt": "Wolontariusze i dzieci przy zebranych darach"
+    },
+    {
+     "src": "images/dietetyk.jpg",
+     "alt": "Uczniowie przygotowują zdrowe przekąski na warsztatach z dietetykiem"
+    },
+    {
+     "src": "images/tenis-stolowy.jpg",
+     "alt": "Trenerka pokazuje chłopcu chwyt rakietki na kursie tenisa stołowego"
     }
    ],
    "link": "https://www.facebook.com/profile.php?id=61552461014780",
    "linkLabel": "Więcej na naszym Facebooku",
-   "dateLabel": "2024",
    "tags": [
     "tenis",
     "edukacja",
+    "bezpieczenstwo",
+    "siatkowka",
     "zwierzeta"
    ]
   },
