@@ -558,7 +558,17 @@
    "title": "Nowe, drugie boisko do siatkówki plażowej w Siechnicach",
    "lead": "Przy Błękitnej Lagunie powstało drugie boisko do siatkówki plażowej. Po blisko trzech latach starań mamy w Siechnicach dwa pełne boiska.",
    "body": "Mamy to! Przy Błękitnej Lagunie w Siechnicach powstało drugie boisko do siatkówki plażowej. Staraliśmy się o nie blisko trzy lata.\n\nŚrodki na budowę przekazała Rada Mieszkańców Siechnic, za co bardzo dziękujemy.\n\nNasza społeczność także wsparła inicjatywę. Dołożyliśmy do obiektów dwa komplety linii, nową siatkę oraz piłkę Mikasa BV550C Beach PRO.\n\nDzięki dwóm boiskom możemy rozgrywać więcej meczów jednocześnie, organizować większe turnieje i częściej grać razem. Do zobaczenia na piasku!",
-   "photos": [],
+   "photos": [
+    {
+     "src": "images/drugie-boisko-2026.jpg",
+     "alt": "Mecz dwójek na nowym boisku do siatkówki plażowej przy Błękitnej Lagunie, żółte słupki i niebieska siatka, w tle parasole i leżaki"
+    },
+    {
+     "src": "images/logo-480.png",
+     "alt": "Logo Stowarzyszenia Aktywni Siechnice",
+     "fit": "contain"
+    }
+   ],
    "link": "",
    "linkLabel": ""
   }
