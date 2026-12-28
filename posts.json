@@ -125,7 +125,10 @@
    ],
    "link": "https://www.facebook.com/profile.php?id=61552461014780",
    "linkLabel": "Więcej na naszym Facebooku",
-   "dateLabel": "wrzesień 2026"
+   "dateLabel": "wrzesień 2026",
+   "tags": [
+    "tenis"
+   ]
   },
   {
    "id": "plaza-2026-08",
@@ -195,7 +198,11 @@
     }
    ],
    "link": "https://www.facebook.com/profile.php?id=61552461014780",
-   "linkLabel": "Więcej na naszym Facebooku"
+   "linkLabel": "Więcej na naszym Facebooku",
+   "tags": [
+    "edukacja",
+    "rekreacja"
+   ]
   },
   {
    "id": "rajd-2026",
@@ -234,7 +241,11 @@
     }
    ],
    "link": "https://www.facebook.com/profile.php?id=61552461014780",
-   "linkLabel": "Więcej na naszym Facebooku"
+   "linkLabel": "Więcej na naszym Facebooku",
+   "tags": [
+    "bezpieczenstwo",
+    "edukacja"
+   ]
   },
   {
    "id": "plaza-dzien-dziecka-2026",
@@ -328,7 +339,10 @@
     }
    ],
    "link": "https://www.facebook.com/media/set/?set=a.122281218602082033",
-   "linkLabel": "Album zdjęć na Facebooku"
+   "linkLabel": "Album zdjęć na Facebooku",
+   "tags": [
+    "bezpieczenstwo"
+   ]
   },
   {
    "id": "plaza-2025",
@@ -375,7 +389,12 @@
    ],
    "link": "https://www.facebook.com/profile.php?id=61552461014780",
    "linkLabel": "Więcej na naszym Facebooku",
-   "dateLabel": "2024"
+   "dateLabel": "2024",
+   "tags": [
+    "tenis",
+    "edukacja",
+    "zwierzeta"
+   ]
   },
   {
    "id": "budzet-wygrana-2026",

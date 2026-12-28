@@ -5,6 +5,12 @@
   // Obszar wpisu: nazwa na karcie i kolor paska, jak na kartach projektów. Wpis bez obszaru to „Inne” z czarnym paskiem.
   const AREAS = { siatkowka: ['Siatkówka', 'c1'], tenis: ['Tenis stołowy i ziemny', 'c1'], seniorzy: ['Seniorzy', 'c2'], bezpieczenstwo: ['Bezpieczeństwo', 'c4'], edukacja: ['Zdrowie i edukacja', 'c5'], rekreacja: ['Rower i bieganie', 'c3'], zwierzeta: ['Pomoc zwierzętom', 'c3'], inne: ['Inne', ''] };
   const areaOf = (d) => (Object.hasOwn(AREAS, d.area) ? d.area : 'inne');
+  // Wpis może mieć kilka obszarów: główny "area" (kolor karty) i dodatkowe w "tags".
+  const tagsOf = (d) => {
+    const out = [areaOf(d)];
+    (Array.isArray(d.tags) ? d.tags : []).forEach((t) => { if (t !== 'inne' && Object.hasOwn(AREAS, t) && !out.includes(t)) out.push(t); });
+    return out.length > 1 ? out.filter((t) => t !== 'inne') : out;
+  };
   const FB = 'https://www.facebook.com/profile.php?id=61552461014780';
   const box = { latest: document.getElementById('news-latest'), all: document.getElementById('news-all'), upcoming: document.getElementById('news-upcoming') };
   const status = document.querySelectorAll('[data-news-status]');
@@ -64,7 +70,7 @@
   }
   function meta(d) {
     const m = el('p', 'news-meta');
-    m.append(el('span', 'news-kind', AREAS[areaOf(d)][0]), document.createTextNode(' · ' + (KINDS[d.kind] || KINDS.aktualnosc) + ' · ' + (str(d.dateLabel, 40) || fmt(d.date))));
+    m.append(el('span', 'news-kind', tagsOf(d).map((t) => AREAS[t][0]).join(', ')), document.createTextNode(' · ' + (KINDS[d.kind] || KINDS.aktualnosc) + ' · ' + (str(d.dateLabel, 40) || fmt(d.date))));
     return m;
   }
   function eventLine(d) {
@@ -150,7 +156,7 @@
       document.querySelectorAll('.filters').forEach((f) => { f.hidden = !!open; });
       if (open) box.all.replaceChildren(article(open[0], open[1]), pager(open[0]));
       else {
-        const list = all.filter(([, d]) => filter === 'all' || areaOf(d) === filter);
+        const list = all.filter(([, d]) => filter === 'all' || tagsOf(d).includes(filter));
         const ul = el('ul', 'cards news-cards'); ul.append(...list.map(([id, d]) => card(id, d)));
         box.all.replaceChildren(ul);
         if (!list.length) box.all.append(el('p', 'news-empty', all.length ? 'Nie ma jeszcze wpisów z tego obszaru.' : 'Nie ma jeszcze wpisów. Bieżące informacje znajdziesz na Facebooku.'));
