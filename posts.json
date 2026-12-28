@@ -1063,6 +1063,55 @@
    ],
    "link": "",
    "linkLabel": ""
+  },
+  {
+   "id": "piknik-2024",
+   "area": "siatkowka",
+   "tags": [
+    "rekreacja"
+   ],
+   "kind": "relacja",
+   "date": "2024-09-07",
+   "published": true,
+   "createdAt": 0,
+   "title": "Piknik Rodzinny na Błękitnej Lagunie i II turniej siatkówki o puchar Laguny",
+   "lead": "Współorganizowaliśmy coroczny Piknik Rodzinny w Siechnicach: strefa zabaw, lemoniada, konkurs 1 z 10 i turniej siatkówki, który wygrała Fantastyczna Czwórka.",
+   "body": "W sobotę 7 września 2024 na terenie Błękitnej Laguny w Siechnicach odbył się coroczny Piknik Rodzinny.\n\nCałe wydarzenie nie odbyłoby się bez fundatorów:\n- ATOM Deweloper,\n- Gmina Siechnice,\n- Rada Mieszkańców Siechnic,\n- Młodzieżowa Rada Gminy Siechnice (wsparcie osobowe),\noraz całej rzeszy firm, sołectw i instytucji, których nie sposób tu wymienić.\n\nStowarzyszenie Aktywni Siechnice było współorganizatorem wydarzenia. Odpowiadaliśmy częściowo za strefę zabaw dla dzieci, m.in. dmuchańce, przygotowaliśmy pyszną lemoniadę, prowadziliśmy konkurs 1 z 10 (Mateusz Niczypor), a przede wszystkim turniej siatkarski.\n\nTurniej o puchar Laguny/Siechnic rozegraliśmy po raz drugi. 5 drużyn, czyli około 20 uczestników, stoczyło kilkugodzinną batalię o zwycięstwo. O kolejności zadecydowały dosłownie detale i pojedyncze piłki.\n\nOstateczna kolejność:\n1. Fantastyczna Czwórka\n2. Avangard\n3. Dream Team\n\nDzięki wszystkim uczestnikom za frekwencję, zaangażowanie i uśmiechy do końca turnieju. Do zobaczenia za rok!",
+   "photos": [
+    {
+     "src": "images/piknik-2024-zbiorowe.jpg",
+     "alt": "Wspólne zdjęcie uczestników turnieju siatkówki z pucharami i medalami",
+     "pos": "50% 40%"
+    },
+    {
+     "src": "images/piknik-2024-druzyna-puchar.jpg",
+     "alt": "Drużyna z pucharem i medalami na scenie pikniku"
+    },
+    {
+     "src": "images/piknik-2024-druzyna.jpg",
+     "alt": "Czwórka zawodników jednej z drużyn po turnieju"
+    },
+    {
+     "src": "images/piknik-2024-wreczenie.jpg",
+     "alt": "Wręczanie nagród zawodnikom turnieju",
+     "pos": "50% 40%"
+    },
+    {
+     "src": "images/piknik-2024-puchary.jpg",
+     "alt": "Zawodnicy na piasku przy siatce, przed nimi trzy puchary"
+    },
+    {
+     "src": "images/piknik-2024-banki.jpg",
+     "alt": "Strefa zabaw: dmuchańce i wielkie bańki mydlane na pikniku"
+    },
+    {
+     "src": "images/piknik-2024-lemoniada.jpg",
+     "alt": "Stoisko stowarzyszenia z lemoniadą pod czerwonym namiotem",
+     "pos": "50% 40%"
+    }
+   ],
+   "link": "",
+   "linkLabel": ""
   }
  ]
 }
