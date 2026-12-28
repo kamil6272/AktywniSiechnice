@@ -990,16 +990,32 @@
    "createdAt": 0,
    "title": "Wycieczka edukacyjna do MPK Wrocław",
    "lead": "60 uczniów Szkoły Podstawowej nr 2 w Siechnicach poznało od kulis pracę wrocławskiego motorniczego.",
-   "body": "60 uczniów Szkoły Podstawowej nr 2 w Siechnicach wzięło udział w wycieczce do zajezdni MPK Wrocław. Mateusz Niczypor przybliżył wszystkim kulisy pracy wrocławskiego motorniczego.\n\nWydarzenie współfinansowane przez Gminę Siechnice.",
+   "body": "60 uczniów Szkoły Podstawowej nr 2 w Siechnicach wzięło udział w wycieczce do zajezdni MPK Wrocław. Mateusz Niczypor przybliżył wszystkim kulisy pracy wrocławskiego motorniczego. Uczniowie przejechali się też zabytkowym tramwajem Klubu Sympatyków Transportu Miejskiego i zobaczyli z bliska pojazdy techniczne w zajezdni.\n\nWydarzenie współfinansowane przez Gminę Siechnice.",
    "photos": [
+    {
+     "src": "images/mpk-2024-zabytkowy.jpg",
+     "alt": "Uczniowie w kamizelkach odblaskowych przy zabytkowym tramwaju Klubu Sympatyków Transportu Miejskiego we Wrocławiu"
+    },
+    {
+     "src": "images/mpk-2024-przejazd.jpg",
+     "alt": "Przejazd zabytkowym tramwajem, przewodnik z mikrofonem opowiada uczniom",
+     "pos": "50% 40%"
+    },
+    {
+     "src": "images/mpk-2024-zajezdnia.jpg",
+     "alt": "Grupa uczniów przy nowoczesnym tramwaju w zajezdni MPK Wrocław"
+    },
+    {
+     "src": "images/mpk-2024-tory.jpg",
+     "alt": "Uczniowie przechodzą przez tory w zajezdni przy niebieskim tramwaju"
+    },
+    {
+     "src": "images/mpk-2024-dzwig.jpg",
+     "alt": "Uczniowie oglądają pojazd techniczny z dźwigiem, obok pracownik MPK w kasku"
+    },
     {
      "src": "images/tramwaj.jpg",
      "alt": "Uczniowie przy tramwaju w zajezdni MPK"
-    },
-    {
-     "src": "images/rok-2024-mpk.jpg",
-     "alt": "Wpis z 29 października 2024: uczniowie SP2 w kamizelkach odblaskowych w zajezdni MPK Wrocław i w kabinie tramwaju",
-     "fit": "contain"
     }
    ],
    "link": "",
