@@ -2,8 +2,9 @@
 // Kontenery: #news-latest (strona główna), #news-all (aktualnosci.html), #news-upcoming (wydarzenia.html).
 {
   const KINDS = { aktualnosc: 'Aktualność', zapowiedz: 'Zapowiedź wydarzenia', relacja: 'Relacja', nabor: 'Zapisy i nabór', zbiorka: 'Zbiórka' };
-  // Obszar wpisu → kolor paska pod zdjęciem, taki sam jak na kartach projektów. Bez obszaru pasek jest czarny.
-  const AREAS = { siatkowka: 'c1', tenis: 'c1', seniorzy: 'c2', rekreacja: 'c3', zwierzeta: 'c3', bezpieczenstwo: 'c4', edukacja: 'c5' };
+  // Obszar wpisu: nazwa na karcie i kolor paska, jak na kartach projektów. Wpis bez obszaru to „Inne” z czarnym paskiem.
+  const AREAS = { siatkowka: ['Siatkówka', 'c1'], tenis: ['Tenis stołowy i ziemny', 'c1'], seniorzy: ['Seniorzy', 'c2'], bezpieczenstwo: ['Bezpieczeństwo', 'c4'], edukacja: ['Zdrowie i edukacja', 'c5'], rekreacja: ['Rower i bieganie', 'c3'], zwierzeta: ['Pomoc zwierzętom', 'c3'], inne: ['Inne', ''] };
+  const areaOf = (d) => (Object.hasOwn(AREAS, d.area) ? d.area : 'inne');
   const FB = 'https://www.facebook.com/profile.php?id=61552461014780';
   const box = { latest: document.getElementById('news-latest'), all: document.getElementById('news-all'), upcoming: document.getElementById('news-upcoming') };
   const status = document.querySelectorAll('[data-news-status]');
@@ -63,7 +64,7 @@
   }
   function meta(d) {
     const m = el('p', 'news-meta');
-    m.append(el('span', 'news-kind', KINDS[d.kind] || KINDS.aktualnosc), document.createTextNode(' · ' + (str(d.dateLabel, 40) || fmt(d.date))));
+    m.append(el('span', 'news-kind', AREAS[areaOf(d)][0]), document.createTextNode(' · ' + (KINDS[d.kind] || KINDS.aktualnosc) + ' · ' + (str(d.dateLabel, 40) || fmt(d.date))));
     return m;
   }
   function eventLine(d) {
@@ -75,7 +76,7 @@
   }
 
   function card(id, d) {
-    const li = el('li', 'card news-card' + (Object.hasOwn(AREAS, d.area) ? ' ' + AREAS[d.area] : ''));
+    const li = el('li', ('card news-card ' + AREAS[areaOf(d)][1]).trim());
     const a = el('a'); a.href = 'aktualnosci.html#w-' + id;
     const photos = Array.isArray(d.photos) ? d.photos : [];
     const frame = el('div', 'frame');
@@ -149,10 +150,10 @@
       document.querySelectorAll('.filters').forEach((f) => { f.hidden = !!open; });
       if (open) box.all.replaceChildren(article(open[0], open[1]), pager(open[0]));
       else {
-        const list = all.filter(([, d]) => filter === 'all' || d.kind === filter);
+        const list = all.filter(([, d]) => filter === 'all' || areaOf(d) === filter);
         const ul = el('ul', 'cards news-cards'); ul.append(...list.map(([id, d]) => card(id, d)));
         box.all.replaceChildren(ul);
-        if (!list.length) box.all.append(el('p', 'news-empty', all.length ? 'Brak wpisów tego rodzaju.' : 'Nie ma jeszcze wpisów. Bieżące informacje znajdziesz na Facebooku.'));
+        if (!list.length) box.all.append(el('p', 'news-empty', all.length ? 'Nie ma jeszcze wpisów z tego obszaru.' : 'Nie ma jeszcze wpisów. Bieżące informacje znajdziesz na Facebooku.'));
       }
     }
     if (box.upcoming) {

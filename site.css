@@ -282,6 +282,8 @@ fieldset.fld-row { border-left: 4px solid var(--as-orange); padding-left: var(--
 
 /* Karty i pełna relacja w Aktualnościach */
 #news-all { scroll-margin-top: 7rem; }
+/* przesunięcie w bok zmienia relację, zamiast cofać przeglądarkę */
+#news-all:has(.news-article) { touch-action: pan-y pinch-zoom; }
 .news-back { display: inline-block; margin-bottom: var(--space-lg); font-family: var(--font-display); font-weight: 600; font-size: var(--text-sm); color: var(--color-ink); }
 .news-lead { font-size: var(--text-lead); line-height: 1.45; color: var(--color-ink); margin: 0 0 var(--space-md); }
 .news-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }

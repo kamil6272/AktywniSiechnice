@@ -75,6 +75,7 @@
   },
   {
    "id": "piknik-rms-2026",
+   "area": "inne",
    "kind": "relacja",
    "date": "2026-09-15",
    "published": true,
@@ -336,6 +337,7 @@
   },
   {
    "id": "projekty-2024",
+   "area": "inne",
    "kind": "relacja",
    "date": "2024-12-31",
    "published": true,
@@ -359,7 +361,7 @@
   },
   {
    "id": "budzet-wygrana-2026",
-   "area": "rekreacja",
+   "area": "inne",
    "kind": "aktualnosc",
    "date": "2026-09-19",
    "dateLabel": "2026",

@@ -25,7 +25,7 @@
     return { title: F.title.value, lead: F.lead.value, kind: F.kind.value, area: F.area.value, date: F.date.value, eventDate: F.eventDate.value, eventTime: F.eventTime.value, place: F.place.value, body: F.body.value, link: F.link.value, linkLabel: F.linkLabel.value, published: F.published.checked };
   }
   function fillForm(d) {
-    F.title.value = str(d.title, 200); F.lead.value = str(d.lead, 300); F.kind.value = KINDS[d.kind] ? d.kind : 'aktualnosc'; F.area.value = str(d.area, 40); if (F.area.selectedIndex < 0) F.area.value = ''; F.date.value = isDate(d.date) ? d.date : today();
+    F.title.value = str(d.title, 200); F.lead.value = str(d.lead, 300); F.kind.value = KINDS[d.kind] ? d.kind : 'aktualnosc'; F.area.value = str(d.area, 40); if (F.area.selectedIndex < 0) F.area.value = 'inne'; F.date.value = isDate(d.date) ? d.date : today();
     F.eventDate.value = isDate(d.eventDate) ? d.eventDate : ''; F.eventTime.value = str(d.eventTime, 20); F.place.value = str(d.place, 200);
     F.body.value = str(d.body, 20000); F.link.value = str(d.link, 500); F.linkLabel.value = str(d.linkLabel, 60); F.published.checked = d.published !== false;
     toggleEvent();

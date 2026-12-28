@@ -579,11 +579,14 @@ print("ok")
 
 # ---------- AKTUALNOŚCI ----------
 KINDS = [("aktualnosc", "Aktualności"), ("zapowiedz", "Zapowiedzi"), ("relacja", "Relacje"), ("nabor", "Zapisy"), ("zbiorka", "Zbiórki")]
-filt = '<button type="button" class="filter" data-news-filter="all" aria-pressed="true">Wszystkie</button>' + "".join(f'<button type="button" class="filter" data-news-filter="{k}" aria-pressed="false">{l}</button>' for k, l in KINDS)
+# Filtry w Aktualnościach: 7 obszarów z PROJ (pole "area" wpisu) i „Inne”. W filtrze i panelu „Seniorzy” zamiast pełnej nazwy projektu.
+AREA_LABEL = {"seniorzy": "Seniorzy"}
+AREA_OPTS = [(p[0], AREA_LABEL.get(p[0], p[1])) for p in PROJ] + [("inne", "Inne")]
+filt = '<button type="button" class="filter" data-news-filter="all" aria-pressed="true">Wszystkie</button>' + "".join(f'<button type="button" class="filter" data-news-filter="{k}" aria-pressed="false">{l}</button>' for k, l in AREA_OPTS)
 akt = head("Aktualności", "Aktualności", f'Ogłoszenia, zapowiedzi i relacje. Szybkie informacje publikujemy też na <a href="{FB}" rel="noopener">Facebooku</a>.') + f'''
   <section class="section" aria-label="Wpisy">
     <div class="container">
-      <div class="filters" role="group" aria-label="Pokaż wpisy">{filt}</div>
+      <div class="filters" role="group" aria-label="Pokaż wpisy z obszaru">{filt}</div>
       <p class="news-status" data-news-status role="status" hidden></p>
       <div id="news-all" class="news-list"></div>
     </div>
@@ -604,7 +607,7 @@ panel = head("Panel redakcji", "Panel redakcji", "Dodawaj i poprawiaj wpisy w Ak
           <div class="fld"><label for="f-lead">Zajawka</label><textarea id="f-lead" rows="2" maxlength="300" aria-describedby="f-lead-h"></textarea><small id="f-lead-h">Jedno lub dwa zdania. Widać je na karcie wpisu, pod zdjęciem, i na początku relacji.</small></div>
           <div class="fld-row">
             <div class="fld"><label for="f-kind">Rodzaj</label><select id="f-kind">{kopt}</select></div>
-            <div class="fld"><label for="f-area">Obszar (kolor paska)</label><select id="f-area"><option value="">Ogólne</option>{"".join(f'<option value="{p[0]}">{p[1]}</option>' for p in PROJ)}</select></div>
+            <div class="fld"><label for="f-area">Obszar</label><select id="f-area">{"".join(f'<option value="{k}">{l}</option>' for k, l in AREA_OPTS)}</select></div>
             <div class="fld"><label for="f-date">Data wpisu</label><input id="f-date" type="date" required></div>
           </div>
           <fieldset id="event-fields" class="fld-row" hidden>
