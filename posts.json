@@ -608,8 +608,22 @@
    "createdAt": 0,
    "title": "Ruszamy z nową aktywnością: angielski dla seniorów",
    "lead": "Razem z Radą Seniorów Gminy Siechnice uruchamiamy zajęcia z angielskiego dla seniorów w szkole w Świętej Katarzynie.",
-   "body": "Stowarzyszenie Aktywni Siechnice we współpracy z Radą Seniorów Gminy Siechnice rusza z nową aktywnością: angielskim dla seniorów!\n\nZajęcia będą się odbywać w szkole w Świętej Katarzynie.\n\nProjekt jest współfinansowany przez Gminę Siechnice.",
-   "photos": [],
+   "body": "Stowarzyszenie Aktywni Siechnice we współpracy z Radą Seniorów Gminy Siechnice rusza z nową aktywnością: angielskim dla seniorów!\n\nZajęcia odbywają się we wtorki w Publicznej Szkole Podstawowej w Świętej Katarzynie, ul. Główna 94:\n- grupa zaawansowana o 16:10,\n- grupa podstawowa o 17:15.\n\nProjekt jest współfinansowany przez Gminę Siechnice.",
+   "photos": [
+    {
+     "src": "images/angielski-seniorzy-sala.jpg",
+     "alt": "Seniorzy na zajęciach z angielskiego w klasie szkoły w Świętej Katarzynie"
+    },
+    {
+     "src": "images/angielski-seniorzy-zajecia.jpg",
+     "alt": "Seniorzy rozwiązują ćwiczenia z angielskiego przy ławkach"
+    },
+    {
+     "src": "images/angielski-seniorzy-plakat.jpg",
+     "alt": "Plakat: Angielski dla seniorów, wtorek, grupa zaawansowana 16:10, grupa podstawowa 17:15, Publiczna Szkoła Podstawowa w Świętej Katarzynie, ul. Główna 94. Organizator Stowarzyszenie Aktywni Siechnice przy współpracy z Radą Seniorów, projekt współfinansowany przez Gminę Siechnice.",
+     "fit": "contain"
+    }
+   ],
    "link": "",
    "linkLabel": ""
   }
