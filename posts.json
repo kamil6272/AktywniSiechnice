@@ -691,8 +691,31 @@
    "createdAt": 0,
    "title": "Jednodniowy wypad na Śnieżkę? Dlaczego nie!",
    "lead": "Pomysł na aktywną niedzielę: zero stresu, zero korków. Wskakujemy w pociąg w Siechnicach i jedziemy zdobyć Śnieżkę!",
-   "body": "Jeśli szukasz pomysłu na aktywną niedzielę, mamy coś idealnego. Zero stresu, zero korków: wskakujemy w pociąg i jedziemy zdobyć Śnieżkę!\n\nŚnieżka ma klimat o każdej porze roku. Zimą jest surowa i majestatyczna, latem szybka i widokowa. Idealna na jednodniowy reset.\n\nPlan dnia:\n- start z dworca PKP Siechnice o 5:54, na miejscu w Karpaczu o 8:54,\n- do Wangu można podjechać busikiem (startuje o 9:00) albo po prostu podejść,\n- powrót pociągiem o 18:06, w Siechnicach o 21:04.\n\nTras wejścia jest kilka i wybór zależy od stopnia zaawansowania oraz pory roku (część szlaków jest zimą zamknięta).\n\nMożna skorzystać z biletu weekendowego (koszt to około 59 zł).\n\nZachęcamy! To świetna okazja, żeby ruszyć się z domu i zdobyć królową Karkonoszy.",
-   "photos": [],
+   "body": "Jeśli szukasz pomysłu na aktywną niedzielę, mamy coś idealnego. Zero stresu, zero korków: wskakujemy w pociąg i jedziemy zdobyć Śnieżkę!\n\nŚnieżka ma klimat o każdej porze roku. Zimą jest surowa i majestatyczna, latem szybka i widokowa. Idealna na jednodniowy reset.\n\nPlan dnia:\n- start z dworca PKP Siechnice o 5:54, na miejscu w Karpaczu o 8:54,\n- do Wangu można podjechać busikiem (startuje o 9:00) albo po prostu podejść,\n- powrót pociągiem o 18:06, w Siechnicach o 21:04.\n\nTras wejścia jest kilka i wybór zależy od stopnia zaawansowania oraz pory roku (część szlaków jest zimą zamknięta). Przykładowa trasa z Karpacza na Śnieżkę i z powrotem jest na zdjęciach: 21 km, około 7 godzin, 1150 m przewyższenia.\n\nMożna skorzystać z biletu weekendowego (koszt to około 59 zł).\n\nZachęcamy! To świetna okazja, żeby ruszyć się z domu i zdobyć królową Karkonoszy.",
+   "photos": [
+    {
+     "src": "images/sniezka-obserwatorium.jpg",
+     "alt": "Obserwatorium meteorologiczne na szczycie Śnieżki w śniegu",
+     "pos": "50% 35%"
+    },
+    {
+     "src": "images/sniezka-szlak.jpg",
+     "alt": "Ośnieżony szlak w Karkonoszach pod błękitnym niebem"
+    },
+    {
+     "src": "images/sniezka-grzbiet.jpg",
+     "alt": "Zaśnieżony grzbiet Karkonoszy w słońcu"
+    },
+    {
+     "src": "images/sniezka-peron.jpg",
+     "alt": "Peron stacji kolejowej w Karpaczu"
+    },
+    {
+     "src": "images/sniezka-trasa.jpg",
+     "alt": "Mapa trasy z aplikacji: Karpacz, Śnieżka i z powrotem, 21,1 km, 7 godzin 13 minut, 1150 m przewyższenia, 22 marca",
+     "fit": "contain"
+    }
+   ],
    "link": "",
    "linkLabel": ""
   }
