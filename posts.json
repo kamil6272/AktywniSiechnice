@@ -422,6 +422,23 @@
    ],
    "link": "https://gminasiechnice.konsultacjejst.pl/budzet-obywatelski/wyniki",
    "linkLabel": "Wyniki budżetu obywatelskiego"
+  },
+  {
+   "id": "budzet-glosowanie-2026",
+   "area": "tenis",
+   "tags": [
+    "edukacja"
+   ],
+   "kind": "aktualnosc",
+   "date": "2026-09-14",
+   "published": true,
+   "createdAt": 0,
+   "title": "Zagłosuj na nasze projekty w budżecie obywatelskim",
+   "lead": "Zgłosiliśmy dwa projekty do budżetu obywatelskiego Siechnic. Głosowanie się kończy, a głosów wciąż brakuje: wybierz projekt nr 5 lub nr 20.",
+   "body": "Drodzy obserwujący!\n\nNasze stowarzyszenie zgłosiło dwa projekty do budżetu obywatelskiego Siechnic. Głosowanie się kończy, a wciąż brakuje głosów, żeby nasze inicjatywy zostały zrealizowane. Bardzo prosimy o 5 minut i głos na projekt nr 5 lub nr 20.\n\nGłosować mogą też niepełnoletni powyżej 13. roku życia. Potrzebne jest zdjęcie zgody opiekuna, którą można pobrać na stronie budżetu obywatelskiego.\n\nJeśli ktoś potrzebuje wydruku zgody albo pomocy w samym głosowaniu, chętnie pomogę. Napiszcie do mnie: Kamil Piwowarski, tel. 661 455 403.\n\nKażdy głos ma bardzo duże znaczenie, bo do tej pory zagłosowało niewiele osób.",
+   "photos": [],
+   "link": "https://gminasiechnice.konsultacjejst.pl/budzet-obywatelski",
+   "linkLabel": "Zagłosuj w budżecie obywatelskim"
   }
  ]
 }
