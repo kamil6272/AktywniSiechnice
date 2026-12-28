@@ -1112,6 +1112,48 @@
    ],
    "link": "",
    "linkLabel": ""
+  },
+  {
+   "id": "tenis-stolowy-2024",
+   "area": "tenis",
+   "tags": [
+    "edukacja"
+   ],
+   "kind": "relacja",
+   "date": "2024-06-15",
+   "dateLabel": "Czerwiec 2024",
+   "published": true,
+   "createdAt": 0,
+   "title": "Kurs tenisa stołowego od podstaw dla dzieci i młodzieży",
+   "lead": "Cykl 5 spotkań nauki tenisa stołowego z trenerką Elżbietą Kazberuk w hali przy ul. Przemyślidów.",
+   "body": "25 maja 2024 wystartowaliśmy z kursem tenisa stołowego dla dzieci i młodzieży. Kurs to cykl 5 spotkań nauki gry od podstaw.\n\nZajęcia w dwóch grupach:\n- 10:30–12:00 grupa 1,\n- 12:00–13:30 grupa 2.\n\nMiejsce: hala sportowa przy ul. Przemyślidów w Siechnicach. Mapa: https://maps.app.goo.gl/2mCaPt7vUvUYxEbCA\n\nUczestnicy przychodzili ok. 15 minut przed zajęciami (na start trochę papierologii), ze strojem sportowym, obuwiem zmiennym i dobrym humorem.\n\nTrenerka Elżbieta Kazberuk:\n- ponad 15 lat gry w polskiej Ekstraklasie (3 brązowe medale) oraz w ligach niemieckich,\n- brązowa medalistka Mistrzostw Polski Seniorów w grze podwójnej (z Anną Bednarską),\n- ponad 15 lat doświadczenia w pracy trenerskiej z dziećmi i dorosłymi.\n\nProjekt współfinansowany przez Gminę Siechnice.",
+   "photos": [
+    {
+     "src": "images/tenis-2024-plakat.jpg",
+     "alt": "Plakat: Tenis stołowy, kurs z trenerem od podstaw dla dzieci i młodzieży, projekt współfinansowany przez Gminę Siechnice",
+     "fit": "contain"
+    },
+    {
+     "src": "images/tenis-2024-trenerka.jpg",
+     "alt": "Trenerka pokazuje chłopcom odbicie przy stole do tenisa stołowego"
+    },
+    {
+     "src": "images/tenis-2024-serwis.jpg",
+     "alt": "Chłopiec w pomarańczowej koszulce odbija piłeczkę rakietką",
+     "pos": "50% 30%"
+    },
+    {
+     "src": "images/tenis-2024-kazberuk.jpg",
+     "alt": "Grafika: trenerka Elżbieta Kazberuk, ponad 15 lat gry w Ekstraklasie i ponad 15 lat pracy trenerskiej",
+     "fit": "contain"
+    },
+    {
+     "src": "images/tenis-stolowy.jpg",
+     "alt": "Trenerka pokazuje chłopcu chwyt rakietki na kursie tenisa stołowego"
+    }
+   ],
+   "link": "",
+   "linkLabel": ""
   }
  ]
 }
