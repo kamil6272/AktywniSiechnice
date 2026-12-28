@@ -23,11 +23,6 @@ MENU = [
         ("projekty.html#rekreacja", "Rower i bieganie", ""),
         ("projekty.html#zwierzeta", "Pomoc zwierzętom", ""),
     ]),
-    ("wydarzenia.html", "Wydarzenia", [
-        ("wydarzenia.html#nadchodzace", "Nadchodzące", "Zapisy i terminy"),
-        ("wydarzenia.html#minione", "Minione", "Wyniki i relacje"),
-        ("wydarzenia.html#plany", "Plany na 2027–2028", ""),
-    ]),
     ("aktualnosci.html", "Aktualności", []),
     ("galeria.html", "Galeria", [
         ("galeria.html#hala", "Turnieje w hali", ""),
@@ -68,7 +63,7 @@ FOOT = f'''<footer class="footer">
     <div class="footer__cols">
       <div><p>O nas</p><ul><li><a href="o-nas.html#kim-jestesmy">Kim jesteśmy</a></li><li><a href="o-nas.html#zarzad">Zarząd</a></li><li><a href="o-nas.html#dolacz">Jak dołączyć</a></li><li><a href="o-nas.html#kontakt">Kontakt</a></li></ul></div>
       <div><p>Co robimy</p><ul><li><a href="projekty.html#siatkowka">Siatkówka</a></li><li><a href="projekty.html#tenis">Tenis</a></li><li><a href="projekty.html#seniorzy">Seniorzy</a></li><li><a href="projekty.html#bezpieczenstwo">Bezpieczeństwo</a></li><li><a href="projekty.html#zwierzeta">Zwierzęta</a></li></ul></div>
-      <div><p>Wydarzenia</p><ul><li><a href="wydarzenia.html#nadchodzace">Nadchodzące</a></li><li><a href="wydarzenia.html#minione">Minione</a></li><li><a href="aktualnosci.html">Aktualności</a></li><li><a href="galeria.html">Galeria</a></li><li><a href="panel.html">Panel redakcji</a></li></ul></div>
+      <div><p>Aktualności</p><ul><li><a href="aktualnosci.html">Wszystkie wpisy</a></li><li><a href="galeria.html">Galeria</a></li><li><a href="panel.html">Panel redakcji</a></li></ul></div>
       <div><p>Kontakt</p><ul><li><a href="mailto:aktywnisiechnice@gmail.com">aktywnisiechnice@gmail.com</a></li><li><a href="tel:+48661455403">661 455 403</a></li><li><a href="{FB}" rel="noopener">Facebook</a></li><li><a href="wesprzyj.html">Wesprzyj nas</a></li></ul></div>
     </div>
     <small>Stowarzyszenie Aktywni Siechnice, stowarzyszenie zwykłe wpisane 13 grudnia 2023 r. pod poz. 100 do ewidencji Starosty Powiatu Wrocławskiego, NIP 896-163-32-13. ul. Sportowa 2A/4, 55-011 Siechnice.</small>
@@ -312,35 +307,6 @@ index = f'''
     </div>
   </section>
 
-  <section class="section--l" aria-labelledby="nad-t">
-    <div class="container">
-      <div class="head opens">
-        <h2 id="nad-t">Najbliżej</h2>
-        <p class="lead">Zapisy i terminy. <a href="wydarzenia.html">Wszystkie wydarzenia</a></p>
-      </div>
-      <div class="split2">
-        {rows(UPCOMING)}
-        <figure class="photo"><div class="frame"><img src="images/mlodziez.jpg" width="800" height="1200" alt="Chłopiec wyskakuje wysoko do piłki przy siatce w hali" loading="lazy" style="object-position: 50% 30%"></div><figcaption>Turniej dzieci i młodzieży, 21 listopada 2026.</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="section--l" aria-labelledby="ost-t">
-    <div class="container">
-      <div class="head opens">
-        <h2 id="ost-t">Ostatnio</h2>
-        <p class="lead">Wyniki i relacje z ostatnich tygodni. <a href="wydarzenia.html#minione">Archiwum wydarzeń</a></p>
-      </div>
-      {rows(PAST[:2])}
-      <ul class="gal gal--4 linkrow">
-        {fig("turniej-mlodziezowy.jpg",1200,800,"Kilkadziesiąt dzieci na wspólnym zdjęciu w hali sportowej","<b>Turniej dzieci i młodzieży.</b> 21 drużyn.")}
-        {fig("mikolajki-mecz.jpg",1200,800,"Mecz w hali podczas Mikołajkowego Turnieju: zawodniczka w różowej koszulce czeka na zagrywkę, sędzia na podeście przy siatce","<b>Mikołajkowy Turniej.</b> 10 drużyn.")}
-        {fig("g-podium.jpg",1200,1200,"Młodzi siatkarze z medalami przed ścianką Młodzieżowej Rady Gminy","<b>Medale dla każdego.</b>","","50% 0%")}
-        {fig("plaza-2026.jpg",1200,900,"Drużyny turnieju plażowego w słońcu","<b>Plaża, sierpień 2026.</b>")}
-      </ul>
-      <p class="linkrow"><a class="btn btn--quiet" href="galeria.html">Zobacz galerię</a></p>
-    </div>
-  </section>
 {sponsors_bar()}
 {CTA}'''
 page("index.html", "Aktywni Siechnice, stowarzyszenie: projekty, wydarzenia, darowizny",
