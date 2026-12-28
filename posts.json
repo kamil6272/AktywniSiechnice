@@ -626,6 +626,31 @@
    ],
    "link": "",
    "linkLabel": ""
+  },
+  {
+   "id": "drugi-gracz-2026",
+   "area": "inne",
+   "tags": [
+    "siatkowka",
+    "tenis",
+    "bezpieczenstwo"
+   ],
+   "kind": "aktualnosc",
+   "date": "2026-03-30",
+   "published": true,
+   "createdAt": 0,
+   "title": "Aktywni Siechnice drugim graczem w gminie Siechnice",
+   "lead": "Tak już urośliśmy, że w gminie Siechnice więcej za wynajem obiektów sportowych płaci tylko MKS.",
+   "body": "Tak już urośliśmy, że w gminie Siechnice więcej za wynajem obiektów sportowych płaci tylko MKS Siechnice. Zaraz za nami jest Energetyk Siechnice.\n\nNa obiektach w gminie prowadzimy siatkówkę, samoobronę, tenis stołowy i tenis ziemny. Wkrótce dojdą badminton i survival!\n\n* Średniomiesięczna wysokość opłat za najem obiektów sportowych w gminie Siechnice, za okres 3 ostatnich miesięcy.",
+   "photos": [
+    {
+     "src": "images/drugi-gracz-2026.jpg",
+     "alt": "Grafika z podium: 1. MKS Siechnice, 2. Aktywni Siechnice, 3. Energetyk Siechnice, według średniomiesięcznych opłat za najem obiektów sportowych w gminie Siechnice z ostatnich 3 miesięcy",
+     "fit": "contain"
+    }
+   ],
+   "link": "",
+   "linkLabel": ""
   }
  ]
 }
