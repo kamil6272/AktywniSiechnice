@@ -17,7 +17,7 @@ MENU = [
     ("projekty.html", "Co robimy", [
         ("projekty.html#siatkowka", "Siatkówka", "Dzieci, młodzież, dorośli"),
         ("projekty.html#tenis", "Tenis stołowy i ziemny", ""),
-        ("projekty.html#seniorzy", "Angielski dla seniorów", ""),
+        ("projekty.html#seniorzy", "Seniorzy", ""),
         ("projekty.html#bezpieczenstwo", "Bezpieczeństwo", "Survival, pierwsza pomoc"),
         ("projekty.html#edukacja", "Zdrowie i edukacja", ""),
         ("projekty.html#rekreacja", "Rower i bieganie", ""),
@@ -227,7 +227,7 @@ PROJ = [
       "Regularne gry w tenisa stołowego w Siechnicach.",
       "Tenis ziemny na hali w sezonie jesiennym i odnowione korty z ławkami i taśmami.",
       "Współpraca ze Szkołą Tenisa Avo Tenis."], "", ""),
-    ("seniorzy", "Angielski dla seniorów", "c2", "seniorzy.jpg", 1200, 900, "Seniorzy przy ławkach w sali lekcyjnej", "Zajęcia w szkole w Świętej Katarzynie.",
+    ("seniorzy", "Seniorzy", "c2", "seniorzy.jpg", 1200, 900, "Seniorzy przy ławkach w sali lekcyjnej", "Zajęcia w szkole w Świętej Katarzynie.",
      "Projekt „Z energią w jesień życia”: angielski i taniec dla seniorów, z Radą Seniorów Gminy Siechnice.",
      ["Dwie grupy we wtorki: zaawansowana o 16:10 i podstawowa o 17:15.",
       "Zajęcia w Publicznej Szkole Podstawowej w Świętej Katarzynie, ul. Główna 94.",
