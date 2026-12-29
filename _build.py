@@ -294,9 +294,8 @@ index = f'''
   <section class="hero" aria-labelledby="hero-title">
     <div class="container">
       <div class="hero__text">
-        <p class="hero__brand">Stowarzyszenie Aktywni Siechnice: organizacja pozarządowa z gminy Siechnice w powiecie wrocławskim, od grudnia 2023 r.</p>
         <h1 id="hero-title">Poruszamy Siechnice</h1>
-        <p class="lead">Prowadzimy siatkówkę dla dzieci, młodzieży i dorosłych, tenis stołowy, zajęcia dla seniorów i szkolenia z bezpieczeństwa. Pracujemy też na rzecz osób z niepełnosprawnościami. Wszystko społecznie, dzięki gminie, powiatowi, lokalnym firmom i darczyńcom.</p>
+        <p class="lead">Stowarzyszenie Aktywni Siechnice to organizacja pozarządowa z gminy Siechnice w powiecie wrocławskim, działa od grudnia 2023 r. Prowadzimy siatkówkę dla dzieci, młodzieży i dorosłych, tenis stołowy, zajęcia dla seniorów i szkolenia z bezpieczeństwa. Pracujemy też na rzecz osób z niepełnosprawnościami. Wszystko społecznie, dzięki gminie, powiatowi, lokalnym firmom i darczyńcom.</p>
         <div class="hero__actions">
           <a class="btn" href="{FORM}" rel="noopener">Zapisz dziecko na siatkówkę</a>
           <a class="btn btn--quiet" href="wesprzyj.html">Przekaż darowiznę</a>
