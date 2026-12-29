@@ -428,11 +428,14 @@ page("o-nas.html", "O nas: stowarzyszenie Aktywni Siechnice (NGO z gminy Siechni
 
 # ---------- PROJEKTY ----------
 feats = []
+# Wstęp tylko na stronie Co robimy (karta na stronie głównej zostaje krótka).
+PROJ_INTRO = {"siatkowka": "Od około 5 lat organizujemy gry w siatkówkę na terenie gminy. Mamy grupy na różnych poziomach w różnych lokalizacjach: Siechnice, Radwanice, Święta Katarzyna i Żerniki Wrocławskie."}
 for i, t, c, img, w, h, alt, cap, lead, pts, btn, pos in PROJ:
+    intro = f'<p class="lead">{PROJ_INTRO[i]}</p>' if i in PROJ_INTRO else ""
     st = f' style="object-position: {pos}"' if pos else ''
     li = "".join(f"<li>{p}</li>" for p in pts)
     b = f"<p>{btn}</p>" if btn else ""
-    feats.append(f'<section class="feature {c}" id="{i}" aria-labelledby="{i}-t"><figure><div class="frame"><img src="images/{img}" width="{w}" height="{h}" alt="{alt}" loading="lazy"{st}></div><figcaption>{cap}</figcaption></figure><div class="feature__text"><h2 id="{i}-t">{t}</h2><p class="lead">{lead}</p><ul>{li}</ul>{b}</div></section>')
+    feats.append(f'<section class="feature {c}" id="{i}" aria-labelledby="{i}-t"><figure><div class="frame"><img src="images/{img}" width="{w}" height="{h}" alt="{alt}" loading="lazy"{st}></div><figcaption>{cap}</figcaption></figure><div class="feature__text"><h2 id="{i}-t">{t}</h2>{intro}<p class="lead">{lead}</p><ul>{li}</ul>{b}</div></section>')
 proj = head("Co robimy", "Co robimy", "Prowadzimy wszystko pro bono, po kosztach, z dofinansowaniem od gminy, powiatu, lokalnych firm oraz prywatnych darczyńców.",
             [(p[0], p[1]) for p in PROJ]) + f'''
   <div class="container">{"".join(feats)}</div>
