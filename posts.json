@@ -1191,6 +1191,32 @@
    ],
    "link": "",
    "linkLabel": ""
+  },
+  {
+   "id": "zbiorka-przytulisko-2024",
+   "area": "zwierzeta",
+   "tags": [],
+   "kind": "relacja",
+   "date": "2024-03-01",
+   "dateLabel": "Marzec 2024",
+   "published": true,
+   "createdAt": 0,
+   "title": "Zbiórka dla Oławskiego Przytuliska przerosła nasze oczekiwania",
+   "lead": "Razem ze Stowarzyszeniem Dla Wspólnych Radwanic dostarczyliśmy dary: trafic załadowany po brzegi i dwa pełne bagażniki osobówek.",
+   "body": "Kochani, zbiórka na rzecz Oławskiego Przytuliska dla Bezdomnych Zwierząt przerosła nasze wszelkie oczekiwania!\n\nRazem ze Stowarzyszeniem Dla Wspólnych Radwanic dostarczyliśmy Wasze dary: trafic załadowany po brzegi i do tego 2 pełne bagażniki osobówek.\n\nJesteśmy ogromnie wdzięczni za Wasze zaangażowanie i pomoc. Szczególne podziękowania dla Szkoły Podstawowej im. św. Jadwigi Śląskiej w Żernikach Wrocławskich: macie tę moc! Dziękujemy za każdy dar i każdemu, kto dołożył cegiełkę dla psów i kotów z Oławskiego Przytuliska.\n\nW zbiórkę zaangażowani byli:\n- Szkoła Podstawowa w Żernikach Wrocławskich,\n- Rancho Groblice,\n- Elemelek,\n- Centrum Edukacyjno-Terapeutyczne Supełek,\n- Kolorowe Kredki.\n\nDziękujemy!",
+   "photos": [
+    {
+     "src": "images/zbiorka.jpg",
+     "alt": "Wolontariusze i dzieci przy zebranych darach dla przytuliska"
+    },
+    {
+     "src": "images/rok-2024-zbiorka.jpg",
+     "alt": "Zbiórka dla przytuliska w Oławie: dary przed przytuliskiem, psy i lista zaangażowanych placówek",
+     "fit": "contain"
+    }
+   ],
+   "link": "",
+   "linkLabel": ""
   }
  ]
 }
