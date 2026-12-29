@@ -300,7 +300,7 @@ index = f'''
     <div class="container">
       <div class="head opens">
         <h2 id="akt-t">Aktualności</h2>
-        <p class="lead">Najnowsze wpisy redakcji. <a href="aktualnosci.html">Wszystkie aktualności</a></p>
+        <p class="lead"><a href="aktualnosci.html">Wszystkie aktualności</a></p>
       </div>
       <p class="news-status" data-news-status role="status" hidden></p>
       <ul class="cards news-cards" id="news-latest"></ul>
