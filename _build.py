@@ -47,6 +47,12 @@ MENU = [
         ("projekty.html#zwierzeta", "Pomoc zwierzętom", ""),
     ]),
     ("aktualnosci.html", "Aktualności", []),
+    ("zapisy.html", "Zapisy", [
+        ("zapisy.html#dzieci", "Siatkówka: dzieci i młodzież", "Formularz zapisów"),
+        ("zapisy.html#dorosli", "Siatkówka: dorośli", "Grupy na różnych poziomach"),
+        ("zapisy.html#seniorzy", "Seniorzy", "Angielski i taniec"),
+        ("zapisy.html#turnieje", "Turnieje i wyjazdy", ""),
+    ]),
     ("galeria.html", "Galeria", [
         ("galeria.html#hala", "Turnieje w hali", ""),
         ("galeria.html#plaza", "Siatkówka plażowa", ""),
@@ -86,7 +92,7 @@ FOOT = f'''<footer class="footer">
     <div class="footer__cols">
       <div><p>O nas</p><ul><li><a href="o-nas.html#kim-jestesmy">Kim jesteśmy</a></li><li><a href="o-nas.html#zarzad">Zarząd</a></li><li><a href="o-nas.html#dolacz">Jak dołączyć</a></li><li><a href="o-nas.html#kontakt">Kontakt</a></li></ul></div>
       <div><p>Co robimy</p><ul><li><a href="projekty.html#siatkowka">Siatkówka</a></li><li><a href="projekty.html#tenis">Tenis</a></li><li><a href="projekty.html#seniorzy">Seniorzy</a></li><li><a href="projekty.html#bezpieczenstwo">Bezpieczeństwo</a></li><li><a href="projekty.html#zwierzeta">Zwierzęta</a></li></ul></div>
-      <div><p>Aktualności</p><ul><li><a href="aktualnosci.html">Wszystkie wpisy</a></li><li><a href="galeria.html">Galeria</a></li><li><a href="panel.html">Panel redakcji</a></li></ul></div>
+      <div><p>Aktualności</p><ul><li><a href="aktualnosci.html">Wszystkie wpisy</a></li><li><a href="zapisy.html">Zapisy</a></li><li><a href="galeria.html">Galeria</a></li><li><a href="panel.html">Panel redakcji</a></li></ul></div>
       <div><p>Kontakt</p><ul><li><a href="mailto:aktywnisiechnice@gmail.com">aktywnisiechnice@gmail.com</a></li><li><a href="tel:+48661455403">661 455 403</a></li><li><a href="{FB}" rel="noopener">Facebook</a></li><li><a href="wesprzyj.html">Wesprzyj nas</a></li></ul></div>
     </div>
     <small>Stowarzyszenie Aktywni Siechnice, stowarzyszenie zwykłe wpisane 13 grudnia 2023 r. pod poz. 100 do ewidencji Starosty Powiatu Wrocławskiego, NIP 896-163-32-13. ul. Sportowa 2A/4, 55-011 Siechnice.</small>
@@ -585,6 +591,35 @@ GIVEJS = '''<script>
 }
 </script>'''
 page("wesprzyj.html", "Wesprzyj stowarzyszenie Aktywni Siechnice", "Darowizna na Stowarzyszenie Aktywni Siechnice: numer konta, BLIK na telefon, tytuł przelewu i inne formy pomocy.", give, extra_js=GIVEJS)
+
+# ---------- ZAPISY ----------
+ZAP = [
+    ("dzieci", "Siatkówka dla dzieci i młodzieży", "c1",
+     ["Treningi w Siechnicach, Kotowicach i Świętej Katarzynie, w grupach dla klas 1–4 i 5–8. Wiosną 2027 r. startujemy z kolejnymi grupami w Radwanicach, Świętej Katarzynie i Siechnicach.",
+      "Pierwszy tydzień treningów jest bezpłatny, umowę przynosisz dopiero na drugie zajęcia. O przyjęciu decyduje kolejność zgłoszeń. W formularzu są lokalizacje, dni, godziny i cennik."],
+     f'<a class="btn" href="{FORM}" rel="noopener">Formularz zapisów</a>'),
+    ("dorosli", "Siatkówka dla dorosłych", "c1",
+     ["Amatorskie granie w grupach na różnych poziomach: Siechnice, Radwanice, Święta Katarzyna i Żerniki Wrocławskie.",
+      'Żeby dołączyć, zadzwoń albo napisz: <a href="tel:+48661455403">661 455 403</a>, <a href="mailto:aktywnisiechnice@gmail.com">aktywnisiechnice@gmail.com</a>.'],
+     ""),
+    ("seniorzy", "Seniorzy", "c2",
+     ["Projekt „Z energią w jesień życia”: angielski i taniec. Dwie grupy we wtorki: zaawansowana o 16:10 i podstawowa o 17:15, w Publicznej Szkole Podstawowej w Świętej Katarzynie, ul. Główna 94.",
+      "Zapisy: Elżbieta Świech, 603 515 013."],
+     ""),
+    ("turnieje", "Turnieje i wyjazdy", "c4",
+     ["Zapisy na turnieje siatkówki halowej i plażowej oraz na wyjazdy, np. Twardogóra Volley Camp, ogłaszamy w Aktualnościach i na Facebooku."],
+     f'<a class="btn btn--quiet" href="aktualnosci.html">Aktualności</a> <a class="btn btn--quiet" href="{FB}" rel="noopener">Facebook</a>'),
+]
+zap_items = "".join(f'<li id="{i}" class="{c}"><h3>{t}</h3>' + "".join(f"<p>{x}</p>" for x in ps) + (f'<p class="zapisy__act">{b}</p>' if b else "") + "</li>" for i, t, c, ps, b in ZAP)
+zap = head("Zapisy", "Zapisy", "Jak zapisać dziecko na treningi siatkówki, dołączyć do grupy dorosłych albo na zajęcia dla seniorów.",
+           [(z[0], z[1]) for z in ZAP]) + f'''
+  <section class="section" aria-label="Zajęcia i zapisy">
+    <div class="container">
+      <ul class="zapisy">{zap_items}</ul>
+    </div>
+  </section>
+{CTA}'''
+page("zapisy.html", "Zapisy na siatkówkę w Siechnicach: Aktywni Siechnice", "Zapisy na treningi siatkówki dla dzieci i młodzieży w Siechnicach, Kotowicach i Świętej Katarzynie, siatkówka dla dorosłych, zajęcia dla seniorów i turnieje.", zap)
 print("ok")
 
 # ---------- AKTUALNOŚCI ----------
