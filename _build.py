@@ -601,6 +601,13 @@ ADULT = [
     ("Grupa zaawansowana Siechnice", [("Czwartek", "Siechnice", "20:00–22:00"), ("Niedziela", "Siechnice", "19:00–21:00")], ""),
     ("Grupa Święta Katarzyna", [("Piątek", "Święta Katarzyna", "20:00–22:00")], ADULT_SIGN("Grupa Święta Katarzyna")),
 ]
+# Treningi dzieci: miejscowość i lista (dzień, godziny, klasy).
+KIDS = [
+    ("Siechnice", [("Wtorek", "16:15–17:10", "5–8"), ("Środa", "15:20–16:15", "1–4"), ("Czwartek", "15:20–16:25", "5–8")]),
+    ("Kotowice", [("Środa", "19:00–20:15", "5–8")]),
+    ("Święta Katarzyna", [("Czwartek", "19:00–20:00", "5–8")]),
+]
+KIDS_GROUPS = '<div class="zapisy__groups">' + "".join(f'<div><div class="zapisy__gh"><h4>{n}</h4></div><ul>' + "".join(f'<li><b>{d}</b> {h}, klasy {k}</li>' for d, h, k in rows) + '</ul></div>' for n, rows in KIDS) + '</div>'
 ADULT_GROUPS = '<div class="zapisy__groups">' + "".join(f'<div><div class="zapisy__gh"><h4>{n}</h4>' + (f'<a class="btn btn--small" href="{html.escape(u)}"{' rel="noopener"' if u.startswith("https://") else ''}>Zapisy</a>' if u else '') + '</div><ul>' + "".join(f'<li><b>{d}</b> {m}, {h}</li>' for d, m, h in rows) + '</ul></div>' for n, rows, u in ADULT) + '</div>'
 ZAP = [
     ("dorosli", "Siatkówka dla dorosłych", "c1",
@@ -610,6 +617,7 @@ ZAP = [
      ""),
     ("dzieci", "Siatkówka dla dzieci i młodzieży", "c1",
      ["Treningi w Siechnicach, Kotowicach i Świętej Katarzynie, w grupach dla klas 1–4 i 5–8. Wiosną 2027 r. startujemy z kolejnymi grupami w Radwanicach, Świętej Katarzynie i Siechnicach.",
+      KIDS_GROUPS,
       "Pierwszy tydzień treningów jest bezpłatny, umowę przynosisz dopiero na drugie zajęcia. O przyjęciu decyduje kolejność zgłoszeń. W formularzu są lokalizacje, dni, godziny i cennik."],
      f'<a class="btn" href="{FORM}" rel="noopener">Formularz zapisów</a>'),
     ("seniorzy", "Seniorzy", "c2",
