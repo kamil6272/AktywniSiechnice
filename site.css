@@ -325,6 +325,9 @@ a.sponsor:hover { border-color: var(--color-ink); }
 .news-pager__next { text-align: right; }
 .news-pager__dir { font-family: var(--font-display); font-weight: 700; font-size: var(--text-sm); }
 .news-pager__title { font-size: 1.05rem; line-height: 1.3; }
+/* w relacji: odstęp daje siatka artykułu */
+.news-article .news-pager { margin: 0; }
+.news-article .news-sponsors { margin: 0; }
 @media (max-width: 40rem) { .news-pager { grid-template-columns: 1fr; } .news-pager .is-empty { display: none; } .news-pager__next { text-align: left; } }
 .news-photos li .frame.frame--whole { aspect-ratio: auto !important; background: #fff; }
 .card .frame.frame--fit { background: #fff; }

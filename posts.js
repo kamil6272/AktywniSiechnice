@@ -127,7 +127,7 @@
       photos.forEach(([u, alt, pos, whole], i) => { const li = el('li'); const f = el('div', whole ? 'frame frame--whole' : 'frame'); const im = el('img'); im.src = u; if (pos) im.style.objectPosition = pos; im.alt = alt || (str(d.title, 120) + ', zdjęcie ' + (i + 1)); im.loading = i ? 'lazy' : 'eager'; f.append(im); li.append(f); g.append(li); });
       art.append(g);
     }
-    art.append(sponsorStrip());
+    art.append(pager(id), sponsorStrip());
     return art;
   }
 
@@ -154,7 +154,7 @@
       // #w-<id> w adresie: jedna pełna relacja; bez niego: karty ze zdjęciem i zajawką.
       const open = location.hash.startsWith('#w-') ? all.find(([id]) => 'w-' + id === location.hash.slice(1)) : null;
       document.querySelectorAll('.filters').forEach((f) => { f.hidden = !!open; });
-      if (open) box.all.replaceChildren(article(open[0], open[1]), pager(open[0]));
+      if (open) box.all.replaceChildren(article(open[0], open[1]));
       else {
         const list = all.filter(([, d]) => filter === 'all' || tagsOf(d).includes(filter));
         const ul = el('ul', 'cards news-cards'); ul.append(...list.map(([id, d]) => card(id, d)));
