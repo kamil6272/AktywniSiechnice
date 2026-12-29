@@ -6,7 +6,7 @@ FB = "https://www.facebook.com/profile.php?id=61552461014780"
 FORM = "https://forms.gle/bFNAsDKoPNz28dwBA"
 # Adres strony po publikacji, np. "https://aktywnisiechnice.pl" (bez ukośnika na końcu).
 # Pusty: bez canonical, og:url, og:image i sitemap.xml (nie wiemy jeszcze, pod jakim adresem będzie strona).
-SITE = ""
+SITE = "https://www.aktywnisiechnice.pl"
 SITEMAP = []
 import json as _json
 ORG_LD = _json.dumps({
@@ -17,6 +17,8 @@ ORG_LD = _json.dumps({
     "description": "Stowarzyszenie (organizacja pozarządowa) z gminy Siechnice w powiecie wrocławskim: siatkówka dla dzieci, młodzieży i dorosłych, turnieje siatkówki, tenis stołowy, zajęcia dla seniorów, bezpieczeństwo i pomoc zwierzętom.",
     "sport": ["Siatkówka", "Siatkówka plażowa", "Tenis stołowy"],
     "foundingDate": "2023-12-09",
+    "url": SITE + "/" if SITE else None,
+    "logo": SITE + "/images/logo-160.png" if SITE else None,
     "email": "aktywnisiechnice@gmail.com",
     "telephone": "+48661455403",
     "taxID": "8961633213",
@@ -24,6 +26,7 @@ ORG_LD = _json.dumps({
     "areaServed": [{"@type": "City", "name": "Siechnice"}, {"@type": "AdministrativeArea", "name": "Gmina Siechnice"}, {"@type": "AdministrativeArea", "name": "Powiat wrocławski"}],
     "sameAs": [FB],
 }, ensure_ascii=False)
+ORG_LD = _json.dumps({k: v for k, v in _json.loads(ORG_LD).items() if v is not None}, ensure_ascii=False)
 
 MENU = [
     ("index.html", "Start", []),
