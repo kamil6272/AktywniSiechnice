@@ -51,7 +51,6 @@ MENU = [
         ("zapisy.html#dorosli", "Siatkówka: dorośli", "Grupy na różnych poziomach"),
         ("zapisy.html#dzieci", "Siatkówka: dzieci i młodzież", "Formularz zapisów"),
         ("zapisy.html#seniorzy", "Seniorzy", "Angielski i taniec"),
-        ("zapisy.html#turnieje", "Turnieje i wyjazdy", ""),
     ]),
     ("galeria.html", "Galeria", [
         ("galeria.html#hala", "Turnieje w hali", ""),
@@ -624,9 +623,6 @@ ZAP = [
      ["Projekt „Z energią w jesień życia”: angielski i taniec. Dwie grupy we wtorki: zaawansowana o 16:10 i podstawowa o 17:15, w Publicznej Szkole Podstawowej w Świętej Katarzynie, ul. Główna 94.",
       "Zapisy: Elżbieta Świech, 603 515 013."],
      ""),
-    ("turnieje", "Turnieje i wyjazdy", "c4",
-     ["Zapisy na turnieje siatkówki halowej i plażowej oraz na wyjazdy, np. Twardogóra Volley Camp, ogłaszamy w Aktualnościach i na Facebooku."],
-     f'<a class="btn btn--quiet" href="aktualnosci.html">Aktualności</a> <a class="btn btn--quiet" href="{FB}" rel="noopener">Facebook</a>'),
 ]
 zap_items = "".join(f'<li id="{i}" class="{c}"><h3>{t}</h3>' + "".join(x if x.startswith("<") else f"<p>{x}</p>" for x in ps) + (f'<p class="zapisy__act">{b}</p>' if b else "") + "</li>" for i, t, c, ps, b in ZAP)
 zap = head("Zapisy", "Zapisy", "Jak zapisać dziecko na treningi siatkówki, dołączyć do grupy dorosłych albo na zajęcia dla seniorów.",
@@ -637,7 +633,7 @@ zap = head("Zapisy", "Zapisy", "Jak zapisać dziecko na treningi siatkówki, do�
     </div>
   </section>
 {CTA}'''
-page("zapisy.html", "Zapisy na siatkówkę w Siechnicach: Aktywni Siechnice", "Zapisy na treningi siatkówki dla dzieci i młodzieży w Siechnicach, Kotowicach i Świętej Katarzynie, siatkówka dla dorosłych, zajęcia dla seniorów i turnieje.", zap)
+page("zapisy.html", "Zapisy na siatkówkę w Siechnicach: Aktywni Siechnice", "Zapisy na treningi siatkówki dla dzieci i młodzieży w Siechnicach, Kotowicach i Świętej Katarzynie, siatkówka dla dorosłych i zajęcia dla seniorów.", zap)
 print("ok")
 
 # ---------- AKTUALNOŚCI ----------
