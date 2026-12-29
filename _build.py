@@ -597,11 +597,11 @@ page("wesprzyj.html", "Wesprzyj stowarzyszenie Aktywni Siechnice", "Darowizna na
 from urllib.parse import quote as _q
 ADULT_SIGN = lambda g: "mailto:aktywnisiechnice@gmail.com?subject=" + _q("Zapisy: " + g)
 ADULT = [
-    ("Grupa „Radwanicka”", [("Wtorek", "Radwanice", "20:30–22:00"), ("Czwartek", "Radwanice", "20:30–22:00"), ("Niedziela", "Siechnice", "19:00–21:30")], ADULT_SIGN("Grupa Radwanicka")),
+    ("Grupa „Radwanicka”", [("Wtorek", "Radwanice", "20:30–22:00"), ("Czwartek", "Radwanice", "20:30–22:00"), ("Niedziela", "Siechnice", "19:00–21:30")], "https://137.74.42.28.nip.io/"),
     ("Grupa zaawansowana Siechnice", [("Czwartek", "Siechnice", "20:00–22:00"), ("Niedziela", "Siechnice", "19:00–21:00")], ""),
     ("Grupa Święta Katarzyna", [("Piątek", "Święta Katarzyna", "20:00–22:00")], ADULT_SIGN("Grupa Święta Katarzyna")),
 ]
-ADULT_GROUPS = '<div class="zapisy__groups">' + "".join(f'<div><div class="zapisy__gh"><h4>{n}</h4>' + (f'<a class="btn btn--small" href="{html.escape(u)}">Zapisy</a>' if u else '') + '</div><ul>' + "".join(f'<li><b>{d}</b> {m}, {h}</li>' for d, m, h in rows) + '</ul></div>' for n, rows, u in ADULT) + '</div>'
+ADULT_GROUPS = '<div class="zapisy__groups">' + "".join(f'<div><div class="zapisy__gh"><h4>{n}</h4>' + (f'<a class="btn btn--small" href="{html.escape(u)}"{' rel="noopener"' if u.startswith("https://") else ''}>Zapisy</a>' if u else '') + '</div><ul>' + "".join(f'<li><b>{d}</b> {m}, {h}</li>' for d, m, h in rows) + '</ul></div>' for n, rows, u in ADULT) + '</div>'
 ZAP = [
     ("dorosli", "Siatkówka dla dorosłych", "c1",
      ["Amatorskie granie w grupach na różnych poziomach: Siechnice, Radwanice, Święta Katarzyna i Żerniki Wrocławskie.",
