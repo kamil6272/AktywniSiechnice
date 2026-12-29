@@ -593,9 +593,17 @@ GIVEJS = '''<script>
 page("wesprzyj.html", "Wesprzyj stowarzyszenie Aktywni Siechnice", "Darowizna na Stowarzyszenie Aktywni Siechnice: numer konta, BLIK na telefon, tytuł przelewu i inne formy pomocy.", give, extra_js=GIVEJS)
 
 # ---------- ZAPISY ----------
+# Grupy dorosłych: nazwa i lista (dzień, miejscowość, godziny).
+ADULT = [
+    ("Grupa „Radwanicka”", [("Wtorek", "Radwanice", "20:30–22:00"), ("Czwartek", "Radwanice", "20:30–22:00"), ("Niedziela", "Siechnice", "19:00–21:30")]),
+    ("Grupa zaawansowana Siechnice", [("Czwartek", "Siechnice", "20:00–22:00"), ("Niedziela", "Siechnice", "19:00–21:00")]),
+    ("Grupa Święta Katarzyna", [("Piątek", "Święta Katarzyna", "20:00–22:00")]),
+]
+ADULT_GROUPS = '<div class="zapisy__groups">' + "".join(f'<div><h4>{n}</h4><ul>' + "".join(f'<li><b>{d}</b> {m}, {h}</li>' for d, m, h in rows) + '</ul></div>' for n, rows in ADULT) + '</div>'
 ZAP = [
     ("dorosli", "Siatkówka dla dorosłych", "c1",
      ["Amatorskie granie w grupach na różnych poziomach: Siechnice, Radwanice, Święta Katarzyna i Żerniki Wrocławskie.",
+      ADULT_GROUPS,
       'Żeby dołączyć, zadzwoń albo napisz: <a href="tel:+48661455403">661 455 403</a>, <a href="mailto:aktywnisiechnice@gmail.com">aktywnisiechnice@gmail.com</a>.'],
      ""),
     ("dzieci", "Siatkówka dla dzieci i młodzieży", "c1",
@@ -610,7 +618,7 @@ ZAP = [
      ["Zapisy na turnieje siatkówki halowej i plażowej oraz na wyjazdy, np. Twardogóra Volley Camp, ogłaszamy w Aktualnościach i na Facebooku."],
      f'<a class="btn btn--quiet" href="aktualnosci.html">Aktualności</a> <a class="btn btn--quiet" href="{FB}" rel="noopener">Facebook</a>'),
 ]
-zap_items = "".join(f'<li id="{i}" class="{c}"><h3>{t}</h3>' + "".join(f"<p>{x}</p>" for x in ps) + (f'<p class="zapisy__act">{b}</p>' if b else "") + "</li>" for i, t, c, ps, b in ZAP)
+zap_items = "".join(f'<li id="{i}" class="{c}"><h3>{t}</h3>' + "".join(x if x.startswith("<") else f"<p>{x}</p>" for x in ps) + (f'<p class="zapisy__act">{b}</p>' if b else "") + "</li>" for i, t, c, ps, b in ZAP)
 zap = head("Zapisy", "Zapisy", "Jak zapisać dziecko na treningi siatkówki, dołączyć do grupy dorosłych albo na zajęcia dla seniorów.",
            [(z[0], z[1]) for z in ZAP]) + f'''
   <section class="section" aria-label="Zajęcia i zapisy">
