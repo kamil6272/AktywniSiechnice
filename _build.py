@@ -359,8 +359,8 @@ onas = head("O nas", "O nas", "Sąsiedzi z gminy Siechnice, którzy po pracy org
       <table class="team">
         <thead><tr><th scope="col">Funkcja</th><th scope="col">Osoby</th></tr></thead>
         <tbody>
-          <tr><td>Prezes</td><td>Kamil Piwowarski, organizator turniejów siatkówki.</td></tr>
-          <tr><td>Zarząd</td><td>Agnieszka Kmiecik, Iga Sandomierska, Mateusz Niczypor, Wojciech Kaczkowski. Iga i Wojtek są też autorami naszych fotorelacji z turniejów.<small class="team__note">Zarząd liczy od 3 do 7 osób wybieranych przez Zebranie Członków na dwuletnią kadencję. Prezes reprezentuje stowarzyszenie na zewnątrz. Skład według zaświadczenia Starosty Powiatu Wrocławskiego z 16 marca 2026 r.</small></td></tr>
+          <tr><td>Prezes</td><td>Kamil Piwowarski</td></tr>
+          <tr><td>Zarząd</td><td>Agnieszka Kmiecik<br>Iga Sandomierska<br>Mateusz Niczypor<br>Wojciech Kaczkowski<small class="team__note">Zarząd liczy od 3 do 7 osób wybieranych przez Zebranie Członków na dwuletnią kadencję.</small></td></tr>
           <tr><td>Prowadzący zajęcia</td><td>Trenerzy siatkówki i tenisa, prowadzący lekcje angielskiego dla seniorów i warsztaty.</td></tr>
           <tr><td>Wolontariusze</td><td>Każdy, kto chce pomóc przy turniejach i zbiórkach.</td></tr>
         </tbody>
