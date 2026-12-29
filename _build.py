@@ -335,7 +335,14 @@ onas = head("O nas", "O nas", "Sąsiedzi z gminy Siechnice, którzy po pracy org
         <p class="note" style="color: var(--color-ink-2)">Działamy na podstawie regulaminu stowarzyszenia zwykłego z 9 grudnia 2023 r. i ustawy Prawo o stowarzyszeniach. Pracujemy społecznie, korzystamy z pomocy wolontariuszy i nie prowadzimy działalności gospodarczej. Utrzymujemy się ze składek członkowskich, darowizn i dotacji, a cały majątek służy wyłącznie celom stowarzyszenia.</p>
         <p class="note" style="color: var(--color-ink-2)">Działamy na terenie całej Polski, ale przede wszystkim w mieście i gminie Siechnice: w Siechnicach, Radwanicach, Kotowicach, Świętej Katarzynie i Żernikach Wrocławskich.</p>
       </div>
-      <figure class="photo"><div class="frame"><img src="images/turniej-mlodziezowy.jpg" width="1200" height="800" alt="Uczestnicy turnieju dzieci i młodzieży na wspólnym zdjęciu w hali w Siechnicach" loading="lazy"></div><figcaption>Turniej dzieci i młodzieży, listopad 2026.</figcaption></figure>
+      <div class="kj-photos">
+        <figure class="photo kj-main"><div class="frame"><img src="images/kim-jestesmy-zespol.jpg" width="1200" height="800" alt="Członkowie Stowarzyszenia Aktywni Siechnice w białych koszulkach obok logo stowarzyszenia" loading="lazy"></div><figcaption>Nasz zespół.</figcaption></figure>
+        <ul class="kj-thumbs">
+          <li><img src="images/kim-jestesmy-namiot.jpg" width="1200" height="900" alt="Członkowie stowarzyszenia przed namiotem Aktywni Siechnice z hasłem Razem tworzymy aktywną gminę" loading="lazy"></li>
+          <li><img src="images/kim-jestesmy-balony.jpg" width="1200" height="800" alt="Członkowie stowarzyszenia z balonami Aktywni Siechnice przy stoisku" loading="lazy"></li>
+          <li><img src="images/kim-jestesmy-spotkanie.jpg" width="720" height="540" alt="Spotkanie członków stowarzyszenia przy stole w kawiarni" loading="lazy"></li>
+        </ul>
+      </div>
     </div>
   </section>
 
