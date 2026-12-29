@@ -348,3 +348,7 @@ a.sponsor:hover { border-color: var(--color-ink); }
 .kj-thumbs li { aspect-ratio: 4 / 3; overflow: hidden; }
 .kj-thumbs img { display: block; width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 60rem) { .split2 .kj-main .frame { aspect-ratio: 3 / 2; } }
+
+/* Aktualności bez JavaScriptu (i dla wyszukiwarek); z JS lista ze zdjęciami zastępuje ten blok */
+.js .news-static { display: none; }
+.news-static article { padding: var(--space-lg) 0; border-top: 1px solid color-mix(in oklab, var(--color-ink) 14%, transparent); max-width: 68ch; }

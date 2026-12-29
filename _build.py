@@ -4,6 +4,26 @@ import os, html
 D = os.path.dirname(os.path.abspath(__file__))
 FB = "https://www.facebook.com/profile.php?id=61552461014780"
 FORM = "https://forms.gle/bFNAsDKoPNz28dwBA"
+# Adres strony po publikacji, np. "https://aktywnisiechnice.pl" (bez ukośnika na końcu).
+# Pusty: bez canonical, og:url, og:image i sitemap.xml (nie wiemy jeszcze, pod jakim adresem będzie strona).
+SITE = ""
+SITEMAP = []
+import json as _json
+ORG_LD = _json.dumps({
+    "@context": "https://schema.org",
+    "@type": ["SportsOrganization", "NGO"],
+    "name": "Stowarzyszenie Aktywni Siechnice",
+    "alternateName": "Aktywni Siechnice",
+    "description": "Stowarzyszenie (organizacja pozarządowa) z gminy Siechnice w powiecie wrocławskim: siatkówka dla dzieci, młodzieży i dorosłych, turnieje siatkówki, tenis stołowy, zajęcia dla seniorów, bezpieczeństwo i pomoc zwierzętom.",
+    "sport": ["Siatkówka", "Siatkówka plażowa", "Tenis stołowy"],
+    "foundingDate": "2023-12-09",
+    "email": "aktywnisiechnice@gmail.com",
+    "telephone": "+48661455403",
+    "taxID": "8961633213",
+    "address": {"@type": "PostalAddress", "streetAddress": "ul. Sportowa 2A/4", "postalCode": "55-011", "addressLocality": "Siechnice", "addressRegion": "dolnośląskie", "addressCountry": "PL"},
+    "areaServed": [{"@type": "City", "name": "Siechnice"}, {"@type": "AdministrativeArea", "name": "Gmina Siechnice"}, {"@type": "AdministrativeArea", "name": "Powiat wrocławski"}],
+    "sameAs": [FB],
+}, ensure_ascii=False)
 
 MENU = [
     ("index.html", "Start", []),
@@ -89,15 +109,22 @@ NAVJS = '''<script>
 }
 </script>'''
 
-def page(fname, title, desc, body, search=None, extra_js="", robots=False):
+def page(fname, title, desc, body, search=None, extra_js="", robots=False, ld=""):
     s = f'\n<meta name="claude:search" content="{html.escape(search)}">' if search else ''
+    url = SITE + "/" + ("" if fname == "index.html" else fname) if SITE else ""
+    seo = (f'\n<meta property="og:type" content="website">\n<meta property="og:locale" content="pl_PL">\n<meta property="og:site_name" content="Aktywni Siechnice">'
+           f'\n<meta property="og:title" content="{html.escape(title)}">\n<meta property="og:description" content="{html.escape(desc)}">')
+    if url and not robots:
+        seo += f'\n<link rel="canonical" href="{url}">\n<meta property="og:url" content="{url}">\n<meta property="og:image" content="{SITE}/images/kim-jestesmy-zespol.jpg">'
+        SITEMAP.append(url)
+    if ld: seo += f'\n<script type="application/ld+json">{ld}</script>'
     doc = f'''<!DOCTYPE html>
 <html lang="pl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>{s}
-<meta name="description" content="{html.escape(desc)}">{'<meta name="robots" content="noindex">' if robots else ''}
+<meta name="description" content="{html.escape(desc)}">{'<meta name="robots" content="noindex, nofollow">' if robots else ''}{seo}
 <link rel="icon" href="images/logo-160.png">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -215,7 +242,7 @@ def rows(data):
 # Te same kolory mają aktualności: pole "area" w posts.json i mapa AREAS w posts.js.
 PROJ = [
     ("siatkowka", "Siatkówka", "c1", "trening.jpg", 800, 1200, "Dziewczynka z warkoczykami trzyma piłkę na treningu", "Treningi dzieci w koszulkach stowarzyszenia.",
-     "Nasz największy projekt: treningi dla dzieci i młodzieży, granie dla dorosłych i turnieje przez cały rok.",
+     "Nasz największy projekt: siatkówka w Siechnicach i okolicznych miejscowościach powiatu wrocławskiego. Treningi dla dzieci i młodzieży, granie dla dorosłych i turnieje przez cały rok.",
      ["Treningi dla klas 1–4 i 5–8 w Siechnicach, Kotowicach i Świętej Katarzynie. Pierwszy tydzień za darmo.",
       "Amatorskie granie dla dorosłych w Siechnicach, Radwanicach, Świętej Katarzynie i Żernikach Wrocławskich.",
       "Turnieje halowe i plażowe, w tym charytatywny Mikołajkowy Turniej i turnieje dzieci i młodzieży z Młodzieżową Radą Gminy.",
@@ -264,7 +291,7 @@ index = f'''
   <section class="hero" aria-labelledby="hero-title">
     <div class="container">
       <div class="hero__text">
-        <p class="hero__brand">Stowarzyszenie mieszkańców gminy Siechnice, od grudnia 2023 r.</p>
+        <p class="hero__brand">Stowarzyszenie Aktywni Siechnice: organizacja pozarządowa z gminy Siechnice w powiecie wrocławskim, od grudnia 2023 r.</p>
         <h1 id="hero-title">Poruszamy Siechnice</h1>
         <p class="lead">Prowadzimy siatkówkę dla dzieci, młodzieży i dorosłych, tenis stołowy, zajęcia dla seniorów i szkolenia z bezpieczeństwa. Pracujemy też na rzecz osób z niepełnosprawnościami. Wszystko społecznie, dzięki gminie, powiatowi, lokalnym firmom i darczyńcom.</p>
         <div class="hero__actions">
@@ -309,9 +336,9 @@ index = f'''
 
 {sponsors_bar()}
 {CTA}'''
-page("index.html", "Aktywni Siechnice, stowarzyszenie: projekty, wydarzenia, darowizny",
-     "Stowarzyszenie Aktywni Siechnice: siatkówka dla dzieci i dorosłych, turnieje, tenis, angielski dla seniorów, bezpieczeństwo, edukacja i zbiórki dla zwierząt.",
-     index, extra_js='<script src="posts.js"></script>', search="Strona stowarzyszenia z Siechnic z menu i podstronami: o nas, projekty, wydarzenia, aktualności, galeria i darowizny. Redakcja dodaje wpisy ze zdjęciami w panelu redakcji, a nowe aktualności i zapowiedzi pojawiają się na stronie głównej i w wydarzeniach. Odwiedzający czyta o treningach siatkówki dla dzieci, turniejach, tenisie, angielskim dla seniorów, szkoleniach z bezpieczeństwa i zbiórkach dla zwierząt, sprawdza terminy, poznaje zarząd i zasady członkostwa, a przy darowiźnie kopiuje tytuł przelewu. Magazynowy wygląd: zwężone nagłówki, jasny papier, czarne linie, kolorowy pasek z logo i zdjęcia z turniejów.")
+page("index.html", "Aktywni Siechnice: stowarzyszenie i siatkówka w Siechnicach",
+     "Aktywni Siechnice to stowarzyszenie (NGO) z gminy Siechnice w powiecie wrocławskim: siatkówka dla dzieci, młodzieży i dorosłych, turnieje, tenis, zajęcia dla seniorów i zbiórki.",
+     index, extra_js='<script src="posts.js"></script>', ld=ORG_LD, search="Strona stowarzyszenia z Siechnic z menu i podstronami: o nas, projekty, wydarzenia, aktualności, galeria i darowizny. Redakcja dodaje wpisy ze zdjęciami w panelu redakcji, a nowe aktualności i zapowiedzi pojawiają się na stronie głównej i w wydarzeniach. Odwiedzający czyta o treningach siatkówki dla dzieci, turniejach, tenisie, angielskim dla seniorów, szkoleniach z bezpieczeństwa i zbiórkach dla zwierząt, sprawdza terminy, poznaje zarząd i zasady członkostwa, a przy darowiźnie kopiuje tytuł przelewu. Magazynowy wygląd: zwężone nagłówki, jasny papier, czarne linie, kolorowy pasek z logo i zdjęcia z turniejów.")
 
 # ---------- O NAS ----------
 GOALS = [
@@ -394,7 +421,7 @@ onas = head("O nas", "O nas", "Sąsiedzi z gminy Siechnice, którzy po pracy org
     </div>
   </section>
 {CTA}'''
-page("o-nas.html", "O nas: Aktywni Siechnice", "Kim jesteśmy, cele z regulaminu, zarząd, członkostwo i dane kontaktowe Stowarzyszenia Aktywni Siechnice.", onas)
+page("o-nas.html", "O nas: stowarzyszenie Aktywni Siechnice (NGO z gminy Siechnice)", "Stowarzyszenie Aktywni Siechnice: organizacja pozarządowa z gminy Siechnice w powiecie wrocławskim. Kim jesteśmy, cele, zarząd, członkostwo i kontakt.", onas, ld=ORG_LD)
 
 # ---------- PROJEKTY ----------
 feats = []
@@ -407,7 +434,7 @@ proj = head("Co robimy", "Co robimy", "Prowadzimy wszystko pro bono, po kosztach
             [(p[0], p[1]) for p in PROJ]) + f'''
   <div class="container">{"".join(feats)}</div>
 {CTA}'''
-page("projekty.html", "Co robimy: Aktywni Siechnice", "Siatkówka, tenis, angielski dla seniorów, bezpieczeństwo, edukacja, rekreacja i pomoc zwierzętom w gminie Siechnice.", proj)
+page("projekty.html", "Siatkówka w Siechnicach i inne zajęcia: Aktywni Siechnice", "Siatkówka w Siechnicach i powiecie wrocławskim: treningi dla dzieci i młodzieży, granie dla dorosłych, turnieje. Do tego tenis, zajęcia dla seniorów, bezpieczeństwo i edukacja.", proj)
 
 # ---------- WYDARZENIA ----------
 wyd = head("Wydarzenia", "Wydarzenia", "Co przed nami, co za nami i nad czym pracujemy.",
@@ -431,7 +458,7 @@ wyd = head("Wydarzenia", "Wydarzenia", "Co przed nami, co za nami i nad czym pra
     </div>
   </section>
 {CTA}'''
-page("wydarzenia.html", "Wydarzenia: Aktywni Siechnice", "Nadchodzące i minione wydarzenia Stowarzyszenia Aktywni Siechnice: turnieje, treningi, rajdy, szkolenia i plany.", wyd, extra_js='<script src="posts.js"></script>')
+page("wydarzenia.html", "Wydarzenia i turnieje siatkówki w Siechnicach: Aktywni Siechnice", "Turnieje siatkówki halowej i plażowej w Siechnicach i powiecie wrocławskim, treningi, rajdy i szkolenia Stowarzyszenia Aktywni Siechnice.", wyd, extra_js='<script src="posts.js"></script>')
 
 # ---------- GALERIA ----------
 gal = head("Galeria", "Galeria", f'Wybrane kadry z hali, plaży i zajęć. Pełne fotorelacje są na <a href="{FB}" rel="noopener">Facebooku</a>.',
@@ -479,7 +506,7 @@ gal = head("Galeria", "Galeria", f'Wybrane kadry z hali, plaży i zajęć. Pełn
     </div>
   </section>
 {CTA}'''
-page("galeria.html", "Galeria: Aktywni Siechnice", "Zdjęcia z turniejów siatkówki, zajęć i wyjazdów Stowarzyszenia Aktywni Siechnice.", gal)
+page("galeria.html", "Galeria: turnieje siatkówki i zajęcia w Siechnicach", "Zdjęcia z turniejów siatkówki w Siechnicach, zajęć i wyjazdów Stowarzyszenia Aktywni Siechnice.", gal)
 
 # ---------- WESPRZYJ ----------
 give = head("Wesprzyj", "Wesprzyj nas", "Wybierz projekt, a przygotujemy tytuł przelewu.") + '''
@@ -547,7 +574,7 @@ GIVEJS = '''<script>
   copyBtn('kopiuj', out);
 }
 </script>'''
-page("wesprzyj.html", "Wesprzyj: Aktywni Siechnice", "Darowizna na Stowarzyszenie Aktywni Siechnice: numer konta, BLIK na telefon, tytuł przelewu i inne formy pomocy.", give, extra_js=GIVEJS)
+page("wesprzyj.html", "Wesprzyj stowarzyszenie Aktywni Siechnice", "Darowizna na Stowarzyszenie Aktywni Siechnice: numer konta, BLIK na telefon, tytuł przelewu i inne formy pomocy.", give, extra_js=GIVEJS)
 print("ok")
 
 # ---------- AKTUALNOŚCI ----------
@@ -556,16 +583,28 @@ KINDS = [("aktualnosc", "Aktualności"), ("zapowiedz", "Zapowiedzi"), ("relacja"
 AREA_LABEL = {"seniorzy": "Seniorzy"}
 AREA_OPTS = [(p[0], AREA_LABEL.get(p[0], p[1])) for p in PROJ] + [("inne", "Inne")]
 filt = '<button type="button" class="filter" data-news-filter="all" aria-pressed="true">Wszystkie</button>' + "".join(f'<button type="button" class="filter" data-news-filter="{k}" aria-pressed="false">{l}</button>' for k, l in AREA_OPTS)
+def _static_news():
+    try: data = _json.load(open("posts.json", encoding="utf-8"))
+    except Exception: return ""
+    posts = [x for x in data.get("posts", []) if x.get("published") and x.get("title")]
+    posts.sort(key=lambda x: x.get("date", ""), reverse=True)
+    out = []
+    for x in posts:
+        e = html.escape
+        body = "".join(f"<p>{e(par.strip())}</p>" for par in str(x.get("body", "")).split("\n\n") if par.strip())
+        out.append(f'<article id="w-{e(x["id"])}"><h2>{e(x["title"])}</h2><p><time datetime="{e(x.get("date",""))}">{e(x.get("dateLabel") or x.get("date",""))}</time></p><p>{e(x.get("lead",""))}</p>{body}</article>')
+    return '<div class="news-static">' + "".join(out) + '</div>'
+STATIC_NEWS = _static_news()
 akt = head("Aktualności", "Aktualności", f'Ogłoszenia, zapowiedzi i relacje. Szybkie informacje publikujemy też na <a href="{FB}" rel="noopener">Facebooku</a>.') + f'''
   <section class="section" aria-label="Wpisy">
     <div class="container">
       <div class="filters" role="group" aria-label="Pokaż wpisy z obszaru">{filt}</div>
       <p class="news-status" data-news-status role="status" hidden></p>
-      <div id="news-all" class="news-list"></div>
+      <div id="news-all" class="news-list">{STATIC_NEWS}</div>
     </div>
   </section>
 {CTA}'''
-page("aktualnosci.html", "Aktualności: Aktywni Siechnice", "Ogłoszenia, zapowiedzi wydarzeń, relacje i zbiórki Stowarzyszenia Aktywni Siechnice.", akt, extra_js='<script src="posts.js"></script>')
+page("aktualnosci.html", "Aktualności: Aktywni Siechnice", "Ogłoszenia, zapowiedzi i relacje z turniejów siatkówki, zajęć i zbiórek Stowarzyszenia Aktywni Siechnice z gminy Siechnice.", akt, extra_js='<script src="posts.js"></script>')
 
 # ---------- PANEL REDAKCJI ----------
 kopt = "".join(f'<option value="{k}">{l}</option>' for k, l in [("aktualnosc", "Aktualność"), ("zapowiedz", "Zapowiedź wydarzenia"), ("relacja", "Relacja"), ("nabor", "Zapisy i nabór"), ("zbiorka", "Zbiórka")])
@@ -616,3 +655,7 @@ panel = head("Panel redakcji", "Panel redakcji", "Dodawaj i poprawiaj wpisy w Ak
     </div>
   </section>'''
 page("panel.html", "Panel redakcji: Aktywni Siechnice", "Dodawanie i edycja wpisów w Aktualnościach.", panel, extra_js='<script src="panel.js"></script>', robots=True)
+
+if SITE:
+    open("sitemap.xml", "w", encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{u}</loc></url>\n" for u in SITEMAP) + "</urlset>\n")
+open("robots.txt", "w", encoding="utf-8").write("User-agent: *\nDisallow: /panel.html\n" + (f"Sitemap: {SITE}/sitemap.xml\n" if SITE else ""))
