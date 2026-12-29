@@ -48,8 +48,8 @@ MENU = [
     ]),
     ("aktualnosci.html", "Aktualności", []),
     ("zapisy.html", "Zapisy", [
-        ("zapisy.html#dzieci", "Siatkówka: dzieci i młodzież", "Formularz zapisów"),
         ("zapisy.html#dorosli", "Siatkówka: dorośli", "Grupy na różnych poziomach"),
+        ("zapisy.html#dzieci", "Siatkówka: dzieci i młodzież", "Formularz zapisów"),
         ("zapisy.html#seniorzy", "Seniorzy", "Angielski i taniec"),
         ("zapisy.html#turnieje", "Turnieje i wyjazdy", ""),
     ]),
@@ -594,14 +594,14 @@ page("wesprzyj.html", "Wesprzyj stowarzyszenie Aktywni Siechnice", "Darowizna na
 
 # ---------- ZAPISY ----------
 ZAP = [
-    ("dzieci", "Siatkówka dla dzieci i młodzieży", "c1",
-     ["Treningi w Siechnicach, Kotowicach i Świętej Katarzynie, w grupach dla klas 1–4 i 5–8. Wiosną 2027 r. startujemy z kolejnymi grupami w Radwanicach, Świętej Katarzynie i Siechnicach.",
-      "Pierwszy tydzień treningów jest bezpłatny, umowę przynosisz dopiero na drugie zajęcia. O przyjęciu decyduje kolejność zgłoszeń. W formularzu są lokalizacje, dni, godziny i cennik."],
-     f'<a class="btn" href="{FORM}" rel="noopener">Formularz zapisów</a>'),
     ("dorosli", "Siatkówka dla dorosłych", "c1",
      ["Amatorskie granie w grupach na różnych poziomach: Siechnice, Radwanice, Święta Katarzyna i Żerniki Wrocławskie.",
       'Żeby dołączyć, zadzwoń albo napisz: <a href="tel:+48661455403">661 455 403</a>, <a href="mailto:aktywnisiechnice@gmail.com">aktywnisiechnice@gmail.com</a>.'],
      ""),
+    ("dzieci", "Siatkówka dla dzieci i młodzieży", "c1",
+     ["Treningi w Siechnicach, Kotowicach i Świętej Katarzynie, w grupach dla klas 1–4 i 5–8. Wiosną 2027 r. startujemy z kolejnymi grupami w Radwanicach, Świętej Katarzynie i Siechnicach.",
+      "Pierwszy tydzień treningów jest bezpłatny, umowę przynosisz dopiero na drugie zajęcia. O przyjęciu decyduje kolejność zgłoszeń. W formularzu są lokalizacje, dni, godziny i cennik."],
+     f'<a class="btn" href="{FORM}" rel="noopener">Formularz zapisów</a>'),
     ("seniorzy", "Seniorzy", "c2",
      ["Projekt „Z energią w jesień życia”: angielski i taniec. Dwie grupy we wtorki: zaawansowana o 16:10 i podstawowa o 17:15, w Publicznej Szkole Podstawowej w Świętej Katarzynie, ul. Główna 94.",
       "Zapisy: Elżbieta Świech, 603 515 013."],
