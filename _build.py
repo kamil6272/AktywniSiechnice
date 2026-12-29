@@ -429,9 +429,13 @@ page("o-nas.html", "O nas: stowarzyszenie Aktywni Siechnice (NGO z gminy Siechni
 # ---------- PROJEKTY ----------
 feats = []
 # Wstęp tylko na stronie Co robimy (karta na stronie głównej zostaje krótka).
-PROJ_INTRO = {"siatkowka": "Od około 5 lat organizujemy gry w siatkówkę na terenie gminy. Mamy grupy na różnych poziomach w różnych lokalizacjach: Siechnice, Radwanice, Święta Katarzyna i Żerniki Wrocławskie."}
+PROJ_INTRO = {"siatkowka": ["Od około 5 lat organizujemy gry w siatkówkę na terenie gminy. Mamy grupy na różnych poziomach w różnych lokalizacjach: Siechnice, Radwanice, Święta Katarzyna i Żerniki Wrocławskie.",
+    "Od około 2 lat prowadzimy także treningi dzieci i młodzieży w Siechnicach, Kotowicach i Świętej Katarzynie. Wiosną 2027 r. startujemy z kolejnymi grupami w Radwanicach, Świętej Katarzynie i Siechnicach."]}
+# Na stronie Co robimy inny akapit niż na karcie na stronie głównej.
+PROJ_LEAD = {"siatkowka": "Siatkówka w Siechnicach i okolicznych miejscowościach powiatu wrocławskiego to u nas treningi dla dzieci i młodzieży, granie dla dorosłych i turnieje przez cały rok."}
 for i, t, c, img, w, h, alt, cap, lead, pts, btn, pos in PROJ:
-    intro = f'<p class="lead">{PROJ_INTRO[i]}</p>' if i in PROJ_INTRO else ""
+    intro = "".join(f'<p class="lead">{x}</p>' for x in PROJ_INTRO.get(i, []))
+    lead = PROJ_LEAD.get(i, lead)
     st = f' style="object-position: {pos}"' if pos else ''
     li = "".join(f"<li>{p}</li>" for p in pts)
     b = f"<p>{btn}</p>" if btn else ""
