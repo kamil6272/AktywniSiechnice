@@ -368,3 +368,5 @@ a.sponsor:hover { border-color: var(--color-ink); }
 .zapisy__groups li { border: 0; padding: 0; font-size: var(--text-sm); }
 .zapisy__groups li b { display: inline-block; min-width: 6.5em; }
 .zapisy__groups + p { margin-top: var(--space-md); }
+.zapisy__gh { display: flex; align-items: center; gap: var(--space-sm); margin-bottom: .25rem; }
+.zapisy__gh h4 { margin: 0; }
