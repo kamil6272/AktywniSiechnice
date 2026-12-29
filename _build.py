@@ -432,7 +432,7 @@ feats = []
 PROJ_INTRO = {"siatkowka": ["Od około 5 lat organizujemy gry w siatkówkę na terenie gminy. Mamy grupy na różnych poziomach w różnych lokalizacjach: Siechnice, Radwanice, Święta Katarzyna i Żerniki Wrocławskie.",
     "Od około 2 lat prowadzimy także treningi dzieci i młodzieży w Siechnicach, Kotowicach i Świętej Katarzynie. Wiosną 2027 r. startujemy z kolejnymi grupami w Radwanicach, Świętej Katarzynie i Siechnicach."]}
 # Na stronie Co robimy inny akapit niż na karcie na stronie głównej.
-PROJ_LEAD = {"siatkowka": "Siatkówka w Siechnicach i okolicznych miejscowościach powiatu wrocławskiego to u nas treningi dla dzieci i młodzieży, granie dla dorosłych i turnieje przez cały rok."}
+PROJ_LEAD = {"siatkowka": "Organizujemy także kilka turniejów rocznie: plażowe, halowe oraz dla dzieci i młodzieży."}
 for i, t, c, img, w, h, alt, cap, lead, pts, btn, pos in PROJ:
     intro = "".join(f'<p class="lead">{x}</p>' for x in PROJ_INTRO.get(i, []))
     lead = PROJ_LEAD.get(i, lead)
